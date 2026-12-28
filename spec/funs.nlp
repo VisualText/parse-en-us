@@ -2705,6 +2705,34 @@ nvstemunk(L("lc"))
 if (!L("lc"))
   return 0;
 
+# The spelling list lacks newer words that the dictionary has, so
+# look for the root of a regular form there (websites, emailed).
+L("len") = strlength(L("lc"));
+if (L("len") > 3 && strendswith(L("lc"),"s") && !strendswith(L("lc"),"ss"))
+  {
+  L("x") = strpiece(L("lc"),0,L("len")-2);	# websites
+  if (dictfindword(L("x")))
+    return L("x");
+  L("x") = strpiece(L("lc"),0,L("len")-3);	# smartwatches
+  if (strendswith(L("lc"),"es") && dictfindword(L("x")))
+    return L("x");
+  }
+L("n") = 0;
+if (L("len") > 5 && strendswith(L("lc"),"ed"))
+  L("n") = 2;
+else if (L("len") > 6 && strendswith(L("lc"),"ing"))
+  L("n") = 3;
+if (L("n"))
+  {
+  L("x") = strpiece(L("lc"),0,L("len")-L("n")-1);	# emailed
+  if (dictfindword(L("x")))
+    return L("x");
+  L("y") = strpiece(L("x"),0,strlength(L("x"))-2);	# blogged
+  if (strendswith(L("x"),strpiece(L("y"),strlength(L("y"))-1,strlength(L("y"))-1))
+   && dictfindword(L("y")))
+    return L("y");
+  }
+
 # Look for suffixes.
 # -ss
 # -ies => -y
