@@ -10,7 +10,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 #"metric.txt" << G("$passnum") << "\n";
 @@CODE
 
@@ -23,22 +23,22 @@ L("hello") = 0;
 <5,5> var("noun");
 
 @CHECK
-  if (!N(1) && !N(2))
+  if (!N1 && !N2)
  	fail();
-  if (!N("adj",4) && !N("noun",4))
+  if (!N4.adj && !N4.noun)
 	fail();
 @POST
   fixnphead(5);
   fixnpnonhead(4);
-  if (pnname(N(4)) == "_adj")
-	L("nn") = 5;
+  if (pnname(N4) == "_adj")
+	L.nn = 5;
   else
-	L("nn") = 4;
-  if (pnname(N(4)) == "_adj" && !N(3))
-	L("jj") = 4;
+	L.nn = 4;
+  if (pnname(N4) == "_adj" && !N3)
+	L.jj = 4;
   else
-	L("jj") = 3;
-  dqaninfo(1,2,L("jj"),L("nn"));
+	L.jj = 3;
+  dqaninfo(1,2,L.jj,L.nn);
   groupnp();
 @RULES
 _xNIL <-
@@ -52,15 +52,15 @@ _xNIL <-
 
 # those alpha to
 @POST
-  if (N("noun",2) && plural(N(2)))
+  if (N2.noun && plural(N2))
     fixnphead(2);
-  else if (N("verb",2))
+  else if (N2.verb)
     alphatoverb(2,0,"VBP");
-  else if (N("noun",2))
+  else if (N2.noun)
   	fixnphead(2);
-  else if (N("adj",2))
+  else if (N2.adj)
   	alphatoadj(2);
-  else if (N("adv",2))
+  else if (N2.adv)
     alphatoadv(2);
 @RULES
 _xNIL <-
@@ -71,19 +71,19 @@ _xNIL <-
 
 # det alpha
 @CHECK
-  if (!N("noun",2) && !N("unknown",2))
+  if (!N2.noun && !N2.unknown)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  L("num") = number(L("tmp2"));
-  if (L("num"))
-    N("number",2) = L("num");
-  L("n") = N(2);
-  pncopyvars(L("tmp2"),N(2));
+  L.num = number(L.tmp2);
+  if (L.num)
+    N2.number = L.num;
+  L.n = N2;
+  pncopyvars(L.tmp2,N2);
   group(1,2,"_np");
-  pncopyvars(L("n"),N(1));
-  clearpos(N(1),1,1);
+  pncopyvars(L.n,N1);
+  clearpos(N1,1,1);
 @RULES
 _xNIL <-
 	_det
@@ -94,28 +94,28 @@ _xNIL <-
 # det alpha
 # NIBBLE.
 @CHECK
-  if (N("unknown",3))
+  if (N3.unknown)
     succeed();
-  if (N("number",1) == "singular" && plural(N(3)))
+  if (N1.number == "singular" && plural(N3))
 	fail();
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
-  if (N("pos num",3) < 2)
+  if (N3."pos num" < 2)
     fail();
 @POST
-  N("pos25 det-a-a") = 1;
-  if (N("unknown",3))
+  N."pos25 det-a-a" = 1;
+  if (N3.unknown)
     alphatonoun(3);
   else
     {
-	if (vconjq(N(3),"-en") && !N("noun",3) && !N("adj",3))
-		L("pos") = "VBN";
-	N("verb",3) = 0;	# verb = 0
-	--N("pos num",3);
-	if (N("noun",3) && N("pos num",3) == 1)
+	if (vconjq(N3,"-en") && !N3.noun && !N3.adj)
+		L.pos = "VBN";
+	N3.verb = 0;	# verb = 0
+	--N3."pos num";
+	if (N3.noun && N3."pos num" == 1)
  		alphatonoun(3);	# 04/21/07 AM.
-	if (L("pos"))
-		N("mypos",3) = L("pos");
+	if (L.pos)
+		N3.mypos = L.pos;
 	}
 @RULES
 _xNIL <-
@@ -127,25 +127,25 @@ _xNIL <-
 # det alpha
 # NIBBLE.
 @CHECK
-  if (N("unknown",2))
+  if (N2.unknown)
     succeed();
-  if (!N("verb",2))
+  if (!N2.verb)
     fail();
-  if (N("pos num",2) < 2)
+  if (N2."pos num" < 2)
     fail();
-  if (vconjq(N(2),"-ing")
-   || vconjq(N(2),"-en"))
+  if (vconjq(N2,"-ing")
+   || vconjq(N2,"-en"))
     fail();
 @POST
 
-  if (N("unknown",2))
+  if (N2.unknown)
     alphatonoun(2);
-  else if (N("adj",2) && N("noun",2))
+  else if (N2.adj && N2.noun)
     fixnpnonhead(2);
   else
     {
-	N("verb",2) = 0;	# verb = 0
-	--N("pos num",2);
+	N2.verb = 0;	# verb = 0
+	--N2."pos num";
 	alphaunambigred(2);
 	}
 @RULES
@@ -156,7 +156,7 @@ _xNIL <-
 
 # det alpha [NIBBLE]
 @CHECK
-  if (N("noun",3) || !N("adj",3))
+  if (N3.noun || !N3.adj)
     fail();
 @POST
   alphatoadj(3);
@@ -171,14 +171,14 @@ _xNIL <-
 # alpha modal
 # alpha mhbv
 @CHECK
-  if (!N("noun",3))
+  if (!N3.noun)
     fail();
   # Todo: Check helping or multi-verb stuff here.
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_noun");
-  pncopyvars(L("tmp3"),N(3));
-  fixnoun(N(3));
+  pncopyvars(L.tmp3,N3);
+  fixnoun(N3);
   nountonp(3,1);
 #  semcomposenp(N(3),L("tmp3"),L("tmp3"));
 @RULES
@@ -193,36 +193,36 @@ _xNIL <-
 @PRE
 <11,11> var("verb");
 @CHECK
-  if (!N(1) && !N(3) && !N(5) && !N(7))
+  if (!N1 && !N3 && !N5 && !N7)
   	fail();
   # Agreement...
-  L("arr") = vgagree(N(1),N(3),N(5),N(7),N(9));
-  if (!L("arr")[0])
+  L.arr = vgagree(N1,N3,N5,N7,N9);
+  if (!L.arr[0])
     fail();
-  L("arr") = vgagree(N(1),N(3),N(5),N(7),N(11));
-  if (!L("arr")[0])
+  L.arr = vgagree(N1,N3,N5,N7,N11);
+  if (!L.arr[0])
     fail();
 @POST
-  L("m") = N(1);
-  L("h") = N(3);
-  L("b") = N(5);
-  L("being") = N(7);
-  L("v") = N(9);
+  L.m = N1;
+  L.h = N3;
+  L.b = N5;
+  L.being = N7;
+  L.v = N9;
 
-  if (N(7))
+  if (N7)
     {
-    N("sem",7) = N("stem",7) = "be";
-    chpos(N(7),"VBG");
+    N7.sem = N7.stem = "be";
+    chpos(N7,"VBG");
     }
 
   alphatovg(11,0,0);
-  L("neg") = mhbvadv(2,4,6,8);
+  L.neg = mhbvadv(2,4,6,8);
   group(1,9,"_vg");
-  mhbv(N(1),L("neg"),L("m"),L("h"),L("b"),L("being"),L("v"));
+  mhbv(N1,L.neg,L.m,L.h,L.b,L.being,L.v);
 
   # Note: everything renumbered, vg conj vg ...
-  L("v2") = N("verb node",3);
-  mhbv(N(3),L("neg"),L("m"),L("h"),L("b"),L("being"),L("v2"));
+  L.v2 = N3."verb node";
+  mhbv(N3,L.neg,L.m,L.h,L.b,L.being,L.v2);
 @RULES
 _xNIL <-
     _xWILD [s star match=(_modal _do)]						### (1)
@@ -241,30 +241,30 @@ _xNIL <-
 # mhbv
 # Complete vg.
 @CHECK
-  if (pnname(N(9)) != "_verb" && !N("verb",9))
+  if (pnname(N9) != "_verb" && !N9.verb)
 	fail();
   # Agreement...
-  L("arr") = vgagree(N(1),N(3),N(5),N(7),N(9));
-  if (!L("arr")[0])
+  L.arr = vgagree(N1,N3,N5,N7,N9);
+  if (!L.arr[0])
     fail();
 @POST
-  if (pnname(N(9)) != "_verb")
+  if (pnname(N9) != "_verb")
  	alphatoverb(9,0,0);
-  L("m") = N(1);
-  L("h") = N(3);
-  L("b") = N(5);
-  L("being") = N(7);
-  L("v") = N(9);
+  L.m = N1;
+  L.h = N3;
+  L.b = N5;
+  L.being = N7;
+  L.v = N9;
 
-  if (N(7))
+  if (N7)
     {
-    N("sem",7) = N("stem",7) = "be";
-    chpos(N(7),"VBG");
+    N7.sem = N7.stem = "be";
+    chpos(N7,"VBG");
     }
 
-  L("neg") = mhbvadv(2,4,6,8);
+  L.neg = mhbvadv(2,4,6,8);
   group(1,9,"_vg");
-  mhbv(N(1),L("neg"),L("m"),L("h"),L("b"),L("being"),L("v"));
+  mhbv(N1,L.neg,L.m,L.h,L.b,L.being,L.v);
 @RULES
 _xNIL <-
     _xWILD [s one match=(_modal)]								### (1)
@@ -280,30 +280,30 @@ _xNIL <-
 
 # mhbv
 @CHECK
-  if (pnname(N(7)) != "_verb" && !N("verb",7))
+  if (pnname(N7) != "_verb" && !N7.verb)
 	fail();
   # Agreement...
-  L("arr") = vgagree(0,N(1),N(3),N(5),N(7));
-  if (!L("arr")[0])
+  L.arr = vgagree(0,N1,N3,N5,N7);
+  if (!L.arr[0])
     fail();
 @POST
-  if (pnname(N(7)) != "_verb")
+  if (pnname(N7) != "_verb")
 	alphatoverb(7,0,0);
-  L("m") = 0;
-  L("h") = N(1);
-  L("b") = N(3);
-  L("being") = N(5);
-  L("v") = N(7);
+  L.m = 0;
+  L.h = N1;
+  L.b = N3;
+  L.being = N5;
+  L.v = N7;
 
-  if (N(5))
+  if (N5)
     {
-    N("sem",5) = N("stem",5) = "be";
-    chpos(N(5),"VBG");
+    N5.sem = N5.stem = "be";
+    chpos(N5,"VBG");
     }
 
-  L("neg") = mhbvadv(2,4,6,0);
+  L.neg = mhbvadv(2,4,6,0);
   group(1,7,"_vg");
-  mhbv(N(1),L("neg"),L("m"),L("h"),L("b"),L("being"),L("v"));
+  mhbv(N1,L.neg,L.m,L.h,L.b,L.being,L.v);
 @RULES
 _xNIL <-
 	_have [s]
@@ -317,30 +317,30 @@ _xNIL <-
 
 # mhbv
 @CHECK
-  if (pnname(N(5)) != "_verb" && !N("verb",5))
+  if (pnname(N5) != "_verb" && !N5.verb)
 	fail();
   # Agreement...
-  L("arr") = vgagree(0,0,N(1),N(3),N(5));
-  if (!L("arr")[0])
+  L.arr = vgagree(0,0,N1,N3,N5);
+  if (!L.arr[0])
     fail();
 @POST
-  if (pnname(N(5)) != "_verb")
+  if (pnname(N5) != "_verb")
 	alphatoverb(5,0,0);
-  L("m") = 0;
-  L("h") = 0;
-  L("b") = N(1);
-  L("being") = N(3);
-  L("v") = N(5);
+  L.m = 0;
+  L.h = 0;
+  L.b = N1;
+  L.being = N3;
+  L.v = N5;
 
-  if (N(3))
+  if (N3)
     {
-    N("sem",3) = N("stem",3) = "be";
-    chpos(N(3),"VBG");
+    N3.sem = N3.stem = "be";
+    chpos(N3,"VBG");
     }
 
-  L("neg") = mhbvadv(2,4,0,0);
+  L.neg = mhbvadv(2,4,0,0);
   group(1,5,"_vg");
-  mhbv(N(1),L("neg"),L("m"),L("h"),L("b"),L("being"),L("v"));
+  mhbv(N1,L.neg,L.m,L.h,L.b,L.being,L.v);
 @RULES
 _xNIL <-
     _be [s]														### (1)
@@ -378,9 +378,9 @@ _xNIL <-
 @PRE
 <1,1> varne("stem","of");
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
-  if (!vconjq(N(3),"-ing"))
+  if (!vconjq(N3,"-ing"))
     fail();
 @POST
   alphatovg(3,"active",0);	# Replace old code. # 05/22/07 AM.
@@ -404,13 +404,13 @@ _xNIL <-
 
 # prep alpha alpha ,
 @CHECK
-  if (!N("noun",3))
+  if (!N3.noun)
     fail();
-  if (!N("noun",2) && !N("adj",2))
+  if (!N2.noun && !N2.adj)
     fail();
-  if (!singular(N(2)))
+  if (!singular(N2))
     fail();
-  if (!vconjq(N(3),"-ing"))
+  if (!vconjq(N3,"-ing"))
     fail();
 @POST
   fixnphead(3);
@@ -431,11 +431,11 @@ _xNIL <-
 
 # prep alpha ,
 @CHECK
-  if (!N("noun",2) && !N("unknown",2))
+  if (!N2.noun && !N2.unknown)
     fail();
-  if (N("verb",2))
+  if (N2.verb)
 	{
-    if (vconjq(N(2),"-ing"))
+    if (vconjq(N2,"-ing"))
 	  fail();
 	}
 @POST
@@ -455,13 +455,13 @@ _xNIL <-
 
 # prep alpha [NIBBLE]
 @CHECK
-  if (!N("verb",2))
+  if (!N2.verb)
     fail();
-  if (vconjq(N(2),"-ing"))
+  if (vconjq(N2,"-ing"))
     fail();
 @POST
-  --N("pos num",2);
-  N("verb",2) = 0;	# verb = 0
+  --N2."pos num";
+  N2.verb = 0;	# verb = 0
   alphaunambigred(2);
 @RULES
 _xNIL <-
@@ -474,16 +474,16 @@ _xNIL <-
 # 's alpha alpha noun
 # in a double balanced modulator .
 @CHECK
-  if (!N("adj",2))
+  if (!N2.adj)
     fail();
-  if (!N("adj",3) && !N("noun",3))
+  if (!N3.adj && !N3.noun)
     fail();
-  if (N("noun",3))
+  if (N3.noun)
     {
-	if (!singular(N(3)))
+	if (!singular(N3))
 	  fail();
 	}
-  if (!singular(N(4)))
+  if (!singular(N4))
     fail();
 @POST
   fixnpnonhead(3);
@@ -499,13 +499,13 @@ _xNIL <-
 
 # Equation stuff.
 @CHECK
-  if (N("sem",3) != "formula")
+  if (N3.sem != "formula")
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,4,"_noun");
-  pncopyvars(L("tmp1"),N(1));
-  N("sem",1) = "symbol";
+  pncopyvars(L.tmp1,N1);
+  N1.sem = "symbol";
 @RULES
 _xNIL <-
 	_noun
@@ -527,17 +527,17 @@ _xNIL <-
 
 # Question/query/interrogative fixups.
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
-  S("vc") = vconj(N(3));
-  if (S("vc") == "inf"
-   || S("vc") == "-ed"
-   || S("vc") == "-ing")
+  S.vc = vconj(N3);
+  if (S.vc == "inf"
+   || S.vc == "-ed"
+   || S.vc == "-ing")
     fail();
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_verb");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_have)]
@@ -547,14 +547,14 @@ _xNIL <-
 
 # Question/query/interrogative fixups.
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
-  if (!vconjq(N(3),"-ing"))
+  if (!vconjq(N3,"-ing"))
     fail();
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_verb");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_be)]
@@ -564,30 +564,30 @@ _xNIL <-
 
 # cap prep
 @CHECK
-  if (N("verb",2))
+  if (N2.verb)
 	{
-	if (N("noun",2)
-     && (vconjq(N(2),"inf") || vconjq(N(2),"-ing")) )
+	if (N2.noun
+     && (vconjq(N2,"inf") || vconjq(N2,"-ing")) )
 	  fail();
 	}
 @POST
-  if (N("noun",2) && plural(N(2)))
+  if (N2.noun && plural(N2))
 	fixnphead(2);
-  else if (N("verb",2))
+  else if (N2.verb)
 	{
-	if (N("stem",4) == "by" && vconjq(N(2),"-en"))
+	if (N4.stem == "by" && vconjq(N2,"-en"))
 	  alphatovg(2,"passive","VBN");
 	else
 	  alphatovg(2,0,"VB");
 	}
-  else if (N("noun",2))
+  else if (N2.noun)
 	{
 	fixnphead(2);
     nountonp(2,1);
 	}
-  else if (N("adj",2))
+  else if (N2.adj)
 	alphatoadj(2);
-  else if (N("adv",2))
+  else if (N2.adv)
 	alphatoadv(2);
 @RULES
 _xNIL <-
@@ -599,14 +599,14 @@ _xNIL <-
 
 # verb alpha dqan
 @CHECK
-  if (!N("adv",3) || !N("adj",3))
+  if (!N3.adv || !N3.adj)
     fail();
-  if (N("pos num",3) != 2)
+  if (N3."pos num" != 2)
     fail();
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_adv");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_verb _vg)]
@@ -618,19 +618,19 @@ _xNIL <-
 
 # verb alpha
 @CHECK
-  if (!N("adv",3) || !N("adj",3))
+  if (!N3.adv || !N3.adj)
     fail();
-  if (N("pos num",3) != 2)
+  if (N3."pos num" != 2)
     fail();
-  L("txt") = nodesem(N(1));
-  if (!copulaq(N(1)))
+  L.txt = nodesem(N1);
+  if (!copulaq(N1))
     fail();
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   alphatoadj(3);
   group(3,3,"_adjc");
-  pncopyvars(L("tmp3"),N(3));
-  clearpos(N(3),1,0);
+  pncopyvars(L.tmp3,N3);
+  clearpos(N3,1,0);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_verb _vg)]
@@ -641,16 +641,16 @@ _xNIL <-
 
 # that verb
 @CHECK
-  if (pnname(N(2)) != "_fnword")
+  if (pnname(N2) != "_fnword")
     fail();
-  if (N("mypos",2))
+  if (N2.mypos)
     fail();
-  if (!vconjq(N(3),"-ed")
-   && !vconjq(N(3),"-s"))
+  if (!vconjq(N3,"-ed")
+   && !vconjq(N3,"-s"))
    fail();
 @POST
-  pnrename(N(2),"_noun"); # rename _fnword.
-  chpos(N(2),"DT");	# that/DT
+  pnrename(N2,"_noun"); # rename _fnword.
+  chpos(N2,"DT");	# that/DT
 @RULES
 _xNIL <-
 	_xSTART
@@ -660,13 +660,13 @@ _xNIL <-
 
 # , said
 @POST
-  L("t") = strtolower(N("$text",3));
+  L.t = strtolower(N3.$text);
   alphatovg(3,"active","VBP");
-  N("glom",3) = "left";
-  clearpos(N(3),1,0);
-  if (L("next") = pnnext(N(3)))
-    pnreplaceval(L("next"),"glom","right");
-  N("inverted-verb-noun",3) = 1;
+  N3.glom = "left";
+  clearpos(N3,1,0);
+  if (L.next = pnnext(N3))
+    pnreplaceval(L.next,"glom","right");
+  N3."inverted-verb-noun" = 1;
 @RULES
 _xNIL <-
 	_xWILD [one match=( \, _dblquote _qEOS _xSTART _conj _clause _noun _np)]
@@ -678,32 +678,32 @@ _xNIL <-
 # cap said
 # alpha said
 @CHECK
-  if (N("stem",2) != "say")
+  if (N2.stem != "say")
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_noun");
-  pncopyvars(L("tmp1"),N(1));
-  N("ne type",1) = N("sem",1) = "person";
-  N("ne type conf",1) = 60;
-  N("stem",1) = N("$text",1);
-  if (singular(N(1)))
-    chpos(N(1),"NP");
+  pncopyvars(L.tmp1,N1);
+  N1."ne type" = N1.sem = "person";
+  N1."ne type conf" = 60;
+  N1.stem = N1.$text;
+  if (singular(N1))
+    chpos(N1,"NP");
   else
-    chpos(N(1),"NPS");
+    chpos(N1,"NPS");
 
-  if (pnname(N(2)) != "_verb")
+  if (pnname(N2) != "_verb")
     {
-    L("tmp2") = N(2);
+    L.tmp2 = N2;
     group(2,2,"_verb");
-    pncopyvars(L("tmp2"),N(2));
-    L("v") = N(2);
+    pncopyvars(L.tmp2,N2);
+    L.v = N2;
     group(2,2,"_vg");
-    mhbv(N(2),L("neg"),0,0,0,0,L("v"));
-    pncopyvars(L("tmp2"),N(2));
-    N("verb node",2) = L("v");
-    clearpos(N(2),1,0);
-    fixvg(N(2),"active",0);
+    mhbv(N2,L.neg,0,0,0,0,L.v);
+    pncopyvars(L.tmp2,N2);
+    N2."verb node" = L.v;
+    clearpos(N2,1,0);
+    fixvg(N2,"active",0);
 	}
 @RULES
 _xNIL <-
@@ -715,7 +715,7 @@ _xNIL <-
 # last noun
 # last date
 @CHECK
-  if (N("sem",2) != "date")
+  if (N2.sem != "date")
     fail();
 @POST
   alphatoadj(1);
@@ -731,15 +731,15 @@ _xNIL <-
 <1,1> varz("adj");	# First alpha is not an adj.
 <2,2> vareq("sem","date");	# Second alpha is a date.
 @CHECK
-  if (!N("noun",1) && !N("verb",1))
+  if (!N1.noun && !N1.verb)
     fail();
-  if (!N("noun",2) || !N("adv",2))
+  if (!N2.noun || !N2.adv)
     fail();
 @POST
 # NLP++: don't know if the lookahead can safely be reduced.
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_adv");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	_xALPHA
@@ -753,16 +753,16 @@ _xNIL <-
 <1,1> var("verb");	# First alpha can be verb.
 <2,2> vareq("sem","date");	# Second alpha is a date.
 @CHECK
-  if (vconjq(N(1),"inf")
-   || vconjq(N(1),"-s"))
+  if (vconjq(N1,"inf")
+   || vconjq(N1,"-s"))
     fail();
-  if (!N("noun",2) || !N("adv",2))
+  if (!N2.noun || !N2.adv)
     fail();
 @POST
 # NLP++: lookahead cannot safely be reduced.
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_adv");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	_xALPHA
@@ -803,14 +803,14 @@ _xNIL <-	# 04/20/07 AM.
 @PRE
 <2,2> vareq("sem","date");
 @POST
-  L("tmp2") = N(2);
-  if ((N("noun",1) || N("adj",1))
-   && !N("adv",1) && !N("verb",1))
+  L.tmp2 = N2;
+  if ((N1.noun || N1.adj)
+   && !N1.adv && !N1.verb)
    {
    fixnpnonhead(1);
    group(1,2,"_np");
-   pncopyvars(L("tmp2"),N(1));
-   clearpos(N(1),1,1);
+   pncopyvars(L.tmp2,N1);
+   clearpos(N1,1,1);
    }
   else
     {
@@ -830,8 +830,8 @@ _xNIL <-
 
 # though
 @POST
-  pnrename(N(2),"_adv");
-  chpos(N(2),"RB");	# Override pos.
+  pnrename(N2,"_adv");
+  chpos(N2,"RB");	# Override pos.
 @RULES
 _xNIL <-
 	\,
@@ -844,11 +844,11 @@ _xNIL <-
 @PRE
 <2,2> varz("pos25 including");
 @POST
-  N("pos25 including",2) = 1;
-  if (pnname(N(2)) == "_verb")
-    pnrename(N(2),"_prep");	# including -> prep
+  N2."pos25 including" = 1;
+  if (pnname(N2) == "_verb")
+    pnrename(N2,"_prep");	# including -> prep
 # chpos(N(2),"IN");
-  chpos(N(2),"VBG");	# Conform to Treebank.
+  chpos(N2,"VBG");	# Conform to Treebank.
 @RULES
 _xNIL <-
 	_xWILD [one fail=(_be )]
@@ -857,10 +857,10 @@ _xNIL <-
 
 # still
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_adv");
-  pncopyvars(L("tmp1"),N(1));
-  chpos(N(1),"RB");
+  pncopyvars(L.tmp1,N1);
+  chpos(N1,"RB");
 @RULES
 _xNIL <-
 	still
@@ -880,14 +880,14 @@ _xNIL <-
 # num noun
 # note: number as adjective.
 @CHECK
-  if (!singular(N(2)))
+  if (!singular(N2))
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_adj");
-  pncopyvars(L("tmp1"),N(1));
-  chpos(N(1),"CD");
-  N("numeric",1) = 1;
+  pncopyvars(L.tmp1,N1);
+  chpos(N1,"CD");
+  N1.numeric = 1;
 @RULES
 _xNIL <-
 	_xNUM
@@ -896,12 +896,12 @@ _xNIL <-
 
 # alpha enough
 @POST
-  L("tmp1") = N(1);
-  L("tmp2") = N(2);
+  L.tmp1 = N1;
+  L.tmp2 = N2;
   group(2,2,"_adv");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
   group(1,1,"_adj");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	_xWILD [one match=(good bad)]
@@ -912,8 +912,8 @@ _xNIL <-
 @PRE
 <3,3> varz("done");
 @POST
-  N("done",3) = 1;
-  chpos(N(3),"VB");
+  N3.done = 1;
+  chpos(N3,"VB");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(to _modal _do)]
@@ -922,9 +922,9 @@ _xNIL <-
 	@@
 
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_prep");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	unlike
@@ -932,14 +932,14 @@ _xNIL <-
 
 # prep that alpha $
 @CHECK
-  if (!N("noun",3))
+  if (!N3.noun)
     fail();
 @POST
-  if (!N("mypos",2))
-    chpos(N(2),"DT");	# that/DT.
-  L("tmp3") = N(3);
+  if (!N2.mypos)
+    chpos(N2,"DT");	# that/DT.
+  L.tmp3 = N3;
   group(3,3,"_noun");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_prep)]
@@ -953,8 +953,8 @@ _xNIL <-
 @PRE
 <2,2> varz("mypos");
 @POST
-  chpos(N(2),"DT");	# that/DT.
-  pnrename(N(2),"_det");
+  chpos(N2,"DT");	# that/DT.
+  pnrename(N2,"_det");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(on)]
@@ -982,28 +982,28 @@ _xNIL <-
 
 # that alpha noun noun alpha $
 @CHECK
-  if (!N("verb",2))
+  if (!N2.verb)
     fail();
-  if (!N("noun",5))
+  if (!N5.noun)
     fail();
-  if (!vconjq(N(2),"-ed")
-   && !vconjq(N(2),"-s")
-   && !vconjq(N(2),"inf"))
+  if (!vconjq(N2,"-ed")
+   && !vconjq(N2,"-s")
+   && !vconjq(N2,"inf"))
     fail();
-  if (!singular(N(4)))
+  if (!singular(N4))
     fail();
-  if (!plural(N(5)))
+  if (!plural(N5))
     fail();
 @POST
-  L("tmp2") = N(2);
-  L("tmp5") = N(5);
+  L.tmp2 = N2;
+  L.tmp5 = N5;
   group(5,5,"_noun");
-  pncopyvars(L("tmp5"),N(5));
+  pncopyvars(L.tmp5,N5);
   group(2,2,"_verb");
-  pncopyvars(L("tmp2"),N(2));
-  fixverb(N(2),"active","VBP");
-  if (!N("mypos",1))
-    chpos(N(1),"IN");	# that/IN
+  pncopyvars(L.tmp2,N2);
+  fixverb(N2,"active","VBP");
+  if (!N1.mypos)
+    chpos(N1,"IN");	# that/IN
 @RULES
 _xNIL <-
 	that [s]
@@ -1018,16 +1018,16 @@ _xNIL <-
 # ex: all that required.
 # Ellipted: "all that that required"
 @CHECK
-  if (pnname(N(2)) == "_np")
+  if (pnname(N2) == "_np")
     fail();
-  if (N("mypos",2))
+  if (N2.mypos)
     fail();
-  if (!vconjq(N(3),"-ed")
-   && !vconjq(N(3),"-s"))
+  if (!vconjq(N3,"-ed")
+   && !vconjq(N3,"-s"))
      fail();
 @POST
-  pnrename(N(2),"_det");
-  chpos(N(2),"DT");	# that/DT
+  pnrename(N2,"_det");
+  chpos(N2,"DT");	# that/DT
   nountonp(2,1);
   nountonp(1,1);
 @RULES
@@ -1040,11 +1040,11 @@ _xNIL <-
 
 # more noun
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
-  chpos(N(1),"JJR");
-  pnrename(N(1),"_adj");
+  chpos(N1,"JJR");
+  pnrename(N1,"_adj");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(more less)]
@@ -1052,12 +1052,12 @@ _xNIL <-
 	@@
 # most noun
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
- chpos(N(1),"JJS");
-  if (pnname(N(1)) == "_fnword")
-    pnrename(N(1),"_adj");
+ chpos(N1,"JJS");
+  if (pnname(N1) == "_fnword")
+    pnrename(N1,"_adj");
 @RULES
 _xNIL <-
 	most [s]
@@ -1068,14 +1068,14 @@ _xNIL <-
 # alpha fnword
 # alpha more
 @CHECK
-  if (N("pos num",1) != 2)
+  if (N1."pos num" != 2)
     fail();
-  if (!N("adj",1) || !N("adv",1))
+  if (!N1.adj || !N1.adv)
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_adv");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	_xALPHA
@@ -1084,23 +1084,23 @@ _xNIL <-
 
 # more alpha
 @CHECK
-  if (!N("adj",2))
+  if (!N2.adj)
     fail();
 @POST
-  if (N("mass",2))
+  if (N2.mass)
     {
     alphatonoun(2);
-    if (!N("mypos",1))
-      chpos(N(1),"JJR");
+    if (!N1.mypos)
+      chpos(N1,"JJR");
 	}
   else
     {
     alphatoadj(2);
-    if (!N("mypos",1))
-      chpos(N(1),"RBR");
+    if (!N1.mypos)
+      chpos(N1,"RBR");
 	}
- chpos(N(1),"RBR");	# more/RBR.
- pnrename(N(1),"_adj");
+ chpos(N1,"RBR");	# more/RBR.
+ pnrename(N1,"_adj");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(more less)]
@@ -1110,17 +1110,17 @@ _xNIL <-
 
 # most alpha
 @CHECK
-  if (!N("adj",2))
+  if (!N2.adj)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_adj");
-  pncopyvars(L("tmp2"),N(2));
-  fixadj(N(2));
-  if (!N("mypos",1))
-    chpos(N(1),"RB");	# most/RJS
-  if (pnname(N(1)) == "_fnword")
-	pnrename(N(1),"_adv");
+  pncopyvars(L.tmp2,N2);
+  fixadj(N2);
+  if (!N1.mypos)
+    chpos(N1,"RB");	# most/RJS
+  if (pnname(N1) == "_fnword")
+	pnrename(N1,"_adv");
 @RULES
 _xNIL <-
 	most [s]
@@ -1132,8 +1132,8 @@ _xNIL <-
 # det most adj
 # pro most adj
 @POST
-  chpos(N(2),"RBS");	# most/RBS
-  pnrename(N(2),"_premod");
+  chpos(N2,"RBS");	# most/RBS
+  pnrename(N2,"_premod");
   group(2,3,"_adj");
 @RULES
 _xNIL <-
@@ -1147,9 +1147,9 @@ _xNIL <-
 @PRE
 <1,1> varz("pos25 most-adj");
 @POST
-  N("pos25 most-adj",1) = 1;
-  chpos(N(1),"JJS");	# most/JJS
-  pnrename(N(1),"_adj");
+  N1."pos25 most-adj" = 1;
+  chpos(N1,"JJS");	# most/JJS
+  pnrename(N1,"_adj");
 @RULES
 _xNIL <-
 	most [s]
@@ -1158,18 +1158,18 @@ _xNIL <-
 
 # most alpha
 @CHECK
-  if (!N("adj",3))
+  if (!N3.adj)
     fail();
 @POST
   alphatoadj(3);
-  if (!N("mypos",2))
+  if (!N2.mypos)
   	{
-	if (N(1))
-		chpos(N(2),"RBS");	# most/RBS
+	if (N1)
+		chpos(N2,"RBS");	# most/RBS
 	else
-		chpos(N(2),"JJS");	# most/JJS
+		chpos(N2,"JJS");	# most/JJS
 	}
-  pnrename(N(2),"_adj");	# most -> adj
+  pnrename(N2,"_adj");	# most -> adj
 @RULES
 _xNIL <-
 	_xWILD [opt match=(_det _pro)]
@@ -1182,11 +1182,11 @@ _xNIL <-
 # up
 # down
 @CHECK
-  if (N("mypos",3))
+  if (N3.mypos)
     fail();
 @POST
-  if (!N("mypos",3))
-    chpos(N(3),"RB");
+  if (!N3.mypos)
+    chpos(N3,"RB");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_xSTART \, _dbldash \- )]
@@ -1198,20 +1198,20 @@ _xNIL <-
 @PRE
 <2,2> varz("mypos");
 @CHECK
-  if (pnname(N(1)) == "_vg")
+  if (pnname(N1) == "_vg")
 	{
-	L("v") = N("verb node",1);
-	if (N("voice",1) != "active" && vconjq(L("v"),"-en"))
+	L.v = N1."verb node";
+	if (N1.voice != "active" && vconjq(L.v,"-en"))
 	  fail();
 	}
   else
 	{
-	if (!N("mypos",1) || N("mypos",1) == "VBN")
+	if (!N1.mypos || N1.mypos == "VBN")
 	  fail();
 	}
 @POST
-  if (!N("mypos",2))
-    chpos(N(2),"IN");	# prep/IN
+  if (!N2.mypos)
+    chpos(N2,"IN");	# prep/IN
 @RULES
 _xNIL <-
 	_xWILD [one match=(_verb _vg)]
@@ -1226,29 +1226,29 @@ _xNIL <-
 # copula
 # Note: "is off" -- some assign this as ADJ.
 @CHECK
-  if (N("mypos",3))
+  if (N3.mypos)
     fail();
-  L("txt") = nodesem(N(1));
-  S("copula") = copulaq(N(1));
+  L.txt = nodesem(N1);
+  S.copula = copulaq(N1);
   # Also check phrasal/prepositional.
-  S("rp/in") = phrprepverbq(N(1),N(3));
-  if (!S("copula") && !S("rp/in"))
+  S."rp/in" = phrprepverbq(N1,N3);
+  if (!S.copula && !S."rp/in")
     fail();
 @POST
   # If both, don't know how to decide.
   # Prefer prep/phrasal for now.
-  if (S("rp/in") == 1	# PHRASAL.
-    || S("rp/in") == 3) # Ambig. Choose phrasal, slight pref.
-    chpos(N(3),"RP");
-  else if (S("rp/in") == 2) # PREPOSITIONAL.
-    chpos(N(3),"IN");
+  if (S."rp/in" == 1	# PHRASAL.
+    || S."rp/in" == 3) # Ambig. Choose phrasal, slight pref.
+    chpos(N3,"RP");
+  else if (S."rp/in" == 2) # PREPOSITIONAL.
+    chpos(N3,"IN");
   else # Must be copula case.
-    chpos(N(3),"RB");	# up/RB down/RB out/RB off/RB
+    chpos(N3,"RB");	# up/RB down/RB out/RB off/RB
 
   # Reduce verb+particle to vg.
-  if (pnname(N(1)) == "_vg" && S("rp/in"))
+  if (pnname(N1) == "_vg" && S."rp/in")
     {
-	N("particle",1) = N(3);
+	N1.particle = N3;
     listadd(1,3,"true");	# Glom it together.
 	}
 @RULES
@@ -1264,25 +1264,25 @@ _xNIL <-
 # down
 # out
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
   # Require prepositional/phrasal verb.
-  S("num") = phrprepverbq(N(3),N(5));
-  if (!S("num"))
+  S.num = phrprepverbq(N3,N5);
+  if (!S.num)
     fail();
 @POST
-  if (!N("mypos",5))
+  if (!N5.mypos)
     {
-	if (N("stem",5) == "to")
-	 chpos(N(5),"TO");
-	else if (S("num") == 2)
-	  chpos(N(5),"IN");
+	if (N5.stem == "to")
+	 chpos(N5,"TO");
+	else if (S.num == 2)
+	  chpos(N5,"IN");
 	else # 1 or 3
-	  chpos(N(5),"RP");
+	  chpos(N5,"RP");
 	}
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_verb");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_noun _np)]
@@ -1297,24 +1297,24 @@ _xNIL <-
 # verb noun prep
 # Check for phrasal verb.
 @CHECK
-  if (N("mypos",5))
+  if (N5.mypos)
     fail();
-  if (N("pos25-particle",5))
+  if (N5."pos25-particle")
     fail();
 @POST
-  N("pos25-particle",5) = 1;
+  N5."pos25-particle" = 1;
 
-	if (copulaq(N(1)))
+	if (copulaq(N1))
 	  {
-	  chpos(N(5),"IN");	# eg, UP %   # 06/15/06 AM.
+	  chpos(N5,"IN");	# eg, UP %   # 06/15/06 AM.
 	  }
 	# See if kb has something.	# 5/31/06 AM.
-	else if (L("num") = phrprepverbq(N(1),N(5)))
+	else if (L.num = phrprepverbq(N1,N5))
 	  {
-	  if (L("num") == 2) # prepositional. # FIX. 06/18/06 AM.
-	    chpos(N(5),"IN");
+	  if (L.num == 2) # prepositional. # FIX. 06/18/06 AM.
+	    chpos(N5,"IN");
 	  else	# 1 or 3.
-	    chpos(N(5),"RP");	# Default.
+	    chpos(N5,"RP");	# Default.
 	  }
 #	else	# Default.
 #	  chpos(N(5),"RP");
@@ -1338,19 +1338,19 @@ _xNIL <-
 
 # as alpha prep
 @CHECK
-  if (!N("adj",2))
+  if (!N2.adj)
     fail();
-  if (N("verb",2) || N("noun",2))
+  if (N2.verb || N2.noun)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_adj");
-  pncopyvars(L("tmp2"),N(2));
-  fixadj(N(2));
+  pncopyvars(L.tmp2,N2);
+  fixadj(N2);
 
-  pnrename(N(1),"_adv");
-  if (!N("mypos",1))
-    chpos(N(1),"RB");
+  pnrename(N1,"_adv");
+  if (!N1.mypos)
+    chpos(N1,"RB");
 @RULES
 _xNIL <-
 	as [s]
@@ -1360,18 +1360,18 @@ _xNIL <-
 
 # as yet
 @CHECK
-  if (N("mypos",1) && N("mypos",2))
+  if (N1.mypos && N2.mypos)
     fail();
 @POST
-  if (!N("mypos",2))
+  if (!N2.mypos)
     {
-	chpos(N(2),"RB");
-	pnrename(N(2),"_adv");
+	chpos(N2,"RB");
+	pnrename(N2,"_adv");
 	}
-  if (!N("mypos",1))
+  if (!N1.mypos)
     {
-	chpos(N(1),"RB");
-	pnrename(N(1),"_adv");
+	chpos(N1,"RB");
+	pnrename(N1,"_adv");
 	}
 
 @RULES
@@ -1385,8 +1385,8 @@ _xNIL <-
 @PRE
 <1,1> varz("mypos");
 @POST
-  pnrename(N(1),"_adv");	# as -> adv.
-  chpos(N(1),"RB");	# as/RB
+  pnrename(N1,"_adv");	# as -> adv.
+  chpos(N1,"RB");	# as/RB
 @RULES
 _xNIL <-
 	as [s]
@@ -1398,7 +1398,7 @@ _xNIL <-
 @PRE
 <1,1> varz("mypos");
 @POST
-  chpos(N(1),"IN");
+  chpos(N1,"IN");
 @RULES
 _xNIL <-
 	as [s]
@@ -1409,11 +1409,11 @@ _xNIL <-
 
 # as
 @CHECK
-  if (N("mypos"))
+  if (N.mypos)
     fail();
 @POST
-  chpos(N(1),"IN");	# as/IN
-  pnrename(N(1),"_prep");
+  chpos(N1,"IN");	# as/IN
+  pnrename(N1,"_prep");
 @RULES
 _xNIL <-
 	as [s]
@@ -1421,11 +1421,11 @@ _xNIL <-
 
 # yet whether
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
-  chpos(N(1),"RB");	# yet/RB.
-  pnrename(N(1),"_adv");
+  chpos(N1,"RB");	# yet/RB.
+  pnrename(N1,"_adv");
 @RULES
 _xNIL <-
 	yet [s]
@@ -1434,11 +1434,11 @@ _xNIL <-
 
 # no adv
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
-  chpos(N(1),"RB");
-  pnrename(N(1),"_adv");
+  chpos(N1,"RB");
+  pnrename(N1,"_adv");
 @RULES
 _xNIL <-
 	no [s]
@@ -1448,12 +1448,12 @@ _xNIL <-
 # , compared
 # compared
 @CHECK
-  if (N("mypos",2))
+  if (N2.mypos)
     fail();
 @POST
-  chpos(N(2),"VBN");
-  N("voice",2) = "passive";
-  N("-en",2) = 1;
+  chpos(N2,"VBN");
+  N2.voice = "passive";
+  N2."-en" = 1;
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_xSTART \, when if as)]
@@ -1463,12 +1463,12 @@ _xNIL <-
 # alpha 's
 # alpha '
 @CHECK
-  if (!N("noun",1))
+  if (!N1.noun)
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_noun");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	_xALPHA
@@ -1480,7 +1480,7 @@ _xNIL <-
 #  if (N("mypos",1))
 #    fail();
 @POST
-  chpos(N(1),"IN");	# once/IN
+  chpos(N1,"IN");	# once/IN
 @RULES
 _xNIL <-
 	once [s]
@@ -1490,10 +1490,10 @@ _xNIL <-
 
 # num 's
 @POST
-  if (!N("mypos",2))
-    chpos(N(2),"POS");	# 's/POS
+  if (!N2.mypos)
+    chpos(N2,"POS");	# 's/POS
   group(1,2,"_adj");
-  N("ignorepos",1) = 1;
+  N1.ignorepos = 1;
 @RULES
 _xNIL <-
 	_xNUM
@@ -1502,16 +1502,16 @@ _xNIL <-
 
 # 's not verb
 @CHECK
-  if (!vconjq(N(4),"-en")
-   && !vconjq(N(4),"-ing"))
+  if (!vconjq(N4,"-en")
+   && !vconjq(N4,"-ing"))
     fail();
 @POST
-  L("tmp2") = N(2);
-  pnrename(N(2),"_be");
+  L.tmp2 = N2;
+  pnrename(N2,"_be");
   group(2,2,"_verb");
-  pncopyvars(L("tmp2"),N(2));
-  chpos(N(2),"VBZ");	# 's/VBZ
-  N("copula",2) = 1;
+  pncopyvars(L.tmp2,N2);
+  chpos(N2,"VBZ");	# 's/VBZ
+  N2.copula = 1;
 @RULES
 _xNIL <-
 	_xWILD [one match=(_noun _np _xALPHA)]
@@ -1522,12 +1522,12 @@ _xNIL <-
 
 # 's not dqan
 @POST
-  L("tmp2") = N(2);
-  pnrename(N(2),"_be");
+  L.tmp2 = N2;
+  pnrename(N2,"_be");
   group(2,2,"_verb");
-  pncopyvars(L("tmp2"),N(2));
-  chpos(N(2),"VBZ");
-  N("apos-s",2) = 1;
+  pncopyvars(L.tmp2,N2);
+  chpos(N2,"VBZ");
+  N2."apos-s" = 1;
 @RULES
 _xNIL <-
 	_xWILD [one match=(_noun _np _xALPHA)]
@@ -1541,13 +1541,13 @@ _xNIL <-
 # Webster's said
 # Note: actually, ambiguous verb/noun.
 @POST
-  chpos(N(1),"NP");
-  chpos(N(2),"POS");
-  L("tmp1") = N(1);
+  chpos(N1,"NP");
+  chpos(N2,"POS");
+  L.tmp1 = N1;
   group(1,2,"_noun");
-  pncopyvars(L("tmp1"),N(1));
-  clearpos(N(1),1,0);
-  N("apos-s",1) = 1;
+  pncopyvars(L.tmp1,N1);
+  clearpos(N1,1,0);
+  N1."apos-s" = 1;
 @RULES
 _xNIL <-
 	_xCAP [s]
@@ -1564,15 +1564,15 @@ _xNIL <-
 
 # 's alpha
 @CHECK
-  if (!N("noun",2))
+  if (!N2.noun)
     fail();
-  if (N("adj",2))
+  if (N2.adj)
     fail();
-  if (!singular(N(2)))
+  if (!singular(N2))
     fail();
 @POST
-  if (!N("mypos",1))
-   chpos(N(1),"POS");	# 's/POS
+  if (!N1.mypos)
+   chpos(N1,"POS");	# 's/POS
   alphatonoun(2);
 @RULES
 _xNIL <-
@@ -1582,21 +1582,21 @@ _xNIL <-
 
 # 's alpha
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
-  if (N("verb",2))
+  if (N2.verb)
     {
-	if (!vconjq(N(2),"-s")
-	 && !vconjq(N(2),"inf"))
+	if (!vconjq(N2,"-s")
+	 && !vconjq(N2,"inf"))
 	  fail();
 	}
-  else if (N("noun",2))
+  else if (N2.noun)
     {
-	if (!plural(N(2)))
+	if (!plural(N2))
 	  fail();
 	}
 @POST
-  chpos(N(1),"POS");	# 's/POS
+  chpos(N1,"POS");	# 's/POS
 @RULES
 _xNIL <-
 	_aposS
@@ -1605,9 +1605,9 @@ _xNIL <-
 
 # noun 's $
 @POST
-  chpos(N(2),"POS");	# 's/POS
+  chpos(N2,"POS");	# 's/POS
   group(1,2,"_adj");
-  N("apos-s",1) = 1;
+  N1."apos-s" = 1;
 @RULES
 _xNIL <-
 	_noun
@@ -1617,7 +1617,7 @@ _xNIL <-
 
 # 's $
 @POST
- chpos(N(1),"POS");	# 's/POS
+ chpos(N1,"POS");	# 's/POS
 @RULES
 _xNIL <-
 	_aposS
@@ -1626,12 +1626,12 @@ _xNIL <-
 
 # adj alpha
 @CHECK
-  if (!N("noun",2) && !N("unknown",2))
+  if (!N2.noun && !N2.unknown)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	_adj
@@ -1651,7 +1651,7 @@ _xNIL <-
 <2,2> var("noun");
 <2,2> var("verb");
 @CHECK
-  if (N("pos num",2) != 2)
+  if (N2."pos num" != 2)
 	fail();
 @POST
   alphatonoun(2);
@@ -1665,15 +1665,15 @@ _xNIL <-
 @PRE
 <2,2> varz("noun");
 @CHECK
-  if (!N("verb",2))
+  if (!N2.verb)
     fail();
-  if (!vconjq(N(2),"-ing")
-   && !vconjq(N(2),"-edn"))
+  if (!vconjq(N2,"-ing")
+   && !vconjq(N2,"-edn"))
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_verb");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	_conj
@@ -1683,13 +1683,13 @@ _xNIL <-
 
 # conj alpha noun
 @POST
-  L("done") = 0; # If found something.
-  if (N("noun",2) || N("adj",2))
+  L.done = 0; # If found something.
+  if (N2.noun || N2.adj)
 	{
-	if (singular(N(3)) && !N("cap",3))
+	if (singular(N3) && !N3.cap)
 	  {
 	  fixnpnonhead(2);
-	  L("done") = 1;
+	  L.done = 1;
 	  }
 	}
   noop();
@@ -1704,15 +1704,15 @@ _xNIL <-
 # fnword alpha verb
 # conj alpha verb
 @CHECK
-  if (!N("noun",2) && !N("unknown",2))
+  if (!N2.noun && !N2.unknown)
     fail();
 #  if (vconjq(N(2),"-ing")
 #   || vconjq(N(2),"-edn"))
 #    fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_fnword _conj)]
@@ -1739,13 +1739,13 @@ _xNIL <-
 
 # noun alpha verb
 @CHECK
-  if (!N("noun",2) && !N("unknown",2))
+  if (!N2.noun && !N2.unknown)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  posacct(N(2));
+  pncopyvars(L.tmp2,N2);
+  posacct(N2);
 @RULES
 _xNIL <-
 	_noun
@@ -1756,12 +1756,12 @@ _xNIL <-
 # idiom: pretty much
 # much
 @POST
-  L("tmp1") = N(1);
-  L("tmp2") = N(2);
+  L.tmp1 = N1;
+  L.tmp2 = N2;
   group(2,2,"_adv");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
   group(1,1,"_adv");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	pretty
@@ -1771,11 +1771,11 @@ _xNIL <-
 # that num ,
 # that money ,
 @CHECK
-  if (N("mypos",1) && N("mypos",1) != "DT")
+  if (N1.mypos && N1.mypos != "DT")
     fail();
 @POST
- chpos(N(1),"DT");	# that/DT.
-  pnrename(N(1),"_det");
+ chpos(N1,"DT");	# that/DT.
+  pnrename(N1,"_det");
 @RULES
 _xNIL <-
 	that [s except=(_det)]
@@ -1786,12 +1786,12 @@ _xNIL <-
 # that noun $
 # that dqan $
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
-  chpos(N(1),"DT");	# that/DT.
-  if (pnname(N(1)) == "_fnword")
-    pnrename(N(1),"_det");
+  chpos(N1,"DT");	# that/DT.
+  if (pnname(N1) == "_fnword")
+    pnrename(N1,"_det");
 @RULES
 _xNIL <-
 	that [s]
@@ -1802,12 +1802,12 @@ _xNIL <-
 
 # that $
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
-  chpos(N(1),"DT");	# that/DT.
-  if (pnname(N(1)) == "_fnword")
-    pnrename(N(1),"_noun");
+  chpos(N1,"DT");	# that/DT.
+  if (pnname(N1) == "_fnword")
+    pnrename(N1,"_noun");
 @RULES
 _xNIL <-
 	that [s]
@@ -1817,9 +1817,9 @@ _xNIL <-
 # that alpha
 # Idiomatic or highly preferred cases.
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_verb");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
 @RULES
 _xNIL <-
 	that [s]
@@ -1830,9 +1830,9 @@ _xNIL <-
 # alpha noun
 # gives us
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_verb");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	gives
@@ -1841,10 +1841,10 @@ _xNIL <-
 
 # noun adj noun
 @CHECK
-  if (!N("cap",2) && !N("num",2) && !N("possessive",3))
+  if (!N2.cap && !N2.num && !N3.possessive)
   	fail();
 @POST
-  pnrename(N(2),"_adj");	# noun -> adj
+  pnrename(N2,"_adj");	# noun -> adj
 @RULES
 _xNIL <-
 	_xWILD [one match=(_det _prep _pro _conj)]
@@ -1857,14 +1857,14 @@ _xNIL <-
 # those alpha
 # plural alpha
 @CHECK
-  if (!N("noun",2))
+  if (!N2.noun)
     fail();
-  if (!plural(N(2)))
+  if (!plural(N2))
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
   # _np
 @RULES
 _xNIL <-
@@ -1881,37 +1881,37 @@ _xNIL <-
 # such alpha alpha
 # plural reasoning.
 @POST
-  if (plural(N(3)))
+  if (plural(N3))
     {
-	L("done") = 1;
+	L.done = 1;
     fixnphead(3);
 	}
-  else if (vconjq(N(3),"-ing"))
-    L("done") = 1;
+  else if (vconjq(N3,"-ing"))
+    L.done = 1;
 
-  if (!L("done") && N(4))
+  if (!L.done && N4)
     {
-    if (plural(N(4)))
+    if (plural(N4))
       {
-	  L("done") = 1;
+	  L.done = 1;
       fixnphead(4);
 	  fixnpnonhead(3);
 	  }
-    else if (vconjq(N(4),"-ing"))
-      L("done") = 1;
+    else if (vconjq(N4,"-ing"))
+      L.done = 1;
 	}
 
-  if (!L("done") && N(5))
+  if (!L.done && N5)
     {
-    if (plural(N(5)))
+    if (plural(N5))
       {
-	  L("done") = 1;
+	  L.done = 1;
       fixnphead(5);
 	  fixnpnonhead(4);
 	  fixnpnonhead(3);
 	  }
-    else if (vconjq(N(5),"-ing"))
-      L("done") = 1;
+    else if (vconjq(N5,"-ing"))
+      L.done = 1;
 	}
 @RULES
 _xNIL <-
@@ -1924,7 +1924,7 @@ _xNIL <-
 
 # ever verb
 @POST
-  pnrename(N(1),"_adv");
+  pnrename(N1,"_adv");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(ever) except=(_adv)]
@@ -1934,12 +1934,12 @@ _xNIL <-
 
 # ^ like dqan
 @CHECK
-  if (N("mypos",3))
+  if (N3.mypos)
     fail();
-  if (pnname(N(3)) != "_fnword")
+  if (pnname(N3) != "_fnword")
     fail();
 @POST
-  pnrename(N(3),"_prep");
+  pnrename(N3,"_prep");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_xSTART \( _dbldash \, )]
@@ -1953,12 +1953,12 @@ _xNIL <-
 
 # something like
 @CHECK
-  if (N("mypos",2))
+  if (N2.mypos)
     fail();
-  if (pnname(N(2)) != "_fnword")
+  if (pnname(N2) != "_fnword")
     fail();
 @POST
-  pnrename(N(2),"_prep");
+  pnrename(N2,"_prep");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(something someone somewhat
@@ -1969,15 +1969,15 @@ _xNIL <-
 
 # alpha like
 @CHECK
-  if (pnname(N(2)) != "_fnword")
+  if (pnname(N2) != "_fnword")
     fail();
-  if (N("pos num",1) != 2)
+  if (N1."pos num" != 2)
     fail();
-  if (!N("verb",1) || !N("adj",1))
+  if (!N1.verb || !N1.adj)
     fail();
 @POST
   # Don't commit to verb-adj yet.
-  pnrename(N(2),"_prep");
+  pnrename(N2,"_prep");
 @RULES
 _xNIL <-
 	_xALPHA
@@ -1998,7 +1998,7 @@ _xNIL <-
 # this
 # Fixup of lone determiner.
 @CHECK
-  if (pnname(N(1)) != "_det")
+  if (pnname(N1) != "_det")
    fail();
 @POST
   group(1,1,"_noun");
@@ -2014,9 +2014,9 @@ _xNIL <-
 
 # to alpha
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
-  if (!vconjq(N(3),"inf")) # New function. # 06/15/06 AM.
+  if (!vconjq(N3,"inf")) # New function. # 06/15/06 AM.
     fail();
 @POST
   alphatovg(3,"active","VB");
@@ -2034,31 +2034,31 @@ _xNIL <-
 @PRE
 <1,1> varz("pos25 to-alph");
 @CHECK
-  if (N("adj",2) && N("verb",2) && vconjq(N(2),"-ing"))
+  if (N2.adj && N2.verb && vconjq(N2,"-ing"))
 	fail();
 @POST
-  N("pos25 to-alph",1) = 1;
-  if (N("unknown",2))
+  N1."pos25 to-alph" = 1;
+  if (N2.unknown)
     alphatonoun(2);
-  else if (vconjq(N(2),"-ing"))
+  else if (vconjq(N2,"-ing"))
 	{
-	if (N("adj",2))
+	if (N2.adj)
 		alphatoadj(2);
 	else
 		alphatoverb(2,"active","VBG");
 	}
-  else if (N("verb",2))
+  else if (N2.verb)
     {
-	if (vconjq(N(2),"inf")
-	 && !plural(N(2)) )
+	if (vconjq(N2,"inf")
+	 && !plural(N2) )
 	  {
 	  # Still ambiguous.	# 04/23/07 AM.
 #	  alphatoverb(2,"active","VB");	# 04/23/07 AM.
 	  }
-	else if (vconjq(N(2),"-en")
-	 || vconjq(N(2),"-ing"))
+	else if (vconjq(N2,"-en")
+	 || vconjq(N2,"-ing"))
 	  alphatoadj(2);
-	else if (N("noun",2))
+	else if (N2.noun)
 	  alphatonoun(2);
 	else
 		{
@@ -2066,11 +2066,11 @@ _xNIL <-
     alphatoverb(2,"active","VB");	# verb/VB [DEFAULT]	
 		}
 	}
-  else if (N("adj",2))
+  else if (N2.adj)
     alphatoadj(2);
-  else if (N("noun",2))
+  else if (N2.noun)
     alphatonoun(2);
-  else if (N("adv",2))
+  else if (N2.adv)
     alphatoadv(2);
   else # [DEFAULT]
     {
@@ -2096,15 +2096,15 @@ _xNIL <-
 
 # verb yet
 @CHECK
-  if (N("mypos",3))
+  if (N3.mypos)
     fail();
-  if (!N("verb",4))
+  if (!N4.verb)
     fail();
-  if (!vconjq(N(4),"-en"))
+  if (!vconjq(N4,"-en"))
     fail();
 @POST
-  chpos(N(3),"RB");	# yet/RB.
-  pnrename(N(3),"_adv");
+  chpos(N3,"RB");	# yet/RB.
+  pnrename(N3,"_adv");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_modal _have _be being)]
@@ -2117,8 +2117,8 @@ _xNIL <-
 @PRE
 <1,1> varz("done");
 @POST
-  N("done",1) = 1;
-  chpos(N(1),"VBP");
+  N1.done = 1;
+  chpos(N1,"VBP");
 @RULES
 _xNIL <-
 	have [s]
@@ -2126,9 +2126,9 @@ _xNIL <-
 
 # adv alpha
 @CHECK
-  if (!N("verb",2))
+  if (!N2.verb)
     fail();
-  if (!vconjq(N(2),"-ing"))
+  if (!vconjq(N2,"-ing"))
     fail();
 @POST
   alphatoverb(2,"active","VBG");
@@ -2143,24 +2143,24 @@ _xNIL <-
 # dqan alpha
 # NIBBLE.
 @CHECK
-  if (N("sem",3) != "date"
-   && !N("cap",3))
+  if (N3.sem != "date"
+   && !N3.cap)
     fail();
-  if (!N("noun",4))
+  if (!N4.noun)
     fail();
-  if (N("verb",4))
+  if (N4.verb)
     {
-	if (vconjq(N(4),"-ed") || vconjq(N(4),"-ing"))
+	if (vconjq(N4,"-ed") || vconjq(N4,"-ing"))
 	  fail();
-    if (singular(N(3)) && singular(N(4)))
+    if (singular(N3) && singular(N4))
       succeed();
 	fail();
 	}
 @POST
   alphatonoun(4); # adjnoun thingy.
   # Fix some caps from context.
-  if (N("mypos",3) == "NPS" && N("unknown",3) && singular(N(4)))
-	N("mypos",4) = "NP";	# noun(pl) -> noun(s)
+  if (N3.mypos == "NPS" && N3.unknown && singular(N4))
+	N4.mypos = "NP";	# noun(pl) -> noun(s)
 @RULES
 _xNIL <-
 	_xWILD [one match=(_det _pro)]
@@ -2174,11 +2174,11 @@ _xNIL <-
 @PRE
 <3,3> var("noun");
 @CHECK
-  if (N("unknown",2) && N("cap",2) && N("mypos",2) == "NPS")
+  if (N2.unknown && N2.cap && N2.mypos == "NPS")
 	succeed();
   fail();
 @POST
-  N("mypos",2) = "NP";
+  N2.mypos = "NP";
   fixnphead(3);
 @RULES
 _xNIL <-
@@ -2190,12 +2190,12 @@ _xNIL <-
 
 # alpha modal
 @CHECK
-  if (!N("noun",1))
+  if (!N1.noun)
     fail();
-  if (N("verb"))
+  if (N.verb)
     {
-	if (vconjq(N(1),"-ing")
-	 || vconjq(N(1),"-en"))
+	if (vconjq(N1,"-ing")
+	 || vconjq(N1,"-en"))
 	  fail();
 	}
 @POST
@@ -2210,9 +2210,9 @@ _xNIL <-
 # prep dqan alpha conj verb
 @CHECK
 # Todo: check v-v agreement.
-if (!N("noun",6))
+if (!N6.noun)
   fail();
-if (vvagree(N(6),N(8)))
+if (vvagree(N6,N8))
   fail();
 @POST
   fixnphead(6);
@@ -2231,8 +2231,8 @@ _xNIL <-
 # det verb
 # the verb
 @POST
-  pnrename(N(2),"_adj");	# verb -> adj
-  chpos(N(2),"JJ");
+  pnrename(N2,"_adj");	# verb -> adj
+  chpos(N2,"JJ");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(a the _premod)]
@@ -2241,9 +2241,9 @@ _xNIL <-
 
 # alpha by
 @CHECK
-  if (!N("verb",1))
+  if (!N1.verb)
     fail();
-  if (!vconjq(N(1),"-en"))
+  if (!vconjq(N1,"-en"))
     fail();
 @POST
  alphatoverb(1,0,0);
@@ -2256,9 +2256,9 @@ _xNIL <-
 # alpha than
 # Note: test comparative adj.
 @CHECK
-  L("txt") = strtolower(N("$text",1));
-  L("j") = adjconj(L("txt"));
-  if (L("j") != "JJR")
+  L.txt = strtolower(N1.$text);
+  L.j = adjconj(L.txt);
+  if (L.j != "JJR")
     fail();
 @POST
   alphatoadj(1);
@@ -2270,9 +2270,9 @@ _xNIL <-
 
 # , alpha prep
 @CHECK
-  if (!N("noun",2))
+  if (!N2.noun)
     fail();
-  if (N("verb",2) || N("adv",2))
+  if (N2.verb || N2.adv)
     fail();
 @POST
   fixnphead(2);
@@ -2286,10 +2286,10 @@ _xNIL <-
 
 # whose alpha
 @POST
-  if (N("verb",2))
+  if (N2.verb)
     {
-	N("verb",2) = 0;	# verb = 0
-	--N("pos num",2);
+	N2.verb = 0;	# verb = 0
+	--N2."pos num";
 	}
   alphaunambigred(2);
 @RULES
@@ -2300,15 +2300,15 @@ _xNIL <-
 
 # det num alpha alpha
 @CHECK
-  if (!N("noun",3) && !N("adj",3))
+  if (!N3.noun && !N3.adj)
     fail();
 @POST
-  if (plural(N(3)))
+  if (plural(N3))
     fixnphead(3);
-  else if (N("noun",4))
+  else if (N4.noun)
     {
 	fixnpnonhead(3);
-	if (plural(N(4)))
+	if (plural(N4))
 	  fixnphead(4);
 	}
 @RULES
@@ -2322,9 +2322,9 @@ _xNIL <-
 # dqan alpha adj
 # Post-np adj. ("outstanding").
 @CHECK
-  if (!N("noun",2))
+  if (!N2.noun)
     fail();
-  if (copulaq(N(2)))
+  if (copulaq(N2))
     fail();
 @POST
   fixnphead(2);
@@ -2345,17 +2345,17 @@ _xNIL <-
 
 # how many alpha
 @POST
-  if (N("noun",2) && N("adj",2))
+  if (N2.noun && N2.adj)
     {
-	if (N("verb",2))
+	if (N2.verb)
 	  {
-	  --N("pos num",2);
-	  N("verb",2) = 0;	# verb = 0
+	  --N2."pos num";
+	  N2.verb = 0;	# verb = 0
 	  }
 	}
-  else if (N("noun",2))
+  else if (N2.noun)
     alphatonoun(2);
-  else if (N("adj",2))
+  else if (N2.adj)
     alphatoadj(2);
 @RULES
 _xNIL <-
@@ -2367,18 +2367,18 @@ _xNIL <-
 @PRE
 <1,1> varz("pos25 when");
 @CHECK
- N("pos25 when",1) = 1;
- if (N("verb",2))
+ N1."pos25 when" = 1;
+ if (N2.verb)
    {
-   if (vconjq(N(2),"-ing")
-    || vconjq(N(2),"-en"))
+   if (vconjq(N2,"-ing")
+    || vconjq(N2,"-en"))
 	 fail();
    }
 @POST
-  if (N("verb",2))
+  if (N2.verb)
     {
-	--N("pos num",2);
-	N("verb",2) = 0;	# verb = 0
+	--N2."pos num";
+	N2.verb = 0;	# verb = 0
 	}
   alphaunambigred(2);
 @RULES
@@ -2389,9 +2389,9 @@ _xNIL <-
 
 # alpha alpha that
 @CHECK
-  if (!N("verb",2))
+  if (!N2.verb)
     fail();
-  if (!vconjq(N(2),"-ed"))
+  if (!vconjq(N2,"-ed"))
     fail();
 @POST
   alphatoverb(2,"active","VBD");
@@ -2405,9 +2405,9 @@ _xNIL <-
 # verb worth
 # Copied here.	# 04/21/07 AM.
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_prep");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_verb _vg)]
@@ -2433,15 +2433,15 @@ _xNIL <-
 
 # alpha alpha
 @CHECK
-  if (!N("noun",2))
+  if (!N2.noun)
     fail();
-  if (N("adj",2) || N("verb",2))
+  if (N2.adj || N2.verb)
     fail();
-  if (!N("adj",1) || !N("verb",1))
+  if (!N1.adj || !N1.verb)
     fail();
-  if (N("pos num",1) != 2)
+  if (N1."pos num" != 2)
     fail();
-  if (!vconjq(N(1),"-edn"))
+  if (!vconjq(N1,"-edn"))
     fail();
 @POST
   alphatonoun(2);
@@ -2455,9 +2455,9 @@ _xNIL <-
 # Note: eg, "the ship he runs is shoddy"
 # alpha be
 @CHECK
-  if (!N("noun",2))
+  if (!N2.noun)
     fail();
-  if (plural(N(2)))	# 04/22/07 AM.
+  if (plural(N2))	# 04/22/07 AM.
 	fail();
 @POST
   fixnphead(2);
@@ -2470,18 +2470,18 @@ _xNIL <-
 
 # adj num
 @POST
-  L("tmp2") = N(2);
-  if (!N(3))
+  L.tmp2 = N2;
+  if (!N3)
     {
     group(2,2,"_adj");
-    pncopyvars(L("tmp2"),N(2));
-    chpos(N(2),"CD");
+    pncopyvars(L.tmp2,N2);
+    chpos(N2,"CD");
     }
   else
     {
-	if (!N("mypos",3))
-	  chpos(N(3),"POS");
-	chpos(N(2),"CD");
+	if (!N3.mypos)
+	  chpos(N3,"POS");
+	chpos(N2,"CD");
 	group(2,3,"_adj");
 	}
 @RULES
@@ -2496,8 +2496,8 @@ _xNIL <-
 <1,1> varz("noun");	# 04/20/07 AM.
 @CHECK
   # Require prepositional/phrasal verb.
-  S("num") = phrprepverbq(N(1),N(2));
-  if (!S("num"))
+  S.num = phrprepverbq(N1,N2);
+  if (!S.num)
     fail();
 @POST
   alphatoverb(1,0,0);
@@ -2534,10 +2534,10 @@ _xNIL <-
 # while.
 # Note: while as a verb is specialized, ignoring for now.
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
 	fail();
 @POST
-  chpos(N(1),"IN");
+  chpos(N1,"IN");
 @RULES
 _xNIL <-
 	while [s except=(_noun _prep)]
@@ -2545,10 +2545,10 @@ _xNIL <-
 
 # past num
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_num");
-  pncopyvars(L("tmp1"),N(1));
-  chpos(N(1),"JJ");
+  pncopyvars(L.tmp1,N1);
+  chpos(N1,"JJ");
 @RULES
 _xNIL <-
 	past
@@ -2558,11 +2558,11 @@ _xNIL <-
 # dqan
 # det noun conj noun prep
 @POST
-  if (N("date",2) || N("date",4))
-    L("date") = 1;
+  if (N2.date || N4.date)
+    L.date = 1;
   group(2,4,"_noun");
-  if (L("date"))
-    N("date",2) = 1;
+  if (L.date)
+    N2.date = 1;
 @RULES
 _xNIL <-
 	_xWILD [one match=(_det)]
@@ -2575,7 +2575,7 @@ _xNIL <-
 # Note: special verbs.
 # beginning next
 @CHECK
-  if (!N("noun",1) && !N("verb",1))
+  if (!N1.noun && !N1.verb)
 	fail();
 @POST
   alphatoverb(2,"active","VBG"); # Conform Treebank.
@@ -2607,7 +2607,7 @@ _xNIL <-
 <1,1> var("verb");
 <1,1> varz("noun");
 @CHECK
-  if (!vconjq(N(1),"-en"))
+  if (!vconjq(N1,"-en"))
 	fail();
 @POST
   alphatoverb(1,"passive","VBN");
@@ -2620,9 +2620,9 @@ _xNIL <-
 
 # noun and noun alpha
 @CHECK
-  if (!N("noun",4))
+  if (!N4.noun)
 	fail();
-  if (!plural(N(4)))
+  if (!plural(N4))
 	fail();
 @POST
    alphatonoun(4);
@@ -2639,7 +2639,7 @@ _xNIL <-
 @PRE
 <2,2> var("adj");
 @CHECK
-  if (!plural(N(1)))
+  if (!plural(N1))
 	fail();
 @POST
   alphatoadj(2);
@@ -2657,7 +2657,7 @@ _xNIL <-
 <2,2> var("adv");
 <2,2> vareq("pos num",2);
 @CHECK
-  if (!plural(N(1)))
+  if (!plural(N1))
 	fail();
 @POST
   # Prefer adv, but may need some list of preferences
@@ -2676,7 +2676,7 @@ _xNIL <-
 <1,1> var("verb");
 <1,1> varz("adj");
 @CHECK
-  if (phrprepverbq(N(1),N(2)))
+  if (phrprepverbq(N1,N2))
 	fail();
 @POST
   fixnphead(1);
@@ -2688,11 +2688,11 @@ _xNIL <-
  
 # det num
 @POST
-  if (N("num",2) == 1)
-    N("mypos",2) = "NN";
+  if (N2.num == 1)
+    N2.mypos = "NN";
   else
-	N("mypos",2) = "NNS";
-  pnrename(N(2),"_noun");	# num -> noun
+	N2.mypos = "NNS";
+  pnrename(N2,"_noun");	# num -> noun
 @RULES
 _xNIL <-
 	_det
@@ -2720,8 +2720,8 @@ _xNIL <-
 @PRE
 <1,1> varz("mypos");
 @POST
-  pnrename(N(1),"_np");	# one -> np
-  chpos(N(1),"NN");	# one/NN
+  pnrename(N1,"_np");	# one -> np
+  chpos(N1,"NN");	# one/NN
 @RULES
 _xNIL <-
 	one [s]
@@ -2731,13 +2731,13 @@ _xNIL <-
 
 # if alpha
 @CHECK
-  if (!N("verb",2))
+  if (!N2.verb)
 	fail();
-  if (!vconjq(N(2),"inf"))
+  if (!vconjq(N2,"inf"))
 	fail();
 @POST
-  --N("pos num",2);
-  N("verb",2) = 0;	# verb = 0
+  --N2."pos num";
+  N2.verb = 0;	# verb = 0
   alphaunambigred(2);
 @RULES
 _xNIL <-
@@ -2792,11 +2792,11 @@ _xNIL <-
 
 # num alpha $
 @CHECK
-  if (!N("noun",2))
+  if (!N2.noun)
 	fail();
-  if (!singular(N(2)))
+  if (!singular(N2))
 	fail();
-  if (N("num",1) > 1900 && N("num",1) < 2015)
+  if (N1.num > 1900 && N1.num < 2015)
     succeed();
   fail();
 @POST
@@ -2812,13 +2812,13 @@ _xNIL <-
 @PRE
 <1,1> vareq("stem","get");
 @CHECK
-  if (!vconjq(N(2),"-en"))
+  if (!vconjq(N2,"-en"))
 	fail();
 @POST
-  pnrename(N(1),"_be");
-  L("tmp1") = N(1);
+  pnrename(N1,"_be");
+  L.tmp1 = N1;
   group(1,1,"_verb");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	_verb
@@ -2830,14 +2830,14 @@ _xNIL <-
 <1,1> vareq("stem","get");
 <2,2> var("verb");
 @CHECK
-  if (!vconjq(N(2),"-en"))
+  if (!vconjq(N2,"-en"))
 	fail();
 @POST
   alphatoverb(2,"passive","VBN");
-  pnrename(N(1),"_be");
-  L("tmp1") = N(1);
+  pnrename(N1,"_be");
+  L.tmp1 = N1;
   group(1,1,"_verb");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	_verb
@@ -2849,14 +2849,14 @@ _xNIL <-
 <2,2> var("cap");
 <5,5> var("noun");
 @CHECK
-  if (!vconjq(N(4),"-en"))
+  if (!vconjq(N4,"-en"))
 	fail();
-  if (N("mass",5))
+  if (N5.mass)
 	fail();
-  if (plural(N(5)))
+  if (plural(N5))
 	fail();
 @POST
-  pnrename(N(4),"_adj");	# verb -> adj
+  pnrename(N4,"_adj");	# verb -> adj
   fixnphead(5);
 
 @RULES
@@ -2873,11 +2873,11 @@ _xNIL <-
 @PRE
 <3,3> var("adj");
 @CHECK
-  if (!copulaq(N(1)))
+  if (!copulaq(N1))
 	fail();
 @POST
-  pnrename(N(2),"_adv");
-  chpos(N(2),"RB");	# so/RB
+  pnrename(N2,"_adv");
+  chpos(N2,"RB");	# so/RB
   alphatoadj(3);
 @RULES
 _xNIL <-
@@ -2890,9 +2890,9 @@ _xNIL <-
 @PRE
 <1,1> varz("pos25 before $");
 @POST
-  N("pos25 before $",1) = 1;
-  chpos(N(1),"RB");	# before/RB
-  pnrename(N(1),"_adv");
+  N1."pos25 before $" = 1;
+  chpos(N1,"RB");	# before/RB
+  pnrename(N1,"_adv");
 @RULES
 _xNIL <-
 	before [s]
@@ -2903,7 +2903,7 @@ _xNIL <-
 # , adj by
 @POST
   group(2,2,"_adjc");
-  N("ellipted-copula",2) = 1;
+  N2."ellipted-copula" = 1;
 @RULES
 _xNIL <-
 	\,
@@ -2913,7 +2913,7 @@ _xNIL <-
 
 # pro alpha $
 @POST
-  if (N("verb",2) && vconjq(N(2),"inf"))
+  if (N2.verb && vconjq(N2,"inf"))
 	alphatovg(2,"active","VBP");
 @RULES
 _xNIL <-
@@ -2938,10 +2938,10 @@ _xNIL <-
 @PRE
 <3,3> varz("mypos");
 @CHECK
-  if (!vconjq(N(3),"-ed"))
+  if (!vconjq(N3,"-ed"))
 	fail();
 @POST
-  chpos(N(3),"VBD");
+  chpos(N3,"VBD");
 @RULES
 _xNIL <-
 	_whword [s]
@@ -2966,12 +2966,12 @@ _xNIL <-
 
 # prep both alpha
 @CHECK
-  if (!N("noun",3) && !N("adj",3))
+  if (!N3.noun && !N3.adj)
 	fail();
 @POST
-  if (N("noun",3) && plural(N(3)))
+  if (N3.noun && plural(N3))
 	fixnphead(3);
-  else if (N("adj",3))
+  else if (N3.adj)
 	alphatoadj(3);
 @RULES
 _xNIL <-
@@ -2984,7 +2984,7 @@ _xNIL <-
 @PRE
 <2,2> var("verb");
 @CHECK
-  if (!vconjq(N(2),"-ing"))
+  if (!vconjq(N2,"-ing"))
 	fail();
 @POST
   alphatovg(2,"active","VBG");
@@ -3001,7 +3001,7 @@ _xNIL <-
 @PRE
 <1,1> varz("mypos");
 @POST
- chpos(N(1),"IN");	# before/IN
+ chpos(N1,"IN");	# before/IN
 # pnrename(N(1),"_prep");
 @RULES
 _xNIL <- before [s] @@
@@ -3009,9 +3009,9 @@ _xNIL <- before [s] @@
 # verb alpha alpha prep
 # Ex: was still well above
 @CHECK
-  if (N(2))
+  if (N2)
 	{
-	if (!N("adv",2))
+	if (!N2.adv)
 		fail();
 	}
 @POST
@@ -3031,9 +3031,9 @@ _xNIL <-
 <1,1> var("noun");
 <2,2> var("verb");
 @CHECK
-  if (!N("verb",1))
+  if (!N1.verb)
 	fail();
-  if (!vconjq(N(1),"-ing") || !vconjq(N(2),"-ing"))
+  if (!vconjq(N1,"-ing") || !vconjq(N2,"-ing"))
 	fail();
 @POST
   alphatoverb(2,"active","VBG");
@@ -3092,17 +3092,17 @@ _xNIL <-
 
 # prep num alpha _conj
 @CHECK
-  N("num") = num(N("$text",2));
-  if (N("num") < 1900 || N("num") > 2015)
+  N.num = num(N2.$text);
+  if (N.num < 1900 || N.num > 2015)
 	fail();
-  if (N("noun",2) && plural(N(2)))
+  if (N2.noun && plural(N2))
   	fail();
-  if (N("verb",2) && vconjq(N(2),"-s"))
+  if (N2.verb && vconjq(N2,"-s"))
   	fail();
 @POST
   alphatonoun(2);
-  chpos(N(2),"CD");	# num/CD.
-  L("tmp2") = N(2);
+  chpos(N2,"CD");	# num/CD.
+  L.tmp2 = N2;
   nountonp(2,1);
 @RULES
 _xNIL <-
@@ -3132,7 +3132,7 @@ _xNIL <-
 <4,4> var("verb");
 <5,5> varz("verb");
 @CHECK
-  if (!vconjq(N(4),"inf"))
+  if (!vconjq(N4,"inf"))
 	fail();
 @POST
   alphatovg(4,"active","VB");
@@ -3150,7 +3150,7 @@ _xNIL <-
 @PRE
 <2,2> var("verb");
 @CHECK
-  if (!verbfeat(N(2),"T3"))
+  if (!verbfeat(N2,"T3"))
 	fail();
 @POST
   alphatoverb(2,0,"VBP");
@@ -3167,9 +3167,9 @@ _xNIL <-
 <2,2> var("verb");
 <4,4> var("verb");
 @CHECK
-  if (!verbfeat(N(2),"T3"))
+  if (!verbfeat(N2,"T3"))
 	fail();
-  if (!vconjq(N(4),"inf"))
+  if (!vconjq(N4,"inf"))
 	fail();
 @POST
   alphatoverb(4,"active","VB");
@@ -3201,17 +3201,17 @@ _xNIL <-
 @PRE
 <7,7> var("noun");
 @CHECK
-  if (!N("noun",6) && !N("adj",6))
+  if (!N6.noun && !N6.adj)
 	fail();
-  if (!vconjq(N(1),"-en"))
+  if (!vconjq(N1,"-en"))
 	fail();
 @POST
-  if (!N("voice",1))
+  if (!N1.voice)
 	{
-	if (pnname(N(1)) == "_vg")
-	  fixvg(N(1),"passive","VBN");
+	if (pnname(N1) == "_vg")
+	  fixvg(N1,"passive","VBN");
 	else
-	  fixverb(N(1),"passive","VBN");
+	  fixverb(N1,"passive","VBN");
 	}
   fixnphead(7);
   fixnpnonhead(6);
@@ -3233,24 +3233,24 @@ _xNIL <-
 @PRE
 <2,2> vareq("stem","by");
 @POST
-  if (N("noun",3) && plural(N(3)))
+  if (N3.noun && plural(N3))
 	fixnphead(3);
-  else if (!N(4))	# One alpha
+  else if (!N4)	# One alpha
 	{
 	}
-  else if (!N(5))	# Two alphas
+  else if (!N5)	# Two alphas
 	{
-	if (N("noun",4) && plural(N(4)))
+	if (N4.noun && plural(N4))
 	  fixnphead(4);
  	}
   else	# Three alphas
  	{
-	if (N("noun",4) && plural(N(4)))
+	if (N4.noun && plural(N4))
 	  fixnphead(4);
-	else if (N("noun",5) && plural(N(5)))
+	else if (N5.noun && plural(N5))
 	  {
 	  fixnphead(5);
-	  if (N("adj",4) || N("noun",4))
+	  if (N4.adj || N4.noun)
 		fixnpnonhead(4);
 	  }
  	}
@@ -3270,9 +3270,9 @@ _xNIL <-
 <2,2> var("noun");
 <3,3> var("verb");
 @CHECK
-  if (!plural(N(2)))
+  if (!plural(N2))
   	fail();
-  if (!vconjq(N(3),"-ing"))
+  if (!vconjq(N3,"-ing"))
   	fail();
 @POST
   alphatovg(3,"active","VBG");
@@ -3292,30 +3292,30 @@ _xNIL <-
 <1,1> varz("proposs");
 <2,2> var("verb");
 @CHECK
-  S("num") = phrprepverbq(N(2),N(3));
-  if (!S("num"))
+  S.num = phrprepverbq(N2,N3);
+  if (!S.num)
 	fail();
-  if (vconjq(N(2),"inf") || vconjq(N(3),"-s"))
+  if (vconjq(N2,"inf") || vconjq(N3,"-s"))
   	fail();
 @POST
-  if (vconjq(N(2),"-edn"))	# ambig
-  	L("pos") = 0;
-  else if (vconjq(N(2),"-ed"))
-	L("pos") = "VBD";
-  else if (vconjq(N(2),"-en"))
-	L("pos") = "VBD";
+  if (vconjq(N2,"-edn"))	# ambig
+  	L.pos = 0;
+  else if (vconjq(N2,"-ed"))
+	L.pos = "VBD";
+  else if (vconjq(N2,"-en"))
+	L.pos = "VBD";
   else
-	L("pos") = "VBP";
-  alphatoverb(2,0,L("pos"));
-  if (!N("mypos",3))
+	L.pos = "VBP";
+  alphatoverb(2,0,L.pos);
+  if (!N3.mypos)
     {
-    if (N(4))
-      chpos(N(3),"IN");	# prep/IN
-    else if (S("num") == 1 # PHRASAL.
-     || S("num") == 3)
-      chpos(N(3),"RP");	# prep/RP
+    if (N4)
+      chpos(N3,"IN");	# prep/IN
+    else if (S.num == 1 # PHRASAL.
+     || S.num == 3)
+      chpos(N3,"RP");	# prep/RP
     else
-	  chpos(N(3),"IN");	# prep/IN
+	  chpos(N3,"IN");	# prep/IN
 	}
 @RULES
 _xNIL <-
@@ -3330,16 +3330,16 @@ _xNIL <-
 @PRE
 <6,6> var("cap");
 @POST
-  N("ellipted-that",6) = 1;
-  if (literal(N(5)))
+  N6."ellipted-that" = 1;
+  if (literal(N5))
     fixnphead(5);
-  L("tmp5") = N(5);
+  L.tmp5 = N5;
   group(1,5,"_np");
-  pncopyvars(L("tmp5"),N(1));
-  clearpos(N(1),1,1);
+  pncopyvars(L.tmp5,N1);
+  clearpos(N1,1,1);
   # Really it's equivalent to "when"!
   group(1,1,"_whword");
-  N("stem",1) = "when";
+  N1.stem = "when";
   group(1,1,"_fnword");
 @RULES
 _xNIL <-
@@ -3374,9 +3374,9 @@ _xNIL <-
 <1,1> varne("stem","to");
 <2,2> var("noun");
 @CHECK
-  if (N("verb",2))
+  if (N2.verb)
 	{
-    if (vconjq(N(2),"-ing"))
+    if (vconjq(N2,"-ing"))
 	  fail();	# Ambig.
 	}
 @POST
@@ -3393,7 +3393,7 @@ _xNIL <-
 <1,1> vareq("stem","to");
 @CHECK
   dqaninfo(2,3,4,5);
-  if (!numbersagree(S("first"),N(6)))
+  if (!numbersagree(S.first,N6))
 	fail();
 @POST
   fixnphead(6);
@@ -3413,14 +3413,14 @@ _xNIL <-
 <3,3> var("verb");
 @CHECK
 # Todo: nvagree.
-  if (plural(N(2)))
+  if (plural(N2))
   	{
-	if (!vconjq(N(3),"inf") && !vconjq(N(3),"-ed"))
+	if (!vconjq(N3,"inf") && !vconjq(N3,"-ed"))
 		fail();
 	}
   else
     {
-	if (!vconjq(N(3),"-s") && !vconjq(N(3),"-ed"))
+	if (!vconjq(N3,"-s") && !vconjq(N3,"-ed"))
 		fail();
 	}
 @POST
@@ -3453,11 +3453,11 @@ _xNIL <-
 @PRE
 <2,2> var("verb");
 @CHECK
-  if (N("adv",2) && N("verb",3))
+  if (N2.adv && N3.verb)
   	fail();	# Another interp.
-  if (!N("noun",3) && !N("adj",3))
+  if (!N3.noun && !N3.adj)
   	fail();
-  if (vconjq(N(2),"-ing"))
+  if (vconjq(N2,"-ing"))
   	fail();
 @POST
   alphatovg(2,0,"VBP");
@@ -3485,10 +3485,10 @@ _xNIL <-
 @PRE
 <3,3> varz("pos25 v-a-conj-a");
 @POST
-  N("pos25 v-a-conj-a",3) = 1;
-  if ((N("noun",2) || N("adj",2)) && !N("verb",2))
+  N3."pos25 v-a-conj-a" = 1;
+  if ((N2.noun || N2.adj) && !N2.verb)
   	{
-	if (!N("adj",4))
+	if (!N4.adj)
 	  alphatonoun(2);
 	}
 @RULES
@@ -3506,9 +3506,9 @@ _xNIL <-
 <3,3> var("verb");
 <3,3> varz("noun");
 @CHECK
-  if (N("stem",1) != "be" && N("stem",1) != "have")
+  if (N1.stem != "be" && N1.stem != "have")
   	fail();
-  if (!vconjq(N(3),"inf"))
+  if (!vconjq(N3,"inf"))
   	fail();
 @POST
   alphatoverb(3,"active","VB");
@@ -3526,7 +3526,7 @@ _xNIL <-
 @PRE
 <4,4> var("verb");
 @CHECK
-  if (!vconjq(N(4),"-ed"))
+  if (!vconjq(N4,"-ed"))
   	fail();
 @POST
   alphatovg(4,"active","VBD");

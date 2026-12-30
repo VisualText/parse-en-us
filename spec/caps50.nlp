@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
@@ -16,14 +16,14 @@ L("hello") = 0;
 @PRE
 <3,3> cap();
 @CHECK
-  if (N("quoted",3))
+  if (N3.quoted)
   	{
 	# Probably a caps region...
-	if (X("quoted caps") > X("quoted prose"))
+	if (X."quoted caps" > X."quoted prose")
 		fail();
 	}
 @POST
-  N("newsent",3) = 1;
+  N3.newsent = 1;
   noop();
 @RULES
 _xNIL <-
@@ -34,8 +34,8 @@ _xNIL <-
 
 # Defer decisions on start of sentence.
 @POST
-  N("newsent",2) = 1;
-  if (N("unknown",2))
+  N2.newsent = 1;
+  if (N2.unknown)
   	fixnphead(2);
   else
     noop();
@@ -59,11 +59,11 @@ _xNIL <-
 
 # ^ alpha
 @CHECK
-  if (N("verb",2) && !vconjq(N(2),"inf"))
+  if (N2.verb && !vconjq(N2,"inf"))
 	succeed();	# Inflected verb.
   fail();
 @POST
-  N("newsent") = 1;
+  N.newsent = 1;
   noop();	# Hide from cap glomming.
 @RULES
 _xNIL <-
@@ -93,11 +93,11 @@ _xNIL <-
 
 # ^ cap date
 @CHECK
-  if (N("sem",3) != "date"
-	 && !N("acronym",3))	# 04/23/07 AM.
+  if (N3.sem != "date"
+	 && !N3.acronym)	# 04/23/07 AM.
     fail();
 @POST
-  N("newsent",2) = 1;
+  N2.newsent = 1;
   noop();	# Don't throw proper noun on first guy.
 @RULES
 _xNIL <-
@@ -108,8 +108,8 @@ _xNIL <-
 
 # cap prep cap
 @POST
-  cappos(N(1),0);
-  cappos(N(3),0);
+  cappos(N1,0);
+  cappos(N3,0);
 @RULES
 _xNIL <-
 	_xCAP [s]
@@ -123,14 +123,14 @@ _xNIL <-
 <2,2> var("cap");
 @POST
 #  chpos(N(3),"POS");	# Don't really know yet.
-  L("fst") = N(2);
-  L("lst") = lasteltnode(2);
-  setposrange(L("fst"),L("lst"),"NP");
+  L.fst = N2;
+  L.lst = lasteltnode(2);
+  setposrange(L.fst,L.lst,"NP");
   group(2,2,"_caps");
   setunsealed(2,"true");	# 07/10/12 AM.
   group(2,2,"_noun");
   setunsealed(2,"true");	# 07/10/12 AM.
-  N("ne",2) = 1;
+  N2.ne = 1;
 #  group(2,3,"_adj");
 #  clearpos(N(2),1,0);
 #  N("possessive",2) = 1;
@@ -146,16 +146,16 @@ _caps [layer=_noun] <-
 @PRE
 <1,1> var("cap");
 @POST
-  L("fst") = N(1);
-  L("lst") = lasteltnode(1);
-  setposcaps(L("fst"),L("lst"));
+  L.fst = N1;
+  L.lst = lasteltnode(1);
+  setposcaps(L.fst,L.lst);
   group(1,1,"_caps");
   setunsealed(1,"true");	# 07/10/12 AM.
   group(1,1,"_noun");
   setunsealed(1,"true");	# 07/10/12 AM.
-  clearpos(N(1),1,0);
-  N("cap",1) = 1;
-  N("number",1) = number(L("lst"));
+  clearpos(N1,1,0);
+  N1.cap = 1;
+  N1.number = number(L.lst);
 @RULES
 _xNIL <-
 	_xWILD [min=2 fail=(_xPUNCT _qEOS _xNUM)]
@@ -163,12 +163,12 @@ _xNIL <-
 
 # cap cap apos
 @POST
-  N("cap",3) = 1;
-  N("noun",3) = 1;
-  L("tmp3") = N(3);
+  N3.cap = 1;
+  N3.noun = 1;
+  L.tmp3 = N3;
   group(3,3,"_noun");
   setunsealed(3,"true");	# 07/10/12 AM.
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
 @RULES
 _xNIL <-
 	_xSTART
@@ -180,19 +180,19 @@ _xNIL <-
 
 # city , state
 @POST
-  L("lst") = lasteltnode(2);
-  setposrange(N(2),L("lst"),"NP");	# 05/03/05 AM.
-  L("tmp4") = N(4);
+  L.lst = lasteltnode(2);
+  setposrange(N2,L.lst,"NP");	# 05/03/05 AM.
+  L.tmp4 = N4;
   group(2,2,"_city");
   group(2,5,"_citystate");
   group(2,2,"_noun");
-  pncopyvars(L("tmp4"),N(2));
-  chpos(N(2),0);		# 05/03/05 AM.
-  clearpos(N(2),1,0);
+  pncopyvars(L.tmp4,N2);
+  chpos(N2,0);		# 05/03/05 AM.
+  clearpos(N2,1,0);
 #  chpos(N(2),"NP");	# 05/03/05 AM.
-  N("cap",2) = 1;
-  N("glom comma",2) = 1; # Can glom comma to the right.
-  N("sem",2) = "geoloc";	# 04/21/07 AM.
+  N2.cap = 1;
+  N2."glom comma" = 1; # Can glom comma to the right.
+  N2.sem = "geoloc";	# 04/21/07 AM.
 @RULES
 _xNIL <-
 	_xWILD [s opt fail=(_xCAP)]
@@ -205,13 +205,13 @@ _xNIL <-
 
 # Uknown word at start of sentence etc.
 @CHECK
-  if (!N("unknown",2))
+  if (!N2.unknown)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  N("cap",2) = 1;
+  pncopyvars(L.tmp2,N2);
+  N2.cap = 1;
 @RULES
 _xNIL <-
 	_xWILD [one match=(_qEOS _conj)]
@@ -225,20 +225,20 @@ _xNIL <-
 	@@
 
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  N("cap",2) = 1;
-  N("ne",2) = 1;
-  cappos(N(2),0);
+  pncopyvars(L.tmp2,N2);
+  N2.cap = 1;
+  N2.ne = 1;
+  cappos(N2,0);
 
   # Some domain semantics.
-  L("lc") = strtolower(N("$text",2));
-  if (finddictattr(L("lc"),"persname"))
+  L.lc = strtolower(N2.$text);
+  if (finddictattr(L.lc,"persname"))
     {
-    N("ne type",2) = "person";
-	N("sem",2) = "name";
-    N("ne type conf",2) = 50;
+    N2."ne type" = "person";
+	N2.sem = "name";
+    N2."ne type conf" = 50;
 	}
 @RULES
 _xNIL <-
@@ -251,14 +251,14 @@ _xNIL <-
 # alpha num
 # cap num
 @CHECK
-  if (!N("unknown",1))
+  if (!N1.unknown)
     fail();
 @POST
-  chpos(N(1),"NP");
+  chpos(N1,"NP");
   group(1,2,"_noun");
-  clearpos(N(1),1,0);
-  N("cap",1) = 1;
-  N("ne",1) = 1;
+  clearpos(N1,1,0);
+  N1.cap = 1;
+  N1.ne = 1;
 @RULES
 _xNIL <- #10
 	_xCAP
@@ -272,43 +272,43 @@ _xNIL <- #10
 <1,1> lowercase();
 <3,3> lowercase();
 @CHECK
-  if (N("adj",2) && N("noun",2))
+  if (N2.adj && N2.noun)
     fail();	# 01/04/05 AM.
 @POST
-  L("tmp2") = N(2);
-  if (N("noun",2) || !N("adj",2))
+  L.tmp2 = N2;
+  if (N2.noun || !N2.adj)
     {
     group(2,2,"_noun");
-    pncopyvars(L("tmp2"),N(2));
- 	cappos(N(2),0);
+    pncopyvars(L.tmp2,N2);
+ 	cappos(N2,0);
 	}
   else
     {
     group(2,2,"_adj");
-    pncopyvars(L("tmp2"),N(2));
+    pncopyvars(L.tmp2,N2);
 	}
-  N("cap",2) = 1;
-  N("ne",2) = 1;
-  N("stem",2) = N("$text",2);
+  N2.cap = 1;
+  N2.ne = 1;
+  N2.stem = N2.$text;
 
   # Some domain semantics.
-  L("lc") = strtolower(N("$text",2));
-  if (finddictattr(L("lc"),"persname"))
+  L.lc = strtolower(N2.$text);
+  if (finddictattr(L.lc,"persname"))
     {
-    N("ne type",2) = "person";
-    N("ne type conf",2) = 50;
-	N("sem",2) = "name";
-	N("ne",2) = 1;
+    N2."ne type" = "person";
+    N2."ne type conf" = 50;
+	N2.sem = "name";
+	N2.ne = 1;
 	}
-  else if (N("unknown",2))
+  else if (N2.unknown)
     {
 	# A bit of morph.
-	if (strendswith(L("lc"),"tv"))
+	if (strendswith(L.lc,"tv"))
 	  {
-	  N("ne type",2) = "organization";
-      N("ne type conf",2) = 50;
-	  N("sem",2) = "organization";
-	  N("ne",2) = 1;
+	  N2."ne type" = "organization";
+      N2."ne type conf" = 50;
+	  N2.sem = "organization";
+	  N2.ne = 1;
 	  }
 	}
 @RULES
@@ -320,11 +320,11 @@ _xNIL <-
 
 # cap & cap
 @POST
-  L("tmp1") = lasteltnode(1);
-  setposrange(N(1),L("tmp1"),"NP");
-  L("tmp3") = lasteltnode(3);
-  setposrange(N(3),L("tmp3"),"NP");
-  pncopyvars(L("tmp3"));
+  L.tmp1 = lasteltnode(1);
+  setposrange(N1,L.tmp1,"NP");
+  L.tmp3 = lasteltnode(3);
+  setposrange(N3,L.tmp3,"NP");
+  pncopyvars(L.tmp3);
   sclearpos(1,0);
   single();
 @RULES
@@ -337,12 +337,12 @@ _caps [layer=_noun unsealed] <-
 @PRE
 <1,1> lowercase();
 @POST
-  chpos(N(4),"POS");	# 5/24/06 AM.
-  if (N(3))
-    L("last") = lasteltnode(3);
+  chpos(N4,"POS");	# 5/24/06 AM.
+  if (N3)
+    L.last = lasteltnode(3);
   else
-    L("last") = N(2);
-  fixnouns(N(2),L("last"));
+    L.last = N2;
+  fixnouns(N2,L.last);
   group(2,3,"_caps");
   setunsealed(2,"true");	# 07/10/12 AM.
   group(2,2,"_noun");
@@ -350,10 +350,10 @@ _caps [layer=_noun unsealed] <-
 #  N("posarr",2) = "NP";	# 06/26/06 AM.
 #  N("posarr len",2) = 1;	# 06/26/06 AM.
 #  chpos(N(2),"NP");		# 06/26/06 AM.
-  N("ne",2) = 1;
+  N2.ne = 1;
   group(2,3,"_adj");
-  clearpos(N(2),1,0);
-  N("possessive",2) = 1;
+  clearpos(N2,1,0);
+  N2.possessive = 1;
 @RULES
 _caps [layer=_noun] <-
 	_xWILD [s one match=(_xALPHA _xSTART _aposS \, _dbldash)]
@@ -366,21 +366,21 @@ _caps [layer=_noun] <-
 @PRE
 <1,1> lowercase();
 @POST
-  L("n") = N(2);
-  L("posarr") = sameposrange(N(2),L("n"));
-  if (!L("posarr"))
+  L.n = N2;
+  L.posarr = sameposrange(N2,L.n);
+  if (!L.posarr)
     "err.txt" << "[More than one POS in caps list.]\n";
-  pncopyvars(L("n"));
-  L("last") = lasteltnode(3);
-  forceposrange(N(2),L("last"),"NP");	# 04/21/07 AM.
+  pncopyvars(L.n);
+  L.last = lasteltnode(3);
+  forceposrange(N2,L.last,"NP");	# 04/21/07 AM.
   group(2,3,"_caps");
   setunsealed(2,"true");	# 07/10/12 AM.
   group(2,2,"_noun");
   setunsealed(2,"true");	# 07/10/12 AM.
-  clearpos(N(2),1,0);
-  N("cap",2) = 1;
-  N("sem",2) = "name";
-  N("ne",2) = 1;
+  clearpos(N2,1,0);
+  N2.cap = 1;
+  N2.sem = "name";
+  N2.ne = 1;
 @RULES
 #_caps [layer=_noun] <-
 _xNIL <-
@@ -395,26 +395,26 @@ _xNIL <-
 	@@
 
 @POST
-  L("first") = N(1);
-  L("last") = lasteltnode(2);
-  L("sem") = pnvar(L("last"),"sem");
-  if (!L("sem"))
-    L("sem") = "name";
-  setposrange(L("first"),L("last"),"NP");
-  L("ne text") = phrasetext();
+  L.first = N1;
+  L.last = lasteltnode(2);
+  L.sem = pnvar(L.last,"sem");
+  if (!L.sem)
+    L.sem = "name";
+  setposrange(L.first,L.last,"NP");
+  L."ne text" = phrasetext();
   group(1,2,"_caps");
   setunsealed(1,"true");	# 07/10/12 AM.
   group(1,1,"_noun");
   setunsealed(1,"true");	# 07/10/12 AM.
-  clearpos(N(1),1,0);
-  if (L("sem"))
-  N("sem",1) = L("sem");
-  N("stem",1) = phrasetext();
-  N("ne text",1) = L("ne text");
-  N("ne type",1) = "person";
-  N("ne",1) = 1;
-    N("ne type conf",1) = 50;
-  N("cap",1) = 1;
+  clearpos(N1,1,0);
+  if (L.sem)
+  N1.sem = L.sem;
+  N1.stem = phrasetext();
+  N1."ne text" = L."ne text";
+  N1."ne type" = "person";
+  N1.ne = 1;
+    N1."ne type conf" = 50;
+  N1.cap = 1;
 @RULES
 _xNIL <-
 	_xWILD [one match=(_title _letabbr _letlet)]
@@ -423,30 +423,30 @@ _xNIL <-
 
 # Two caps in a row, even if reduced.
 @CHECK
-  if (N("ne type",1))	# Don't glom known entities.
+  if (N1."ne type")	# Don't glom known entities.
     fail();
 @POST
-  L("first") = N(1);
-  L("last") = lasteltnode(2);
-  L("sem") = pnvar(L("last"),"sem");
-  if (!L("sem"))
-    L("sem") = "name";
-  setposrange(L("first"),L("last"),"NP");
-  L("ne text") = phrasetext();
-  L("caps arr")[0] = N("$text",1);
-  L("caps arr")[1] = N("$text",2);
+  L.first = N1;
+  L.last = lasteltnode(2);
+  L.sem = pnvar(L.last,"sem");
+  if (!L.sem)
+    L.sem = "name";
+  setposrange(L.first,L.last,"NP");
+  L."ne text" = phrasetext();
+  L."caps arr"[0] = N1.$text;
+  L."caps arr"[1] = N2.$text;
   group(1,2,"_caps");
   setunsealed(1,"true");	# 07/10/12 AM.
   group(1,1,"_noun");
   setunsealed(1,"true");	# 07/10/12 AM.
-  clearpos(N(1),1,0);
-  if (L("sem"))
-  N("sem",1) = L("sem");
-  N("ne text",1) = N("stem",1) = L("ne text");
-  N("ne",1) = 1;
-  N("cap",1) = 1;
-  if (L("caps arr"))
-    N("caps arr",1) = L("caps arr");
+  clearpos(N1,1,0);
+  if (L.sem)
+  N1.sem = L.sem;
+  N1."ne text" = N1.stem = L."ne text";
+  N1.ne = 1;
+  N1.cap = 1;
+  if (L."caps arr")
+    N1."caps arr" = L."caps arr";
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_xCAP _title
@@ -458,7 +458,7 @@ _xNIL <-
 
 @POST
   pncopyvars(1);
-  S("mypos") = "NP";
+  S.mypos = "NP";
   single();
 @RULES
 _caps [layer=_noun unsealed] <-
@@ -467,14 +467,14 @@ _caps [layer=_noun unsealed] <-
 	@@
 
 @POST
-  chpos(N(3),"POS");
-  L("tmp2") = N(2);
+  chpos(N3,"POS");
+  L.tmp2 = N2;
   group(2,2,"_caps");
   setunsealed(2,"true");	# 07/10/12 AM.
   group(2,2,"_noun");
   setunsealed(2,"true");	# 07/10/12 AM.
-  pncopyvars(L("tmp2"),N(2));
-  chpos(N(2),"NP");
+  pncopyvars(L.tmp2,N2);
+  chpos(N2,"NP");
 @RULES
 _xNIL <-
 	_xWILD [s one fail=(_xCAP)]
@@ -485,8 +485,8 @@ _xNIL <-
 @PRE
 <1,1> lowercase();
 @POST
-  chpos(N(2),"NP");
-  chpos(N(3),"POS");
+  chpos(N2,"NP");
+  chpos(N3,"POS");
   pncopyvars(2);
   sclearpos(1,0);
   singler(2,3);
@@ -499,8 +499,8 @@ _caps [layer=_noun unsealed] <-
 
 # cap apos eos
 @POST
-  chpos(N(2),"NP");
-  chpos(N(3),"POS");
+  chpos(N2,"NP");
+  chpos(N3,"POS");
   pncopyvars(2);
   sclearpos(1,0);
   singler(2,3);
@@ -517,49 +517,49 @@ _caps [layer=_noun unsealed] <-
 <1,1> varz("mypos");
 #<1,1> varz("adj");	# 04/20/07 AM. # Commented 05/19/07 AM.
 @POST
-  N("caps50 lonecap") = 1;
+  N."caps50 lonecap" = 1;
   # Todo: Fun to assess start of new sentence here.
-  L("newsent") = isnewsentence(N(1));
-  L("tmp1") = N(1);				# 06/27/06 AM.
-  if (!L("newsent"))
+  L.newsent = isnewsentence(N1);
+  L.tmp1 = N1;				# 06/27/06 AM.
+  if (!L.newsent)
     {
 # Try restricting this.	# 05/22/07 AM.
-	if (literal(N(1)) && N("unknown",1))
+	if (literal(N1) && N1.unknown)
 	  {
 	  group(1,1,"_noun");		# 06/27/06 AM.
       setunsealed(1,"true");	# 07/10/12 AM.
-	  pncopyvars(L("tmp1"),N(1));	# 06/27/06 AM.
+	  pncopyvars(L.tmp1,N1);	# 06/27/06 AM.
 	  }
-    N("cap") = 1;
-	N("ne") = 1;
+    N.cap = 1;
+	N.ne = 1;
 #	if (pnname(N(1)) == "_noun" || pnname(N(1)) == "_adj")
 #	if (N("noun",1) || N("adj",1))	# 05/22/07 AM.
-   	  cappos(N(1),0);	# 05/10/07 AM.
+   	  cappos(N1,0);	# 05/10/07 AM.
 #	  fixnoun(N(1));
 	}
   else # First word of text zone is cap.
     {
-	N("newsent") = 1;
-	if (literal(N(1)) && N("unknown"))	# 06/27/06 AM.
+	N.newsent = 1;
+	if (literal(N1) && N.unknown)	# 06/27/06 AM.
 	  {
 	  group(1,1,"_noun");			# 06/27/06 AM.
       setunsealed(1,"true");	# 07/10/12 AM.
-	  pncopyvars(L("tmp1"),N(1));	# 06/27/06 AM.
-	  N("cap") = 1;					# 06/27/06 AM.
-	  fixnoun(N(1));				# 06/27/06 AM.
+	  pncopyvars(L.tmp1,N1);	# 06/27/06 AM.
+	  N.cap = 1;					# 06/27/06 AM.
+	  fixnoun(N1);				# 06/27/06 AM.
 	  }
-	else if (pnname(N(1)) == "_noun" && !N("mypos"))
+	else if (pnname(N1) == "_noun" && !N.mypos)
 	  {
 	  # Only unknown words will be NP, for now...
-	  if (N("unknown"))
+	  if (N.unknown)
 	    {
-		N("cap") = 1;
-		N("mypos",1) = "NP";	# 05/26/07 AM.
-		fixnoun(N(1));
+		N.cap = 1;
+		N1.mypos = "NP";	# 05/26/07 AM.
+		fixnoun(N1);
 		}
 	  # Else could collect tentative noncount/mass nouns here.
-        if (G("verbose"))
-	    "mass-noun.txt" << N("$text") << "\n";
+        if (G.verbose)
+	    "mass-noun.txt" << N.$text << "\n";
 	  }
 #	else if (literal(N(1)) && N("unknown") && !N("mypos"))
 #	  {
@@ -577,7 +577,7 @@ _xNIL <- #22. 83%
 
 # Common words that are capitalized.
 @POST
-  N("cap") = 1;	# Flag as caps.	# 06/06/07 AM.
+  N.cap = 1;	# Flag as caps.	# 06/06/07 AM.
 @RULES
 _xNIL <-
 	_xCAP [s]
@@ -586,7 +586,7 @@ _xNIL <-
 # simple name pattern
 @POST
   pncopyvars(2);
-  S("mypos") = "NP";
+  S.mypos = "NP";
   singler(1,2);
 @RULES
 _caps [layer=_noun unsealed] <-
@@ -598,13 +598,13 @@ _caps [layer=_noun unsealed] <-
 # Lone letter abbreviation.
 # Could be bad answer key.
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_caps");
   setunsealed(1,"true");	# 07/10/12 AM.
   group(1,1,"_noun");
   setunsealed(1,"true");	# 07/10/12 AM.
-  pncopyvars(L("tmp1"),N(1));
-  chpos(N(1),"NP");
+  pncopyvars(L.tmp1,N1);
+  chpos(N1,"NP");
 @RULES
 _xNIL <-
 	_letabbr
@@ -614,16 +614,16 @@ _xNIL <-
 # Hal 9000
 # alpha num noun
 @POST
-  L("tmp2") = N(2);
-  if (literal(N(2)))
+  L.tmp2 = N2;
+  if (literal(N2))
     {
   group(2,2,"_caps");
   setunsealed(2,"true");	# 07/10/12 AM.
   group(2,2,"_noun");
   setunsealed(2,"true");	# 07/10/12 AM.
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
     }
-  chpos(N(2),"NP");
+  chpos(N2,"NP");
   group(2,4,"_noun");
   setunsealed(2,"true");	# 07/10/12 AM.
 @RULES
@@ -641,8 +641,8 @@ _xNIL <-
 @POST
   group(2,4,"_np");
   setunsealed(2,"true");	# 07/10/12 AM.
-  N("cap",2) = 1;
-  N("ne",2) = 1;
+  N2.cap = 1;
+  N2.ne = 1;
 @RULES
 _xNIL <-
 	_prep

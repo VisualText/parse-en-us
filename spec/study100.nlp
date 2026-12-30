@@ -7,45 +7,45 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 
-if (!G("verbose"))
+if (!G.verbose)
   exitpass();
 
-L("fname") = G("$apppath") + "\\data\\study100.txt";
-G("studyout") = openfile(L("fname"),"app");
+L.fname = G.$apppath + "\\data\\study100.txt";
+G.studyout = openfile(L.fname,"app");
 @@CODE
 
 @NODES _sent
 
 # Find every alpha cluster.
 @POST
-  if (N(2))
-    L("lst") = lasteltnode(2);
+  if (N2)
+    L.lst = lasteltnode(2);
   else
-    L("lst") = N(1);
+    L.lst = N1;
   # Count the alphas.
-  L("count") = nodecount(N(1),L("lst"));
-  G("studyout") << L("count") << " ";
-  L("pre") = pnprev(N(1));
-  L("post") = pnnext(L("lst"));
-  if (L("pre"))
-    L("first") = L("pre");
+  L.count = nodecount(N1,L.lst);
+  G.studyout << L.count << " ";
+  L.pre = pnprev(N1);
+  L.post = pnnext(L.lst);
+  if (L.pre)
+    L.first = L.pre;
   else
-    L("first") = N(1);
+    L.first = N1;
 
-  if (!L("pre"))
-    G("studyout") << " START";
-  L("flag") = printruleelts(L("first"),L("post"),
-									L("flag"),G("studyout"));
-    if (!L("post"))
-    G("studyout") << " END";
+  if (!L.pre)
+    G.studyout << " START";
+  L.flag = printruleelts(L.first,L.post,
+									L.flag,G.studyout);
+    if (!L.post)
+    G.studyout << " END";
 
   # Now, text comment.
-  G("studyout") << "\t#";
-  nodestextout(L("first"),L("post"),G("studyout"));
+  G.studyout << "\t#";
+  nodestextout(L.first,L.post,G.studyout);
 
-  G("studyout") << "\n";
+  G.studyout << "\n";
   noop();
 @RULES
 _xNIL <-

@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-if (!G("pretagged"))
+if (!G.pretagged)
   exitpass();
 @@CODE
 

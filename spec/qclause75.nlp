@@ -7,21 +7,21 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _clause
 
 # there vg
 @POST
-  if (pnname(N(2)) == "_np")
-    L("n") = pndown(N(2));
+  if (pnname(N2) == "_np")
+    L.n = pndown(N2);
   else
-    L("n") = N(2);
-  chpos(L("n"),"EX");	# there/EX	[DEFAULT]
-  if (pnname(N(4)) == "_vg")
-    if (!N("voice",4))
-	  X("voice") = N("voice",4) = "active";
+    L.n = N2;
+  chpos(L.n,"EX");	# there/EX	[DEFAULT]
+  if (pnname(N4) == "_vg")
+    if (!N4.voice)
+	  X.voice = N4.voice = "active";
 @RULES
 _xNIL <-
 	_xWILD [star match=(_advl _adv)]
@@ -32,16 +32,16 @@ _xNIL <-
 
 # there
 @CHECK
-  if (N("there"))
+  if (N.there)
     fail();	# Loop guard.
 @POST
-  if (pnname(N(1)) == "_np")
-    L("n") = pndown(N(1));
+  if (pnname(N1) == "_np")
+    L.n = pndown(N1);
   else
-    L("n") = N(1);
-  if (!pnvar(L("n"),"mypos"))
-    chpos(L("n"),"RB");	# there/RB [DEFAULT]
-  N("there") = 1;
+    L.n = N1;
+  if (!pnvar(L.n,"mypos"))
+    chpos(L.n,"RB");	# there/RB [DEFAULT]
+  N.there = 1;
 @RULES
 _xNIL <-
 	there [s]
@@ -52,10 +52,10 @@ _xNIL <-
 # out
 # Not otherwise assigned.
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
-  chpos(N(1),"RB");
+  chpos(N1,"RB");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(up down out)]
@@ -70,7 +70,7 @@ _xNIL <-
 <2,2> var("by-actor");
 <2,2> varne("sem","date");
 @POST
-  fixvg(N(1),"passive","VBN");
+  fixvg(N1,"passive","VBN");
 @RULES
 _xNIL <-
 	_vg

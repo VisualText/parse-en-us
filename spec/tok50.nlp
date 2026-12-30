@@ -8,7 +8,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _tok
@@ -17,7 +17,7 @@ L("hello") = 0;
 # num . num
 @POST
   xrename("_num");
-  X("num") = N("$text",2) + "." + N("$text",4);
+  X.num = N2.$text + "." + N4.$text;
 @RULES
 _xNIL <-
 	_xSTART
@@ -30,8 +30,8 @@ _xNIL <-
 # num / num
 @POST
   xrename("_num");
-  X("num") = 1;
-  X("fraction") = 1;
+  X.num = 1;
+  X.fraction = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -45,8 +45,8 @@ _xNIL <-
 #	proper nouns.
 @POST
   xrename("_num");
-  X("num") = 1;	# singular.
-  X("ordinal") = 1;
+  X.num = 1;	# singular.
+  X.ordinal = 1;
   chpos(X(),"JJ");	# Conform Treebank.
 @RULES
 _xNIL <-
@@ -61,7 +61,7 @@ _xNIL <-
 @POST
   xrename("_noun");
   chpos(X(),"NP");
-  X("cap") = 1;
+  X.cap = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -76,7 +76,7 @@ _xNIL <-
 # Could be suffix of alpha-num type noun.
 @POST
   xrename("_num");
-  X("num") = N("$text",3);
+  X.num = N3.$text;
 @RULES
 _xNIL <-
 	_xSTART
@@ -87,12 +87,12 @@ _xNIL <-
 
 # Note: some misparsed treebank tokens.
 @POST
-  if (strisupper(N("$text",9)))
+  if (strisupper(N9.$text))
     xrename("_noun");
   else
     xrename("_adj");
-  X("sem") = "us_state";
-  X("cap") = 1;
+  X.sem = "us_state";
+  X.cap = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -121,9 +121,9 @@ _xNIL <-
 # ``
 # ''
 @POST
-  ++G("dbl quotes");
+  ++G."dbl quotes";
   xrename("_dblquote");
-  X("nopos") = 1;
+  X.nopos = 1;
 @RULES
 _xNIL <-
 	\`
@@ -139,7 +139,7 @@ _xNIL <-
 @POST
   xrename("_modal");
   chpos(X(),"VBP");
-  X("neg") = 1;
+  X.neg = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -160,7 +160,7 @@ _xNIL <-
 @POST
   xrename("_modal");
   chpos(X(),"VBD");
-  X("neg") = 1;
+  X.neg = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -182,8 +182,8 @@ _xNIL <-
 @POST
   xrename("_adv");
   chpos(X(),"RB");
-  X("neg") = 1;
-  X("tok") = "n't";
+  X.neg = 1;
+  X.tok = "n't";
 @RULES
 _xNIL <-
 	n [s]
@@ -197,8 +197,8 @@ _xNIL <-
 @POST
   xrename("_noun");
   chpos(X(),"NP");
-  X("abbrev") = 1;
-  X("cap") = 1; # 5/25/06 AM.
+  X.abbrev = 1;
+  X.cap = 1; # 5/25/06 AM.
   single();
 @RULES
 _month <-
@@ -241,8 +241,8 @@ _companyDESIG <- # 17
 @POST
   xrename("_noun");
   chpos(X(),"NN");
-  X("abbrev") = 1;
-  X("cap") = 1;
+  X.abbrev = 1;
+  X.cap = 1;
   single();
 @RULES
 _noabbr <-
@@ -257,8 +257,8 @@ _noabbr <-
 # Some common contractions.
 # 're
 @POST
-  X("stem") = X("sem") = "be";
-  X("number") = 1;
+  X.stem = X.sem = "be";
+  X.number = 1;
 #  X("-ed") = 1;
   group(2,3,"_be");
   xrename("_verb");
@@ -277,7 +277,7 @@ _xNIL <-
 <2,2> length(1);
 @POST
   xrename("_letabbr");
-  X("cap") = 1;	# 04/21/07 AM.
+  X.cap = 1;	# 04/21/07 AM.
 @RULES
 _xNIL <- # 20
 	_xSTART
@@ -290,8 +290,8 @@ _xNIL <- # 20
 @POST
 #  xrename("_noun");
 #  pncopyvars(N(2),X());
-  X("text") = N("$text",2);
-  X("punct end") = "*";
+  X.text = N2.$text;
+  X."punct end" = "*";
   excise(3,3);
 #  if (strisupper(X("text")))
 #    chpos(X(),"NP");
@@ -308,7 +308,7 @@ _xNIL <-
 @POST
   xrename("_noun");
   chpos(X(),"NNS");	# Treebank 5/2 NNS/CD.
-  X("id") = "tok50 num-s";
+  X.id = "tok50 num-s";
 @RULES
 _xNIL <-
 	_xSTART
@@ -325,7 +325,7 @@ _xNIL <-
 @POST
   xrename("_num");
   chpos(X(),"CD");
-  X("id") = "tok50 num,num,num";
+  X.id = "tok50 num,num,num";
 @RULES
 _xNIL <-
 	_xSTART
@@ -344,8 +344,8 @@ _xNIL <-
 @POST
   xrename("_num");
   chpos(X(),"CD");
-  X("id") = "tok50 num,num";
-  X("number") = "plural";
+  X.id = "tok50 num,num";
+  X.number = "plural";
 @RULES
 _xNIL <-
 	_xSTART
@@ -358,12 +358,12 @@ _xNIL <-
 # US States.
 @POST
  xrename("_noun");
- X("sem") = "us_state";
+ X.sem = "us_state";
   chpos(X(),"NP");
- if (N(4))
-   X("pos eos") = 1;
- X("id") = "tok50 us-state";
- X("cap") = 1;
+ if (N4)
+   X."pos eos" = 1;
+ X.id = "tok50 us-state";
+ X.cap = 1;
  single();
 @RULES
 _usstate <-
@@ -374,12 +374,12 @@ _usstate <-
 	@@
 @POST
  xrename("_noun");
- X("sem") = "us_state";
+ X.sem = "us_state";
   chpos(X(),"NP");
- if (N(4))
-   X("pos eos") = 1;
- X("id") = "tok50 us-state";
- X("cap") = 1;
+ if (N4)
+   X."pos eos" = 1;
+ X.id = "tok50 us-state";
+ X.cap = 1;
  single();
 @RULES
 _usstate <-
@@ -393,11 +393,11 @@ _usstate <-
 # US States
 @POST
  xrename("_noun");
- X("sem") = "us_state";
+ X.sem = "us_state";
   chpos(X(),"NP");
- if (N(2))
-   X("pos eos") = 1;
- X("id") = "tok50 us-state";
+ if (N2)
+   X."pos eos" = 1;
+ X.id = "tok50 us-state";
  single();
 @RULES
 _usstate <-
@@ -576,12 +576,12 @@ Wyoming
 
 # Note:	Some abbreviations.
 @CHECK
-  L("t") = strtolower(N("$text",2));
-  if (spellword(L("t")))
+  L.t = strtolower(N2.$text);
+  if (spellword(L.t))
 	fail();
 @POST
   xrename("_noun");
-  X("cap") = 1;	# 04/21/07 AM.
+  X.cap = 1;	# 04/21/07 AM.
 @RULES
 _xNIL <- # 20
 	_xSTART
@@ -593,33 +593,33 @@ _xNIL <- # 20
 
 # Put some semantics on.	# 04/15/05 AM.
 @POST
-  if (G("conform treebank"))
+  if (G."conform treebank")
     {
     chpos(X(),"NN");
-	N("bracket") = 1;
+	N.bracket = 1;
 	}
-  N("sem") = "date";
-  N("advl") = 1;	# Possible standalone adverbial.
-  L("xx") = pnparent(X());	# 07/10/12 AM.
+  N.sem = "date";
+  N.advl = 1;	# Possible standalone adverbial.
+  L.xx = pnparent(X());	# 07/10/12 AM.
   # Some temporal evidence.
-  L("t") = strtolower(N("$text"));
-  if (L("t") == "today")
-	pnreplaceval(L("xx"),"date=present",1);	# 07/10/12 AM.
-  else if (L("t") = "yesterday")
-	pnreplaceval(L("xx"),"date=past",1);	# 07/10/12 AM.
+  L.t = strtolower(N.$text);
+  if (L.t == "today")
+	pnreplaceval(L.xx,"date=present",1);	# 07/10/12 AM.
+  else if (L.t = "yesterday")
+	pnreplaceval(L.xx,"date=past",1);	# 07/10/12 AM.
   else
-	pnreplaceval(L("xx"),"date=future",1);	# 07/10/12 AM.
+	pnreplaceval(L.xx,"date=future",1);	# 07/10/12 AM.
   # General date references.
-  pnreplaceval(L("xx"),"date ref",1);	# 07/10/12 AM.
+  pnreplaceval(L.xx,"date ref",1);	# 07/10/12 AM.
 @RULES
 _xNIL <- _xWILD [s one match=(
 	today yesterday tomorrow
 	)] @@
 
 @POST
-  N("sem") = "date";
-  L("xx") = pnparent(X());	# 07/10/12 AM.
-  pnreplaceval(L("xx"),"date ref",1);	# 07/10/12 AM.
+  N.sem = "date";
+  L.xx = pnparent(X());	# 07/10/12 AM.
+  pnreplaceval(L.xx,"date ref",1);	# 07/10/12 AM.
 @RULES
 _xNIL <- _xWILD [s one match=(
 	millennium millennia millenniums

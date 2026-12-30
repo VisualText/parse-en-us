@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _tok
@@ -16,10 +16,10 @@ L("hello") = 0;
 # Treebank note: JJ is the default, since alpha-alpha
 # nonheads of nps are about 77% adjective.
 @POST
-  X("hyphenated") = 1;
-  X("pos_np") = "JJ";	# Default.	# 06/07/06 AM.
-  if (strisupper(N("$text",2)) || strisupper(N("$text",4)))
-    X("cap") = 1;
+  X.hyphenated = 1;
+  X.pos_np = "JJ";	# Default.	# 06/07/06 AM.
+  if (strisupper(N2.$text) || strisupper(N4.$text))
+    X.cap = 1;
   xrename("_adj");
   chpos(X(),"JJ");
 @RULES
@@ -69,10 +69,10 @@ _xNIL <-
 # Treebank note: JJ is the default, since alpha-alpha
 # nonheads of nps are about 77% adjective.
 @POST
-  X("hyphenated") = 1;
-  X("pos_np") = "NN";
-  if (strisupper(N("$text",2)) || strisupper(N("$text",4)))
-    X("cap") = 1;
+  X.hyphenated = 1;
+  X.pos_np = "NN";
+  if (strisupper(N2.$text) || strisupper(N4.$text))
+    X.cap = 1;
   xrename("_adj");
   chpos(X(),"NN");
 @RULES
@@ -122,10 +122,10 @@ _xNIL <-
 	@@
 
 @POST
-  X("hyphenated") = 1;
-  X("pos_np") = "NN";
-  if (strisupper(N("$text",2)) || strisupper(N("$text",4)))
-    X("cap") = 1;
+  X.hyphenated = 1;
+  X.pos_np = "NN";
+  if (strisupper(N2.$text) || strisupper(N4.$text))
+    X.cap = 1;
   xrename("_noun");
   chpos(X(),"NNS");
 @RULES
@@ -141,10 +141,10 @@ _xNIL <-
 
 
 @POST
-  X("hyphenated") = 1;
-  X("pos_np") = "NN";
-  if (strisupper(N("$text",4)))
-    X("cap") = 1;
+  X.hyphenated = 1;
+  X.pos_np = "NN";
+  if (strisupper(N4.$text))
+    X.cap = 1;
   xrename("_noun");
   chpos(X(),"NN");
 @RULES
@@ -156,10 +156,10 @@ _xNIL <-
 	_xEND
 	@@
 @POST
-  X("hyphenated") = 1;
-  X("pos_np") = "NNS";
-  if (strisupper(N("$text",4)))
-    X("cap") = 1;
+  X.hyphenated = 1;
+  X.pos_np = "NNS";
+  if (strisupper(N4.$text))
+    X.cap = 1;
   xrename("_noun");
   chpos(X(),"NNS");
 @RULES
@@ -176,8 +176,8 @@ _xNIL <-
 <2,2> length(4);
 <4,4> lengthr(1,4);
 @POST
-  X("hyphenated") = 1;
-  X("pos_np") = "CD";
+  X.hyphenated = 1;
+  X.pos_np = "CD";
   xrename("_noun");
   chpos(X(),"CD");
 @RULES
@@ -190,18 +190,18 @@ _xNIL <-
 	@@
 
 @POST
-  X("hyphenated") = 1;
-  if (strisupper(N("$text",2)) || strisupper(N("$text",4)))
-    X("cap") = 1;
+  X.hyphenated = 1;
+  if (strisupper(N2.$text) || strisupper(N4.$text))
+    X.cap = 1;
   xrename("_noun");
-  if (singular(N(2)))
+  if (singular(N2))
 	{
-    X("pos_np") = "NN";
+    X.pos_np = "NN";
     chpos(X(),"NN");
 	}
   else
 	{
-    X("pos_np") = "NNS";
+    X.pos_np = "NNS";
     chpos(X(),"NNS");
 	}
 @RULES
@@ -214,13 +214,13 @@ _xNIL <-
 	@@
 
 @POST
-  X("idiom") = 1;
+  X.idiom = 1;
   xrename("_verb");
   chpos(X(),"VB");
-  X("verb") = 1;
-  X("pos num") = 1;
-  X("inf") = 1;
-  X("imperative") = 1;
+  X.verb = 1;
+  X."pos num" = 1;
+  X.inf = 1;
+  X.imperative = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -232,12 +232,12 @@ _xNIL <-
 
 # Note: exclusively in "single-handedly".
 @POST
-  N("adv") = 1;
-  N("sem") = N("stem") = "handed";
-  N("pos num") = 1;
-  N("pos") = "_adv";
-  if (N("unknown"))
-	N("unknown") = 0;
+  N.adv = 1;
+  N.sem = N.stem = "handed";
+  N."pos num" = 1;
+  N.pos = "_adv";
+  if (N.unknown)
+	N.unknown = 0;
 @RULES
 _xNIL <- handedly @@
 

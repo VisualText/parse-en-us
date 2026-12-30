@@ -7,14 +7,14 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
 
 # New tokenization handlers.
 @CHECK
-if (!N("dissolve"))
+if (!N.dissolve)
   fail();
 @POST
   splice(1,1);
@@ -26,12 +26,12 @@ _xNIL <-
 ########## IDIOMS
 
 @POST
-  S("sem detail") = "usa";
-  S("sem") = "country";
-  S("ne") = 1;
-  S("ne type") = "location";
-  S("ne type conf") = 95;
-  S("country") = S("stem") = "usa";
+  S."sem detail" = "usa";
+  S.sem = "country";
+  S.ne = 1;
+  S."ne type" = "location";
+  S."ne type conf" = 95;
+  S.country = S.stem = "usa";
   singler(2,9);
 @RULES
 _nounCountry [layer=_noun] <-
@@ -65,8 +65,8 @@ _nounCountry [layer=_noun] <-
 <8,8> length(1); 	 # !
 @POST
   group(1,8,"_letabbr");
-  N("cap",1) = 1;
-  N("ne",1) = 1;
+  N1.cap = 1;
+  N1.ne = 1;
 @RULES
 _xNIL <-
 	_xCAP
@@ -88,7 +88,7 @@ _xNIL <-
 <5,5> length(1);
 <8,8> length(1);
 @POST
-  S("cap") = 1;	# 04/21/07 AM.
+  S.cap = 1;	# 04/21/07 AM.
   singler(2,8);
 @RULES
 _letabbr <-
@@ -122,10 +122,10 @@ _letabbr <-
 # un
 # u.n.
 @POST
-  S("sem") = S("ne type") = "organization";
-  S("ne type conf") = 95;
-  S("stem") = "united nations";
-  S("ne") = 1;
+  S.sem = S."ne type" = "organization";
+  S."ne type conf" = 95;
+  S.stem = "united nations";
+  S.ne = 1;
   single();
 @RULES
 _caps [layer=_noun] <-
@@ -147,12 +147,12 @@ _caps [layer=_noun] <-
 
 # US States.
 @POST
-  S("sem") = "us_state";
-  S("ne type") = "location";
-  S("ne type conf") = 85;
-  S("stem") = strtolower(phrasetext());
-  S("ne") = 1;
-  S("mypos") = "NP";
+  S.sem = "us_state";
+  S."ne type" = "location";
+  S."ne type conf" = 85;
+  S.stem = strtolower(phrasetext());
+  S.ne = 1;
+  S.mypos = "NP";
   single();
 @RULES
 _usstate [layer=_noun] <-
@@ -199,12 +199,12 @@ _usstate [layer=_noun] <-
 # US States.
 @POST
   pncopyvars(1);
-  S("sem") = "us_state";
-  S("ne type") = "location";
-  S("ne type conf") = 85;
-  S("stem") = strtolower(phrasetext());
-  S("ne") = 1;
-  S("mypos") = "NP";
+  S.sem = "us_state";
+  S."ne type" = "location";
+  S."ne type conf" = 85;
+  S.stem = strtolower(phrasetext());
+  S.ne = 1;
+  S.mypos = "NP";
   single();
 @RULES
 _usstate [layer=_noun] <-
@@ -217,7 +217,7 @@ _usstate [layer=_noun] <-
 <2,2> length(1);
 <5,5> length(1);
 @POST
-  S("cap") = 1;	# 04/21/07 AM.
+  S.cap = 1;	# 04/21/07 AM.
   singler(2,6);
 @RULES
 _letabbr <-
@@ -239,7 +239,7 @@ _letabbr <-
 	_xWILD [one fail=(_xALPHA \.)]
 	@@
 @POST
-  S("cap") = 1;	# 04/21/07 AM.
+  S.cap = 1;	# 04/21/07 AM.
   singler(2,3);
 @RULES
 _letabbr <-
@@ -257,7 +257,7 @@ _letabbr <-
 
 # ...
 @POST
-  S("nopos") = 1;
+  S.nopos = 1;
   single();
 @RULES
 _qEOS <-
@@ -277,7 +277,7 @@ _dbldash <- _xWHITE [plus] \- [plus] _xWHITE [plus] @@
 
 @POST
   group(2,3,"_dbldash");
-  N("nopos",2) = 1;
+  N2.nopos = 1;
 @RULES
 _xNIL <-
 	_xALPHA
@@ -312,7 +312,7 @@ _aposD <-
 # Note: I'll ....
 @POST
   group(1,2,"_modal");
-  N("mypos",1) = "MD";
+  N1.mypos = "MD";
 @RULES
 _xNIL <-
 	\'
@@ -320,13 +320,13 @@ _xNIL <-
 	@@
 
 @POST
-  if (N(6))
-  	N("quoted eos left",6) = 1;
-  L("txt") = N("$text",2);
-  if (L("txt") == "?")
-    S("sent end") = "interrogative";
-  else if (L("txt") == "!")
-    S("sent end") = "exclamatory";
+  if (N6)
+  	N6."quoted eos left" = 1;
+  L.txt = N2.$text;
+  if (L.txt == "?")
+    S."sent end" = "interrogative";
+  else if (L.txt == "!")
+    S."sent end" = "exclamatory";
   singler(2,4);
 @RULES
 _qEOS <-	# 05/27/07 AM.
@@ -341,8 +341,8 @@ _qEOS <-	# 05/27/07 AM.
 # NOTE: Trying to retain quotes within a sentence.
 # alpha " alpha
 @POST
-    N("dblquote rt",1) = 1;
-    N("dblquote lt",3) = 1;
+    N1."dblquote rt" = 1;
+    N3."dblquote lt" = 1;
   noop();
 @RULES
 _xNIL <-
@@ -353,10 +353,10 @@ _xNIL <-
 
 # Zap double quotes for now...
 @POST
-  if (N(1))
-    N("dblquote rt",1) = 1;
-  if (N(3))
-    N("dblquote lt",3) = 1;
+  if (N1)
+    N1."dblquote rt" = 1;
+  if (N3)
+    N3."dblquote lt" = 1;
   excise(2,2);
 @RULES
 _xNIL <-
@@ -374,7 +374,7 @@ _xNIL <-
 
 # num %
 @POST
-  chpos(N(2),"NN");
+  chpos(N2,"NN");
   pncopyvars(1);
   sclearpos(1,0);
   single();
@@ -398,14 +398,14 @@ _xNIL <-
 # can't
 # ca n't
 @CHECK
-  if (N("tok",2) != "n't")
+  if (N2.tok != "n't")
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_modal");
-  pncopyvars(L("tmp1"),N(1));
-  chpos(N(1),"MD");
-  N("stem",1) = N("text",1) = "can";
+  pncopyvars(L.tmp1,N1);
+  chpos(N1,"MD");
+  N1.stem = N1.text = "can";
 @RULES
 _xNIL <-
 	ca
@@ -415,14 +415,14 @@ _xNIL <-
 # won't
 # wo n't
 @CHECK
-  if (N("tok",2) != "n't")
+  if (N2.tok != "n't")
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_modal");
-  pncopyvars(L("tmp1"),N(1));
-  chpos(N(1),"MD");
-  N("stem",1) = N("text",1) = "will";
+  pncopyvars(L.tmp1,N1);
+  chpos(N1,"MD");
+  N1.stem = N1.text = "will";
 @RULES
 _xNIL <-
 	wo
@@ -434,7 +434,7 @@ _xNIL <-
 <2,2> var("fraction");
 @POST
   group(1,2,"_num");
-  N("number",1) = "plural";
+  N1.number = "plural";
 @RULES
 _xNIL <-
 	_xNUM
@@ -446,6 +446,6 @@ _xNIL <-
 @POST
   group(1,5,"_EQ");
   group(1,1,"_adv");
-  chpos(N(1),"RB");	# 03/04/10 AM.
+  chpos(N1,"RB");	# 03/04/10 AM.
 @RULES
 _xNIL <- e \. _xWHITE [star] g \. @@

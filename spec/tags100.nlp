@@ -7,15 +7,15 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _ROOT
 
 @POST
-  if (!G("title"))
-    G("title") = N("$treetext",2);
-  N("header",2) = 1;	# Flag header zone.
+  if (!G.title)
+    G.title = N2.$treetext;
+  N2.header = 1;	# Flag header zone.
 @RULES
 _xNIL <-
 	_title

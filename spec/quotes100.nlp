@@ -7,31 +7,31 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 
-if (!G("dbl quotes"))
+if (!G."dbl quotes")
   exitpass();	# No double quotes found.
 @@CODE
 
 @NODES _TEXTZONE
 
 @POST
-  if (G("inquotes"))
-	G("inquotes") = 0;
+  if (G.inquotes)
+	G.inquotes = 0;
   else
-	G("inquotes") = 1;
+	G.inquotes = 1;
 @RULES
 _xNIL <-
 	_dblquote
 	@@
 
 @CHECK
-  if (!G("inquotes"))
+  if (!G.inquotes)
 	fail();
 @POST
-  N("quoted") = 1;
-  N("cap") = 1;
-  ++X("quoted caps");
+  N.quoted = 1;
+  N.cap = 1;
+  ++X."quoted caps";
 @RULES
 _xNIL <-
 	_xCAP [s]
@@ -39,21 +39,21 @@ _xNIL <-
 
 # Should track title capitalization...
 @CHECK
-  if (!G("inquotes"))
+  if (!G.inquotes)
 	fail();
 @POST
-  N("quoted") = 1;
-  ++X("quoted prose");
+  N.quoted = 1;
+  ++X."quoted prose";
 @RULES
 _xNIL <-
 	_xALPHA [s]
 	@@
 
 @CHECK
-  if (!G("inquotes"))
+  if (!G.inquotes)
 	fail();
 @POST
-  N("quoted") = 1;
+  N.quoted = 1;
 @RULES
 _xNIL <-
 	_xANY

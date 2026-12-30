@@ -7,25 +7,25 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
 
 # particle adj noun alpha
 @CHECK
-  if (!N("noun",6))
+  if (!N6.noun)
     fail();
-  if (N("verb",6))
+  if (N6.verb)
     fail();
   dqaninfo(2,3,4,5);
 @POST
-  L("tmp6") = N(6);
+  L.tmp6 = N6;
   group(6,6,"_noun");
-  pncopyvars(L("tmp6"),N(6));
+  pncopyvars(L.tmp6,N6);
 
-  S("olast") = 6;
-  S("last") = S("lastn") = S("lastan") = N(6);
+  S.olast = 6;
+  S.last = S.lastn = S.lastan = N6;
   groupnp();
 @RULES
 _xNIL <-
@@ -41,7 +41,7 @@ _xNIL <-
 # particle adj noun
 @CHECK
   dqaninfo(2,3,4,5);
-  if (!numbersagree(S("first"),S("last")))
+  if (!numbersagree(S.first,S.last))
     fail();
 @POST
   groupnp();
@@ -58,7 +58,7 @@ _xNIL <-
 # dqan
 @CHECK
  dqaninfo(1,2,3,4);
-  if (!numbersagree(S("first"),S("last")))
+  if (!numbersagree(S.first,S.last))
     fail();
 @POST
     groupnp();
@@ -72,17 +72,17 @@ _xNIL <-
 	@@
 
 @POST
-  L("tmp") = lasteltnode(4);
-  L("m") = N(1);
-  L("h") = N(2);
-  L("b") = N(3);
+  L.tmp = lasteltnode(4);
+  L.m = N1;
+  L.h = N2;
+  L.b = N3;
   group(1,4,"_vg");
-  N("stem",1) = pnvar(L("tmp"),"stem");
-  L("voice") = mhbvfix(N(1),L("m"),L("h"),L("b"),0,L("tmp"));
-  pncopyvars(L("tmp"),N(1));
-  if (L("voice"))
-    N("voice",1) = L("voice");
-  clearpos(N(1),1,0);	# Zero out token info.
+  N1.stem = pnvar(L.tmp,"stem");
+  L.voice = mhbvfix(N1,L.m,L.h,L.b,0,L.tmp);
+  pncopyvars(L.tmp,N1);
+  if (L.voice)
+    N1.voice = L.voice;
+  clearpos(N1,1,0);	# Zero out token info.
 @RULES
 _xNIL <-
 	_modal [star]
@@ -114,11 +114,11 @@ _xNIL <-
 
 # as np
 @CHECK
-  if (N("mypos",1) == "IN")
+  if (N1.mypos == "IN")
     fail();
 @POST
-  pnrename(N(1),"_prep");
-  posacct(N(1));
+  pnrename(N1,"_prep");
+  posacct(N1);
 @RULES
 _xNIL <-
 	as [s]
@@ -150,15 +150,15 @@ _np <-
 
 @CHECK
   dqaninfo(2,3,4,5);
-  if (!numbersagree(S("first"),S("last")))
+  if (!numbersagree(S.first,S.last))
     fail();
 @POST
-  if (N(3))
-  if (!nonliteral(N(3)))
+  if (N3)
+  if (!nonliteral(N3))
     {
-	L("tmp3") = N(3);
+	L.tmp3 = N3;
 	group(3,3,"_num");
-	pncopyvars(L("tmp3"),N(3));
+	pncopyvars(L.tmp3,N3);
 	}
   groupnp();
 

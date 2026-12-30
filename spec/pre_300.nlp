@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-if (!G("pretagged"))
+if (!G.pretagged)
   exitpass();
 @@CODE
 
@@ -27,7 +27,7 @@ _pos <-
 	@@
 
 @POST
-  if (G("error"))
+  if (G.error)
   "err.txt" << "[Bad tagging: " << phrasetext() << "\n";
 @RULES
 _xNIL <-

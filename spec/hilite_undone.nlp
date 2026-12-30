@@ -7,14 +7,14 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _clause
 @NODES _clause
 
 @POST
- X("stuff-in-clause") = 1;
+ X."stuff-in-clause" = 1;
  noop();
 @RULES
 _xNIL <- _xWILD [one match=(

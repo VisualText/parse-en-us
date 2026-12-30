@@ -7,10 +7,10 @@
 ###############################################
 
 @CODE
-if (!G("semantic processing"))
+if (!G."semantic processing")
   exitpass();
 
-if (G("verbose"))
+if (G.verbose)
   "dump.txt"
 	<< "\n"
 	<< "[PASS sentsem: Register sentences in KB.]"
@@ -20,7 +20,7 @@ if (G("verbose"))
 @NODES _TEXTZONE 
 
 @POST
-  sentregister(N(1));
+  sentregister(N1);
 @RULES
 _xNIL <-
 	_sent

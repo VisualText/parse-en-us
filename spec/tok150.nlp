@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-if (G("pretagged"))
+if (G.pretagged)
   exitpass();
 @@CODE
 
@@ -40,7 +40,7 @@ _tok <-
 # Parentheticals.	# 01/12/05 AM.
 # Zap for now.
 @POST
-  N("parenth",2) = 1;
+  N2.parenth = 1;
   excise(3,3);
   excise(1,1);
 @RULES

@@ -7,14 +7,14 @@
 ###############################################
 
 @CODE
-if (!G("pretagged"))
+if (!G.pretagged)
   exitpass();
 @@CODE
 
 @PATH _ROOT _LINE _pos _tok
 
 @POST
-  lookupword(N(1));
+  lookupword(N1);
 @RULES
 _xNIL <-
 	_xALPHA

@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-G("hello") = 0;
+G.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _clause _seg
@@ -15,19 +15,19 @@ G("hello") = 0;
 
 # dqan
 @CHECK
-  L("x4") = pnparent(X());		# _clause # 07/10/12 AM.
+  L.x4 = pnparent(X());		# _clause # 07/10/12 AM.
   # If verbs in clause, want a better look at parallel
   # construction patterns , etc.
-  if (pnvar(L("x4"),"vg count"))	# 07/10/12 AM.
+  if (pnvar(L.x4,"vg count"))	# 07/10/12 AM.
     fail();
-  if (X("seg type") != "np")
+  if (X."seg type" != "np")
     fail();
 @POST
   # Get a head noun.
-  L("tmp6") = N(6);
-  if (N(7))
+  L.tmp6 = N6;
+  if (N7)
     {
-    L("head") = lasteltnode(7);
+    L.head = lasteltnode(7);
 	fixnpnonhead(6);
 #	if (N("noun",6))
 #	  {
@@ -44,41 +44,41 @@ G("hello") = 0;
 	}
   else
     {
-	if (N("noun",6))
+	if (N6.noun)
 	  {
 	  group(6,6,"_noun");
-	  pncopyvars(L("tmp6"),N(6));
-	  fixnoun(N(6));
+	  pncopyvars(L.tmp6,N6);
+	  fixnoun(N6);
 	  }
 	else
 	  {
 	  group(6,6,"_adj");
-	  pncopyvars(L("tmp6"),N(6));
-	  fixadj(N(6));
+	  pncopyvars(L.tmp6,N6);
+	  fixadj(N6);
 	  }
-	L("head") = N(6);
+	L.head = N6;
 	}
 
- if (N(4))
+ if (N4)
    {
-   L("tmp4") = N(4);
- 	if (N("noun",4))
+   L.tmp4 = N4;
+ 	if (N4.noun)
 	  {
 	  group(4,4,"_noun");
-	  pncopyvars(L("tmp4"),N(4));
-	  fixnoun(N(4));
+	  pncopyvars(L.tmp4,N4);
+	  fixnoun(N4);
 	  }
 	else
 	  {
 	  group(4,4,"_adj");
-	  pncopyvars(L("tmp4"),N(4));
-	  fixadj(N(4));
+	  pncopyvars(L.tmp4,N4);
+	  fixadj(N4);
 	  }
    }
 
   # Now fix up noun phrase.
   xrename("_np");
-  pncopyvars(L("head"),X());
+  pncopyvars(L.head,X());
   clearpos(X(),1,1);
 @RULES
 _xNIL <-
@@ -99,8 +99,8 @@ _xNIL <-
   fixnpnonhead(5);
   fixnpnonhead(6);
   xrename("_np");
-  L("head") = lasteltnode(7);
-  pncopyvars(L("head"),X());
+  L.head = lasteltnode(7);
+  pncopyvars(L.head,X());
   clearpos(X(),1,1);
 @RULES
 _xNIL <-

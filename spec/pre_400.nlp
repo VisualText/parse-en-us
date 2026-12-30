@@ -7,15 +7,15 @@
 ###############################################
 
 @CODE
-if (!G("pretagged"))
+if (!G.pretagged)
   exitpass();
 @@CODE
 
 @PATH _ROOT _LINE _pos _slash
 
 @POST
-  X("posarr",3)[X("posarr len",3)] = N("$text",1) + "$";
-  ++X("posarr len",3);
+  X3.posarr[X3."posarr len"] = N1.$text + "$";
+  ++X3."posarr len";
 @RULES
 _xNIL <-
 	_xALPHA
@@ -23,8 +23,8 @@ _xNIL <-
 	@@
 
 @POST
-  X("posarr",3)[X("posarr len",3)] = N("$text");
-  ++X("posarr len",3);
+  X3.posarr[X3."posarr len"] = N.$text;
+  ++X3."posarr len";
 @RULES
 _xNIL <-
 	_xALPHA
@@ -32,7 +32,7 @@ _xNIL <-
 
 # Transcribe the rest literally.
 @POST
-  X("nopos",3) = 1;
+  X3.nopos = 1;
 @RULES
 _xNIL <-
 	_xANY [plus]

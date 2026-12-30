@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-G("hello") = 0;
+G.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _clause
@@ -15,19 +15,19 @@ G("hello") = 0;
 
 # vg to vg
 @POST
-  L("tmp1") = N(1);
-  L("tmp5") = N(5);
+  L.tmp1 = N1;
+  L.tmp5 = N5;
   group(1,5,"_vg");
-  X("voice") = N("voice",1) = "active";
+  X.voice = N1.voice = "active";
   # Syntax from 1st.
-  N("verb node",1) = pnvar(L("tmp1"),"verb node");
-  N("first verb",1) = pnvar(L("tmp1"),"first verb");
+  N1."verb node" = pnvar(L.tmp1,"verb node");
+  N1."first verb" = pnvar(L.tmp1,"first verb");
   # Semantics from 2nd.
-  N("sem",1) = pnvar(L("tmp5"),"sem");
-  N("stem",1) = pnvar(L("tmp5"),"stem");
+  N1.sem = pnvar(L.tmp5,"sem");
+  N1.stem = pnvar(L.tmp5,"stem");
 
-  X("vg node") = N(1);
-  clearpos(N(1),1,0);
+  X."vg node" = N1;
+  clearpos(N1,1,0);
 @RULES
 _xNIL <-
 	_vg
@@ -39,7 +39,7 @@ _xNIL <-
 
 
 @POST
-  X("to-vg") = N("to-vg",3) = 1;
+  X."to-vg" = N3."to-vg" = 1;
   listadd(3,1,"true");
 @RULES
 _xNIL <-
@@ -52,32 +52,32 @@ _xNIL <-
 # Note: Clause should record if by-np, by-actor seen.
 # alpha advl
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
-  if (N("noun",3))
+  if (N3.noun)
     fail();
 @POST
-  if (pnname(N(4)) == "_np")
-  	L("np") = 1;
-  else if (N(2))
+  if (pnname(N4) == "_np")
+  	L.np = 1;
+  else if (N2)
   	{
-	if (pnname(N(2)) == "_np")
-		L("np") = 1;
+	if (pnname(N2) == "_np")
+		L.np = 1;
 	}
-  if (L("np"))
+  if (L.np)
    {
    alphatovg(3,"active","VBP");
-   X("voice") = "active";
+   X.voice = "active";
    }
-  else if (!vconjq(N(3),"-en"))
+  else if (!vconjq(N3,"-en"))
    {
    alphatovg(3,"active","VBP");
-   X("voice") = "active";
+   X.voice = "active";
    }
   else
    {
    alphatovg(3,"passive","VBN");
-   X("voice") = "passive";
+   X.voice = "passive";
    }
  
 @RULES
@@ -90,10 +90,10 @@ _xNIL <-
 
 # Characterize some clause patterns....
 @POST
-  if (N("verb",3))
+  if (N3.verb)
     {
-    if (vconjq(N(4),"-ing"))
-	  X("pattern") = "ving";
+    if (vconjq(N4,"-ing"))
+	  X.pattern = "ving";
 	}
 @RULES
 _xNIL <-

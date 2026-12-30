@@ -7,45 +7,45 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
 
 # np alpha alpha dqan
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
 @POST
-  L("tmp3") = N(3);
-  L("tmp4") = N(4);
+  L.tmp3 = N3;
+  L.tmp4 = N4;
 
   group(3,3,"_verb");
-  pncopyvars(L("tmp3"),N(3));
-  L("v") = N(3);
+  pncopyvars(L.tmp3,N3);
+  L.v = N3;
   group(3,3,"_vg");
-  mhbv(N(3),L("neg"),0,0,0,0,L("v"));
-  pncopyvars(L("tmp3"),N(3));
-  N("verb node",3) = L("v");
-  clearpos(N(3),1,0);
-  fixvg(N(3),"active","VBP");
+  mhbv(N3,L.neg,0,0,0,0,L.v);
+  pncopyvars(L.tmp3,N3);
+  N3."verb node" = L.v;
+  clearpos(N3,1,0);
+  fixvg(N3,"active","VBP");
 
-  if (N("adj",4))
+  if (N4.adj)
     {
 	group(4,4,"_adj");
-	pncopyvars(L("tmp4"),N(4));
-	fixadj(N(4));
+	pncopyvars(L.tmp4,N4);
+	fixadj(N4);
 	}
-  else if (N("noun",4))
+  else if (N4.noun)
     {
 	group(4,4,"_noun");
-	pncopyvars(L("tmp4"),N(4));
+	pncopyvars(L.tmp4,N4);
 	}
   else
     {
 	group(4,4,"_adj");
-	pncopyvars(L("tmp4"),N(4));
-	fixadj(N(4));
+	pncopyvars(L.tmp4,N4);
+	fixadj(N4);
 	}
 @RULES
 _xNIL <-
@@ -58,21 +58,21 @@ _xNIL <-
 
 # dqan
 @CHECK
-  S("last") = lasteltnode(4);
-  if (N(2))
-    S("first") = N(2);
-  else if (N(3))
-    S("first") = N(3);
-  else if (N(4))
-    S("first") = N(4);
-  if (!numbersagree(S("first"),S("last")))
+  S.last = lasteltnode(4);
+  if (N2)
+    S.first = N2;
+  else if (N3)
+    S.first = N3;
+  else if (N4)
+    S.first = N4;
+  if (!numbersagree(S.first,S.last))
     fail();
 @POST
-  L("neg") = attrinrange("neg",S("first"),S("last"));
-  if (L("neg"))
-    S("neg") = L("neg");
-  L("tmp4") = lasteltnode(4);
-  pncopyvars(L("tmp4"));
+  L.neg = attrinrange("neg",S.first,S.last);
+  if (L.neg)
+    S.neg = L.neg;
+  L.tmp4 = lasteltnode(4);
+  pncopyvars(L.tmp4);
   sclearpos(1,0);
   singler(2,4);
 @RULES
@@ -93,13 +93,13 @@ _np <-
 
 # vg np prep dqan alpha
 @CHECK
-  if (!N("noun",5))
+  if (!N5.noun)
     fail();
 @POST
-  L("tmp5") = N(5);
+  L.tmp5 = N5;
   group(5,5,"_noun");
-  pncopyvars(L("tmp5"),N(5));
-  fixnoun(N(5));
+  pncopyvars(L.tmp5,N5);
+  fixnoun(N5);
 @RULES
 _xNIL <-
     # [s] because it could be a clause start.
@@ -113,18 +113,18 @@ _xNIL <-
 
 # np alpha dqan
 @CHECK
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_verb");
-  pncopyvars(L("tmp3"),N(3));
-  L("v") = N(3);
+  pncopyvars(L.tmp3,N3);
+  L.v = N3;
   group(3,3,"_vg");
-  mhbv(N(3),L("neg"),0,0,0,0,L("v"));
-  N("verb node",3) = L("v");
-  fixvg(N(3),"active","VBP");
-  clearpos(N(3),1,0);
+  mhbv(N3,L.neg,0,0,0,0,L.v);
+  N3."verb node" = L.v;
+  fixvg(N3,"active","VBP");
+  clearpos(N3,1,0);
 @RULES
 _xNIL <-
 	_np
@@ -137,23 +137,23 @@ _xNIL <-
 # Looks too broad and old.	# 06/10/06 AM.
 # vg dqan alpha
 @CHECK
-  if (!N("noun",6))
+  if (!N6.noun)
     fail();
-  if (!N(2) && !N(3) && !N(4) && !N(5) && !N(6))
+  if (!N2 && !N3 && !N4 && !N5 && !N6)
     fail();
-  if (N("stem",7) == "to")
+  if (N7.stem == "to")
     fail();
 @POST
-  L("tmp6") = N(6);
-  groupone(N(6),6,"_noun",1);
-  fixnoun(N(6));
+  L.tmp6 = N6;
+  groupone(N6,6,"_noun",1);
+  fixnoun(N6);
   dqaninfo(2,3,4,5);
-  S("olast") = 6;
-  S("last") = S("lastn") = S("lastan") = N(6);
-  if (!N(4) && !N(5))
-    S("firstan") = S("firstn") = N(6);
-  if (!N(5))
-    S("firstn") = N(6);
+  S.olast = 6;
+  S.last = S.lastn = S.lastan = N6;
+  if (!N4 && !N5)
+    S.firstan = S.firstn = N6;
+  if (!N5)
+    S.firstn = N6;
   groupnp();
   
 @RULES
@@ -170,12 +170,12 @@ _xNIL <-
 # prep np
 @POST
   pncopyvars(3);
-  S("prep") = N(1);
-  if (strtolower(N("$text",1)) == "by")
+  S.prep = N1;
+  if (strtolower(N1.$text) == "by")
 	{
-    S("by-np") = 1;
-    if (N("sem",3) != "date" && N("sem",3) != "geoloc")
-      S("by-actor") = 1;	# 04/21/07 AM.
+    S."by-np" = 1;
+    if (N3.sem != "date" && N3.sem != "geoloc")
+      S."by-actor" = 1;	# 04/21/07 AM.
 	}
   sclearpos(1,0);
   singler(1,3);
@@ -191,17 +191,17 @@ _advl <-
 
 # vg np advl vg
 @CHECK
-  if (N("pos400 vnv",4))
+  if (N4."pos400 vnv")
     fail();
-  if (N("voice",4))
+  if (N4.voice)
     fail();
-  L("start") = N(3);
-  L("end") = lasteltnode(3);
-  if (!pnnameinrange("_advl",L("start"),L("end")))
+  L.start = N3;
+  L.end = lasteltnode(3);
+  if (!pnnameinrange("_advl",L.start,L.end))
     fail();
 @POST
-  N("pos400 vnv",4) = 1; # Loop guard.
-  fixvg(N(4),"passive","VBN");
+  N4."pos400 vnv" = 1; # Loop guard.
+  fixvg(N4,"passive","VBN");
 @RULES
 _xNIL <-
 	_vg
@@ -215,12 +215,12 @@ _xNIL <-
 # vg vg np adj
 # ex: This makes going to the store difficult.
 @CHECK
-  S("stem") = nodestem(N(1));
-  "zub.txt" << "stem=" << S("stem") << "\n";
-  if (!finddictattr(S("stem"),"X7")) # keep it green ...
+  S.stem = nodestem(N1);
+  "zub.txt" << "stem=" << S.stem << "\n";
+  if (!finddictattr(S.stem,"X7")) # keep it green ...
     fail();
   "zub.txt" << "here" << "\n";
-  if (!vconjq(N(2),"-ing"))
+  if (!vconjq(N2,"-ing"))
     fail();
   "zub.txt" << "here" << "\n";
 @POST

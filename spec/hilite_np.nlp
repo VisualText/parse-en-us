@@ -7,19 +7,19 @@
 ###############################################
 
 @CODE
-if (G("pretagged"))
+if (G.pretagged)
   exitpass();
-if (!G("hilite"))	# 10/25/10 AM.
+if (!G.hilite)	# 10/25/10 AM.
   exitpass();		# 10/25/10 AM.
-G("hello") = 0;
+G.hello = 0;
 @@CODE
 
 # Traverse the whole tree.
 @MULTI _ROOT
 
 @POST
-  if (G("verbose"))
-  "np.txt" << N("$text") << "\n";
+  if (G.verbose)
+  "np.txt" << N.$text << "\n";
   noop();	# Merely matching the rule will set text to green.
 @RULES
 _xNIL <- _xWILD [one match=(

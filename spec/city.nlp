@@ -8,24 +8,24 @@
  @NODES _TEXTZONE
 
 @POST
-  if (N(5))
-    L("last") = N(5);
-  else if (N(3))
-    L("last") = N(3);
+  if (N5)
+    L.last = N5;
+  else if (N3)
+    L.last = N3;
   else
-    L("last") = N(1);
-  setposrange(N(1),L("last"),"NP");
+    L.last = N1;
+  setposrange(N1,L.last,"NP");
 
-  S("ne text") = phrasetext();
-  S("ne") = 1;
-  S("sem") = S("ne type") = "location";
-  S("ne type conf") = 95;
-  S("sem location") = "city";
-  S("city") = 1;
-  S("mypos") = "NP";
-  S("stem") = phrasetext();
-  S("number") = "singular";
-  if (G("verbose"))
+  S."ne text" = phrasetext();
+  S.ne = 1;
+  S.sem = S."ne type" = "location";
+  S."ne type conf" = 95;
+  S."sem location" = "city";
+  S.city = 1;
+  S.mypos = "NP";
+  S.stem = phrasetext();
+  S.number = "singular";
+  if (G.verbose)
     "city.txt" << phrasetext() << "\n";
   single();
 @RULES

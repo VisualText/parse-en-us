@@ -7,41 +7,41 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _clause
 @NODES _clause
 
 @POST
-  L("x3") = pnparent(X());		# _sent # 07/10/12 AM.
- X("last chunk") = "v";
- ++X("vg count");
- ++X("vg count",3);	# Count in sentence also. # 01/07/05 AM.
- L("cc") = num(pnvar(L("x3"),"vg count"));		# 07/07/12 AM.
- pnreplaceval(L("x3"),"vg count",++L("cc"));	# 07/07/12 AM.
+  L.x3 = pnparent(X());		# _sent # 07/10/12 AM.
+ X."last chunk" = "v";
+ ++X."vg count";
+ ++X3."vg count";	# Count in sentence also. # 01/07/05 AM.
+ L.cc = num(pnvar(L.x3,"vg count"));		# 07/07/12 AM.
+ pnreplaceval(L.x3,"vg count",++L.cc);	# 07/07/12 AM.
  
- if (N("voice"))
-   X("voice") = N("voice");	# Copy active/passive to clause.
- if (N("last vg"))
-   X("last vg") = N("last vg");
- if (N("first vg"))
-   X("first vg") = N("first vg");
- if (!X("vg node"))
-   X("vg node") = N(1);
- if (!X("voice") && N("voice"))
-   X("voice") = N("voice");
- X("last") = N(1);
- if (!X("first name"))
-   X("first name") = "_vg";
- if (!pnvar(L("x3"),"first vclause"))	# 07/10/12 AM.
+ if (N.voice)
+   X.voice = N.voice;	# Copy active/passive to clause.
+ if (N."last vg")
+   X."last vg" = N."last vg";
+ if (N."first vg")
+   X."first vg" = N."first vg";
+ if (!X."vg node")
+   X."vg node" = N1;
+ if (!X.voice && N.voice)
+   X.voice = N.voice;
+ X.last = N1;
+ if (!X."first name")
+   X."first name" = "_vg";
+ if (!pnvar(L.x3,"first vclause"))	# 07/10/12 AM.
    {
    # First clause with vg.
-   pnreplaceval(L("x3"),"first vclause",X());	# 07/10/12 AM.
-   X("first v in sent") = 1;
+   pnreplaceval(L.x3,"first vclause",X());	# 07/10/12 AM.
+   X."first v in sent" = 1;
    }
- if (N("ellipted-that"))
-	X("ellipted-that") = 1;
+ if (N."ellipted-that")
+	X."ellipted-that" = 1;
  # Todo: check for multiple vgs...
 @RULES
 _xNIL <-
@@ -50,28 +50,28 @@ _xNIL <-
 
 # np
 @CHECK
-  if (X("pattern"))
+  if (X.pattern)
     fail();
 @POST
-  X("last chunk") = "n";
-  X("pattern") = "n";
-  X("np") = N(3);
-  if (N(4))
+  X."last chunk" = "n";
+  X.pattern = "n";
+  X.np = N3;
+  if (N4)
     {
-	L("tmp") = lasteltnode(4);
-	X("last") = L("tmp");
+	L.tmp = lasteltnode(4);
+	X.last = L.tmp;
 	}
   else
-    X("last") = N(3);
-  if (!X("first name"))
+    X.last = N3;
+  if (!X."first name")
     {
-	if (N(2))
-	  X("first name") = pnname(N(2));
+	if (N2)
+	  X."first name" = pnname(N2);
 	else
-	  X("first name") = "_np";
+	  X."first name" = "_np";
 	}
- if (N("ellipted-that"))
-	X("ellipted-that") = 1;
+ if (N."ellipted-that")
+	X."ellipted-that" = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -82,41 +82,41 @@ _xNIL <-
 	@@
 
 @POST
-  X("last chunk") = "n";
-  X("last") = N(1);
-  if (!X("first name"))
-    X("first name") = "_np";
- if (N("ellipted-that"))
-	X("ellipted-that") = 1;
+  X."last chunk" = "n";
+  X.last = N1;
+  if (!X."first name")
+    X."first name" = "_np";
+ if (N."ellipted-that")
+	X."ellipted-that" = 1;
 @RULES
 _xNIL <-
 	_np
 	@@
 
 @POST
-  L("x3") = pnparent(X());		# _sent	# 07/10/12 AM.
-  X("last chunk") = "v";
-  X("start to-vg") = 1;
- ++X("vg count");
+  L.x3 = pnparent(X());		# _sent	# 07/10/12 AM.
+  X."last chunk" = "v";
+  X."start to-vg" = 1;
+ ++X."vg count";
  # Count in sentence also. # 01/07/05 AM.
- L("cc") = num(pnvar(L("x3"),"vg count"));		# 07/10/12 AM.
- pnreplaceval(L("x3"),"vg count",++L("cc"));	# 07/10/12 AM.
- if (N("voice"))
-   X("voice") = N("voice");	# Copy active/passive to clause.
- if (N("last vg"))
-   X("last vg") = N("last vg");
- if (N("first vg"))
-   X("first vg") = N("first vg");
- if (!X("vg node"))
-   X("vg node") = N(5);
+ L.cc = num(pnvar(L.x3,"vg count"));		# 07/10/12 AM.
+ pnreplaceval(L.x3,"vg count",++L.cc);	# 07/10/12 AM.
+ if (N.voice)
+   X.voice = N.voice;	# Copy active/passive to clause.
+ if (N."last vg")
+   X."last vg" = N."last vg";
+ if (N."first vg")
+   X."first vg" = N."first vg";
+ if (!X."vg node")
+   X."vg node" = N5;
 
-  X("last") = N(5);
-  if (!X("first name"))
+  X.last = N5;
+  if (!X."first name")
     {
-	if (N(2))
-	  X("first name") = pnname(N(2));
+	if (N2)
+	  X."first name" = pnname(N2);
 	else
-	  X("first name") = "_prep";
+	  X."first name" = "_prep";
 	}
 
   # Todo: check for multiple vgs...
@@ -130,23 +130,23 @@ _xNIL <-
 	@@
 
 @POST
-  X("last chunk") = "p";
+  X."last chunk" = "p";
 @RULES
 _xNIL <-
 	_prep
 	@@
 
 @POST
-  X("last") = N(1);
-  if (!X("first name"))
-    X("first name") = "_advl";
-  if (N("by-actor"))	# 12/07/05 AM.
+  X.last = N1;
+  if (!X."first name")
+    X."first name" = "_advl";
+  if (N."by-actor")	# 12/07/05 AM.
     {
-	if (!X("by-actor"))
-	  X("by-actor") = N("by-actor");
-	++X("num by-actor");
-	if (!X("voice"))
-	  X("voice") = "passive"; # Fix voice up...
+	if (!X."by-actor")
+	  X."by-actor" = N."by-actor";
+	++X."num by-actor";
+	if (!X.voice)
+	  X.voice = "passive"; # Fix voice up...
 	}
 @RULES
 _xNIL <-
@@ -154,19 +154,19 @@ _xNIL <-
 	@@
 
 @POST
-  X("last") = N(1);
-  if (!X("first name"))
-    X("first name") = "_adjc";
-  X("last chunk") = "j";
+  X.last = N1;
+  if (!X."first name")
+    X."first name" = "_adjc";
+  X."last chunk" = "j";
 @RULES
 _xNIL <-
 	_adjc
 	@@
 
 @POST
-  X("last") = N(1);
-  if (!X("first name"))
-    X("first name") = "_adv";
+  X.last = N1;
+  if (!X."first name")
+    X."first name" = "_adv";
 @RULES
 _xNIL <-
 	_adv

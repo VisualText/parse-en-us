@@ -7,13 +7,13 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
 
 @POST
-  ++X("line count",2);
+  ++X2."line count";
   splice(1,1);
 @RULES
 _xNIL <-

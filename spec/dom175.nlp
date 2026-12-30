@@ -7,32 +7,32 @@
 ###############################################
 
 @CODE
-G("hello") = 0;
+G.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
 
 @CHECK
-  if (!N("ne type",1))
+  if (!N1."ne type")
     fail();
 @POST
-  L("tmp2") = N(2);
-  if (!N(3))
-    L("one") = 1;
+  L.tmp2 = N2;
+  if (!N3)
+    L.one = 1;
   group(2,3,"_caps");
   group(2,2,"_noun");
-  if (L("one"))
-    pncopyvars(L("tmp2"),N(2));
-  N("sem",2) = "name";
-  N("ne",2) = 1;
-  N("ne type",2) = N("ne type",1);
-  N("stem",2) = N("$text",2);
-  N("posarr",2) = pnvar(L("tmp2"),"posarr");	# 06/14/06 AM.
-  N("posarr len",2) = pnvar(L("tmp2"),"posarr len");
-  chpos(N(2),"NP");	# 06/14/06 AM.
-  if (N("ne type",1) == "person")
+  if (L.one)
+    pncopyvars(L.tmp2,N2);
+  N2.sem = "name";
+  N2.ne = 1;
+  N2."ne type" = N1."ne type";
+  N2.stem = N2.$text;
+  N2.posarr = pnvar(L.tmp2,"posarr");	# 06/14/06 AM.
+  N2."posarr len" = pnvar(L.tmp2,"posarr len");
+  chpos(N2,"NP");	# 06/14/06 AM.
+  if (N1."ne type" == "person")
     # Some name semantics here.
-    registerpersnames(N("$text",2));
+    registerpersnames(N2.$text);
 @RULES
 _xNIL <-
 	_noun
@@ -44,8 +44,8 @@ _xNIL <-
 @POST
   group(2,4,"_caps");
   group(2,2,"_noun");
-  N("ne",2) = 1;
-  N("ne type",2) = "title";
+  N2.ne = 1;
+  N2."ne type" = "title";
 @RULES
 _xNIL <-
 	\"
@@ -61,10 +61,10 @@ _xNIL <-
 #@PRE
 #<3,3> lowercase();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  chpos(N(2),"NP");
+  pncopyvars(L.tmp2,N2);
+  chpos(N2,"NP");
 
   group(2,3,"_caps");
   group(2,2,"_noun");
@@ -80,11 +80,11 @@ _xNIL <-
 # neither cap nor
 # neither alpha nor
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  chpos(N(1),"CC");	# neither/CC.
-  chpos(N(3),"CC"); # nor/CC.
+  pncopyvars(L.tmp2,N2);
+  chpos(N1,"CC");	# neither/CC.
+  chpos(N3,"CC"); # nor/CC.
 @RULES
 _xNIL <-
 	neither [s]
@@ -93,9 +93,9 @@ _xNIL <-
 	@@
 
 @POST
-  pnrename(N(1),"_adv");	# either -> adv
-  chpos(N(1),"CC");	# either/CC
-  chpos(N(3),"CC");	# or/CC
+  pnrename(N1,"_adv");	# either -> adv
+  chpos(N1,"CC");	# either/CC
+  chpos(N3,"CC");	# or/CC
 @RULES
 _xNIL <-
 	either [s]
@@ -107,7 +107,7 @@ _xNIL <-
 
 # ^ "
 @POST
-  ++X("dblquote");
+  ++X.dblquote;
   group(2,2,"_qEOS");
 @RULES
 _xNIL <-
@@ -117,8 +117,8 @@ _xNIL <-
 
 # , "
 @POST
-  ++X("dblquote");
-  N("double quote",1) = 1;
+  ++X.dblquote;
+  N1."double quote" = 1;
 #  group(1,2,"_qEOS"); # 05/29/07 AM.
   excise(2,2);	# Try this.	# 05/29/07 AM.
 @RULES
@@ -131,11 +131,11 @@ _xNIL <-
 @PRE
 <1,1> cap();
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
 @POST
 #  if (G("conform treebank"))
-    chpos(N(1),"NP");
+    chpos(N1,"NP");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(
@@ -197,11 +197,11 @@ _xNIL <-
 @PRE
 <2,2> cap();
 @CHECK
-  if (N("mypos",2))
+  if (N2.mypos)
     fail();
 @POST
 #  if (G("conform treebank"))
-    chpos(N(2),"NP");
+    chpos(N2,"NP");
 @RULES
 _xNIL <- # 8
 	_xCAP [s]
@@ -260,13 +260,13 @@ _xNIL <- # 8
 	@@
 
 @POST
-  if (G("conform treebank"))
-    N("mypos",1) = "NP";
-  chpos(N(2),"NP");
-  if (N(3))
-    chpos(N(3),"NP");
+  if (G."conform treebank")
+    N1.mypos = "NP";
+  chpos(N2,"NP");
+  if (N3)
+    chpos(N3,"NP");
   group(1,3,"_noun");
-  N("ignorepos",1) = 1;
+  N1.ignorepos = 1;
 @RULES
 _xNIL <-
 	American [s]
@@ -277,21 +277,21 @@ _xNIL <-
 @PRE
 <1,1> cap();
 @POST
-  pnrename(N(1),"_noun");	# -> noun
-  chpos(N(1),"NP");
-  if (N(2))
-    chpos(N(2),"NP");
-  if (N(3))
+  pnrename(N1,"_noun");	# -> noun
+  chpos(N1,"NP");
+  if (N2)
+    chpos(N2,"NP");
+  if (N3)
     {
-	if (G("conform treebank"))
-	  chpos(N(3),"NP");
+	if (G."conform treebank")
+	  chpos(N3,"NP");
 	else
-	  chpos(N(3),"JJ");
+	  chpos(N3,"JJ");
 	}
-  if (N(4))
-    chpos(N(4),"NP");
+  if (N4)
+    chpos(N4,"NP");
   group(1,4,"_noun");
-  N("ignorepos",1) = 1;
+  N1.ignorepos = 1;
 @RULES
 _xNIL <-
 	Dow [s]
@@ -303,13 +303,13 @@ _xNIL <-
 # money
 # yen
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  if (N("num",1) != 1)	# NUMERIC VALUE of number.
-    chpos(N(2),"NNS");
+  pncopyvars(L.tmp2,N2);
+  if (N1.num != 1)	# NUMERIC VALUE of number.
+    chpos(N2,"NNS");
   else
-    chpos(N(2),"NN");
+    chpos(N2,"NN");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_num _quan _xNUM)]
@@ -318,9 +318,9 @@ _xNIL <-
 
 # idiom: data base
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	data [s]
@@ -329,11 +329,11 @@ _xNIL <-
 
 # much noun
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_adj");
-  pncopyvars(L("tmp1"),N(1));
-  if (!N("mypos",1))
-    chpos(N(1),"JJ");
+  pncopyvars(L.tmp1,N1);
+  if (!N1.mypos)
+    chpos(N1,"JJ");
 @RULES
 _xNIL <-
 	much
@@ -342,11 +342,11 @@ _xNIL <-
 
 # much adv
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_adv");
-  pncopyvars(L("tmp1"),N(1));
-  if (!N("mypos",1))
-    chpos(N(1),"RB");
+  pncopyvars(L.tmp1,N1);
+  if (!N1.mypos)
+    chpos(N1,"RB");
 @RULES
 _xNIL <-
 	much
@@ -355,10 +355,10 @@ _xNIL <-
 
 # savings and loan
 @POST
-  if (!N("mypos",3))
-    chpos(N(3),"NN");
+  if (!N3.mypos)
+    chpos(N3,"NN");
   group(1,3,"_noun");
-  clearpos(N(1),1,0);
+  clearpos(N1,1,0);
 @RULES
 _xNIL <-
 	savings [s]
@@ -369,8 +369,8 @@ _xNIL <-
 # Standalone cap words are not necessarily NP.
 
 @POST
-  if (!N("mypos",2))
-    chpos(N(2),"NN");
+  if (!N2.mypos)
+    chpos(N2,"NN");
 @RULES
 _xNIL <-
 	_xWILD [s one fail=(_xCAP)]
@@ -383,7 +383,7 @@ _xNIL <-
 # adj 's
 # Fix some bad assignments.
 @POST
-  pnrename(N(1),"_noun");	# adj -> noun
+  pnrename(N1,"_noun");	# adj -> noun
 @RULES
 _xNIL <-
 	_adj
@@ -395,10 +395,10 @@ _xNIL <-
 @PRE
 <1,1> var("nounpro");
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  chpos(N(2),"RB");	# Conform treebank.
+  pncopyvars(L.tmp2,N2);
+  chpos(N2,"RB");	# Conform treebank.
 @RULES
 _xNIL <-
 	_noun
@@ -408,9 +408,9 @@ _xNIL <-
 # which means
 # that means
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_verb");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
 @RULES
 _xNIL <-
 	_xWILD [s one match=(that which)]
@@ -420,7 +420,7 @@ _xNIL <-
 # money num
 @POST
   group(1,2,"_num");
-  N("number") = "any";
+  N.number = "any";
 @RULES
 _xNIL <-
 	_money # eg, US$
@@ -430,11 +430,11 @@ _xNIL <-
 # human being
 # idiom. (not foolproof, of course.)
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  N("sem",2) = N("stem",2) = "being";
-  chpos(N(2),"NN");	# being/NN.
+  pncopyvars(L.tmp2,N2);
+  N2.sem = N2.stem = "being";
+  chpos(N2,"NN");	# being/NN.
 @RULES
 _xNIL <-
 	human [s]
@@ -444,11 +444,11 @@ _xNIL <-
 # being
 # DEFAULT (96% in Penn Treebank.)
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_verb");
-  pncopyvars(L("tmp1"),N(1));
-  N("sem",1) = N("stem",1) = "be";
-  chpos(N(1),"VBG");	# being/VBG.
+  pncopyvars(L.tmp1,N1);
+  N1.sem = N1.stem = "be";
+  chpos(N1,"VBG");	# being/VBG.
 @RULES
 _xNIL <-
 	being
@@ -458,10 +458,10 @@ _xNIL <-
 # sound like
 @POST
   alphatoverb(1,"active","VBD");
-  if (!N("mypos",2))
+  if (!N2.mypos)
     {
-	chpos(N(2),"IN");	# like/IN.
-	pnrename(N(2),"_prep");
+	chpos(N2,"IN");	# like/IN.
+	pnrename(N2,"_prep");
 	}
 @RULES
 _xNIL <-
@@ -478,13 +478,13 @@ _xNIL <-
 
 # like pro
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
-  if (pnname(N(1)) != "_fnword")
+  if (pnname(N1) != "_fnword")
     fail();
 @POST
-  chpos(N(1),"IN");	# like/IN.
-  pnrename(N(1),"_prep");
+  chpos(N1,"IN");	# like/IN.
+  pnrename(N1,"_prep");
 @RULES
 _xNIL <-
 	_xWILD [s one match=(like)]
@@ -493,12 +493,12 @@ _xNIL <-
 
 # like to
 @CHECK
-  if (N("mypos",1))
+  if (N1.mypos)
     fail();
-  if (pnname(N(1)) != "_fnword")
+  if (pnname(N1) != "_fnword")
     fail();
 @POST
-  pnrename(N(1),"_verb");
+  pnrename(N1,"_verb");
 @RULES
 _xNIL <-
 	like [s]
@@ -509,15 +509,15 @@ _xNIL <-
 # det num [det year]
 # prep num [prep year]
 @CHECK
-  if (pnname(N(1)) == "_pro" && !N("proposs",1))
+  if (pnname(N1) == "_pro" && !N1.proposs)
   	fail();
-  N("num") = num(N("$text",2));
-  if (N("num") > 1900 && N("num") < 2015)
+  N.num = num(N2.$text);
+  if (N.num > 1900 && N.num < 2015)
     succeed();
   fail();
 @POST
   group(2,2,"_adj");
-  chpos(N(2),"CD");
+  chpos(N2,"CD");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_det _pro)]
@@ -529,8 +529,8 @@ _xNIL <-
 <1,1> var("ordinal");
 <2,2> var("cap");
 @POST
-  chpos(N(1),"NP");
-  chpos(N(2),"NP");
+  chpos(N1,"NP");
+  chpos(N2,"NP");
 @RULES
 _xNIL <-
 	_num
@@ -541,7 +541,7 @@ _xNIL <-
 @PRE
 <2,2> cap();
 @POST
-  N("mypos",2) = "NP";
+  N2.mypos = "NP";
 @RULES
 _xNIL <-
 	_xWILD [one fail=( \. _qEOS)]
@@ -553,13 +553,13 @@ _xNIL <-
 @PRE
 <1,1> vareq("number","plural");
 @CHECK
-  L("t") = strtolower(N("$text",2));
-  if (strendswith(L("t"),"ss"))
+  L.t = strtolower(N2.$text);
+  if (strendswith(L.t,"ss"))
 	fail();
-  if (!strendswith(L("t"),"s"))
+  if (!strendswith(L.t,"s"))
 	fail();
 @POST
-  N("mypos",2) = "NPS";
+  N2.mypos = "NPS";
 @RULES
 _xNIL <-
 	_adj

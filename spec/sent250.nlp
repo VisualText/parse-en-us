@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-G("hello") = 0;
+G.hello = 0;
 @@CODE
 
 @NODES _sent
@@ -23,18 +23,18 @@ _xNIL <-
 # Merging clauses with split construct:
 #  vg to vg 
 @CHECK
-  if (!N("start to-vg",2))
+  if (!N2."start to-vg")
     fail();
-  if (N("last chunk",1) != "v")
+  if (N1."last chunk" != "v")
     fail();
-  if (N("voice",1))
+  if (N1.voice)
     fail();
 @POST
-  if (X("vg count") == 2) # These are the only verbs.
+  if (X."vg count" == 2) # These are the only verbs.
     {
-	L("vg1") = N("vg node",1);
-	fixvg(L("vg1"),"active","VBP");
-	N("voice",1) = "active";
+	L.vg1 = N1."vg node";
+	fixvg(L.vg1,"active","VBP");
+	N1.voice = "active";
 	}
   # Probably best to just note that they are bound up
   # together...

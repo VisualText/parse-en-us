@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _clause
@@ -24,26 +24,26 @@ _advl <-
 # Fixing up question/query/interrrogative patterns
 # to look like declarative patterns.	# 05/10/06 AM.
 @CHECK
-  if (N("q-q remote",3) != "right")
+  if (N3."q-q remote" != "right")
    fail();
 @POST
-  X("q-q excised") = N("q-q excised",7) = 1;
+  X."q-q excised" = N7."q-q excised" = 1;
 
   # Excise the discontinuous interrogative.
   # So that clause pattern can look the same
   # as declarative, eg, nvn.
-  --X("vg count");
-  X("vg node") = N(7);
-  if (X("first vg") == N(3))
-    X("first vg") = N(7);
-  if (X("first name") == "_vg")
-    X("first name") = "_np";  
-  N("first verb",7) = 0;	# Avoid VT CRASH.
+  --X."vg count";
+  X."vg node" = N7;
+  if (X."first vg" == N3)
+    X."first vg" = N7;
+  if (X."first name" == "_vg")
+    X."first name" = "_np";  
+  N7."first verb" = 0;	# Avoid VT CRASH.
 
   # Rather than excising, convert to an adverbial! # 06/02/06 AM.
   # This enables pos tagger to record verb parts of speech.
 #  excise(3,3);
-  pnrename(N(3),"_advl");	# verb -> advl !
+  pnrename(N3,"_advl");	# verb -> advl !
 @RULES
 _xNIL <-
 	_xSTART

@@ -11,13 +11,13 @@
 # FUNC:	DICTATTR
 # SUBJ:	Add attribute for dictionary word.
 ########
-dictattr(L("str"),L("attr"),L("val"))
+dictattr(L.str,L.attr,L.val)
 {
-if (!L("str") || !L("attr"))
+if (!L.str || !L.attr)
   return;
-L("str") = strtolower(L("str"));
-L("con") = dictgetword(L("str"));
-replaceval(L("con"),L("attr"),L("val"));
+L.str = strtolower(L.str);
+L.con = dictgetword(L.str);
+replaceval(L.con,L.attr,L.val);
 }
 
 ########
@@ -33,18 +33,18 @@ replaceval(L("con"),L("attr"),L("val"));
 #L("con") = dictgetword(L("str"));
 #return numval(L("con"),L("attr"));
 #}
-finddictattr(L("str"),L("attr"))
+finddictattr(L.str,L.attr)
 {
-if (!L("str") || !L("attr"))
+if (!L.str || !L.attr)
   return 0;
-L("str") = strtolower(L("str"));
-L("con") = dictgetword(L("str"));
-if (!L("con"))
+L.str = strtolower(L.str);
+L.con = dictgetword(L.str);
+if (!L.con)
   {
-  "err.txt" << "finddictattr: " << L("str") << ", " << L("attr") << "\n";
+  "err.txt" << "finddictattr: " << L.str << ", " << L.attr << "\n";
   return 0;
   }
-return numval(L("con"),L("attr"));
+return numval(L.con,L.attr);
 }
 
 ########
@@ -52,13 +52,13 @@ return numval(L("con"),L("attr"));
 # SUBJ:	Add attribute for dictionary word.
 # RET:	String-valued attr.
 ########
-finddictsattr(L("str"),L("attr"))
+finddictsattr(L.str,L.attr)
 {
-if (!L("str") || !L("attr"))
+if (!L.str || !L.attr)
   return;
-L("str") = strtolower(L("str"));
-L("con") = dictgetword(L("str"));
-return strval(L("con"),L("attr"));
+L.str = strtolower(L.str);
+L.con = dictgetword(L.str);
+return strval(L.con,L.attr);
 }
 
 @CODE

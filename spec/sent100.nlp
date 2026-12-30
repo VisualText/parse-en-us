@@ -7,16 +7,16 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
 
 @POST
-  if (N("sent end",3))
-    S("sent end") = N("sent end",3);
+  if (N3."sent end")
+    S."sent end" = N3."sent end";
 
-  if (pnname(N(3)) == "_qEOS")
+  if (pnname(N3) == "_qEOS")
     {
     setlookahead(3);
     singler(1,2);

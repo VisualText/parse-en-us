@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _clause
@@ -16,50 +16,50 @@ L("hello") = 0;
 
 # Validate well-formed clause.
 @POST
-  L("x3") = pnparent(X());		# 07/13/12 AM.
-  if (!N(3))
-    X("no subj") = 1;
-  X("vg node") = N(5);
+  L.x3 = pnparent(X());		# 07/13/12 AM.
+  if (!N3)
+    X."no subj" = 1;
+  X."vg node" = N5;
 
-  L("nm") = pnname(N(7));
-  if (L("nm") == "_adjc")
+  L.nm = pnname(N7);
+  if (L.nm == "_adjc")
     {
-	if (N(3))
-      X("pattern") = "nvj";
+	if (N3)
+      X.pattern = "nvj";
     else
-      X("pattern") = "vj";
+      X.pattern = "vj";
 	}
   else
     {
-	if (N(3))
-      X("pattern") = "nvp";
+	if (N3)
+      X.pattern = "nvp";
     else
-      X("pattern") = "vp";
+      X.pattern = "vp";
 	}
 
-  X("vg") = 1;
+  X.vg = 1;
 
-  if (N(8))
-    L("n") = lasteltnode(8);
-  else if (N(7))
-    L("n") = lasteltnode(7);
-  else if (N(6))
-    L("n") = lasteltnode(6);
+  if (N8)
+    L.n = lasteltnode(8);
+  else if (N7)
+    L.n = lasteltnode(7);
+  else if (N6)
+    L.n = lasteltnode(6);
   else
-    L("n") = lasteltnode(5);
-  X("last name") = pnname(L("n"));
-  L("v") = N("first verb",5);	# 06/05/06 AM.
-  if (N(3) || N(7)
-   || pnvar(L("x3"),"vg count") == 1) # Lone verb in sent.
+    L.n = lasteltnode(5);
+  X."last name" = pnname(L.n);
+  L.v = N5."first verb";	# 06/05/06 AM.
+  if (N3 || N7
+   || pnvar(L.x3,"vg count") == 1) # Lone verb in sent.
     {
 	# Ambiguous VB or VBP.
-	fixverb(L("v"),"active",0);
-	X("voice") = N("voice",5) = "active";
+	fixverb(L.v,"active",0);
+	X.voice = N5.voice = "active";
     }
   # Other verb fixup: _aposS.	# 9/18/05 AM.
-  fixaposs(X("vg node"),L("v"));	# 9/18/05 AM.
+  fixaposs(X."vg node",L.v);	# 9/18/05 AM.
 
-  X("id") = "qclause100 wfj";
+  X.id = "qclause100 wfj";
 #  semclausenvj(X(),2,3,4,5,6,7,8);  # Domain semantics for clause.
 @RULES
 _xNIL <-
@@ -75,15 +75,15 @@ _xNIL <-
 
 # Ellipted copula.
 @POST
-  X("ellipted-copula") = 1;
+  X."ellipted-copula" = 1;
 
-  L("nm") = pnname(N(5));
-  if (L("nm") == "_adjc")
-    X("pattern") = "nvj";
+  L.nm = pnname(N5);
+  if (L.nm == "_adjc")
+    X.pattern = "nvj";
   else
-    X("pattern") = "nvp";
-  X("id") = "qclause100 n-j";
-  X("voice") = "active";
+    X.pattern = "nvp";
+  X.id = "qclause100 n-j";
+  X.voice = "active";
 #  semclausenj(X(),2,3,4,5,6);  # Domain semantics for clause.
 @RULES
 _xNIL <-
@@ -97,41 +97,41 @@ _xNIL <-
 
 # Validate well-formed clause.
 @POST
-  L("x3") = pnparent(X());		# 07/13/12 AM.
-  if (!N(3))
-    X("no subj") = 1;
-  X("vg node") = N(5);
+  L.x3 = pnparent(X());		# 07/13/12 AM.
+  if (!N3)
+    X."no subj" = 1;
+  X."vg node" = N5;
 
-  if (N(3) && N(7))
-    X("pattern") = "nvnp";
-  else if (N(7))
-    X("pattern") = "vnp";
-  else if (N(3))
-    X("pattern") = "nvp";
+  if (N3 && N7)
+    X.pattern = "nvnp";
+  else if (N7)
+    X.pattern = "vnp";
+  else if (N3)
+    X.pattern = "nvp";
   else
-    X("pattern") = "vp";
+    X.pattern = "vp";
 
-  X("vg") = 1;
+  X.vg = 1;
 
-  if (N(8))
-    L("n") = lasteltnode(8);
-  else if (N(7))
-    L("n") = lasteltnode(7);
-  else if (N(6))
-    L("n") = lasteltnode(6);
+  if (N8)
+    L.n = lasteltnode(8);
+  else if (N7)
+    L.n = lasteltnode(7);
+  else if (N6)
+    L.n = lasteltnode(6);
   else
-    L("n") = lasteltnode(5);
-  X("last name") = pnname(L("n"));
-  if (N(7))
+    L.n = lasteltnode(5);
+  X."last name" = pnname(L.n);
+  if (N7)
     {
 	# Ambiguous -edn or inf.
-	fixvg(N(5),"active","VBD");
-	X("voice") = "active";
+	fixvg(N5,"active","VBD");
+	X.voice = "active";
     }
-  else if (N(3)
-   || pnvar(L("x3"),"vg count") == 1) # Only 1 verb in sentence.
-    fixvg(N(5),"active","VBD");
-  X("id") = "qclause100 wf";
+  else if (N3
+   || pnvar(L.x3,"vg count") == 1) # Only 1 verb in sentence.
+    fixvg(N5,"active","VBD");
+  X.id = "qclause100 wf";
 @RULES
 _xNIL <-
 	_xSTART
@@ -147,69 +147,69 @@ _xNIL <-
 
 # Validate well-formed clause.
 @POST
-  L("x3") = pnparent(X());		# 07/13/12 AM.
+  L.x3 = pnparent(X());		# 07/13/12 AM.
   # Characterize verb a bit. # 05/09/07 AM.
-  qclausevg(N(5),X());	# 05/09/07 AM.
+  qclausevg(N5,X());	# 05/09/07 AM.
   # Determine if lone clause.	# 01/06/05 AM.
-  if (pnvar(L("x3"),"clauses") == 1
-   && X("clause num") == 1)
-    L("lone clause") = 1;
+  if (pnvar(L.x3,"clauses") == 1
+   && X."clause num" == 1)
+    L."lone clause" = 1;
 
-  if (!N(3))
-    X("no subj") = 1;
-  X("vg node") = N(5);
+  if (!N3)
+    X."no subj" = 1;
+  X."vg node" = N5;
 
-  if (N(3) && N(7) && !N("prep/phrasal",5))
-    X("pattern") = "nvn";
-  else if (N(7) && !N("prep/phrasal",5))
-    X("pattern") = "vn";
-  else if (N(3))
-    X("pattern") = "nv";
+  if (N3 && N7 && !N5."prep/phrasal")
+    X.pattern = "nvn";
+  else if (N7 && !N5."prep/phrasal")
+    X.pattern = "vn";
+  else if (N3)
+    X.pattern = "nv";
   else
-    X("pattern") = "v";
+    X.pattern = "v";
 
-  X("vg") = 1;
+  X.vg = 1;
 
-  if (N(8))
-    L("n") = lasteltnode(8);
-  else if (N(7))
-    L("n") = lasteltnode(7);
-  else if (N(6))
-    L("n") = lasteltnode(6);
+  if (N8)
+    L.n = lasteltnode(8);
+  else if (N7)
+    L.n = lasteltnode(7);
+  else if (N6)
+    L.n = lasteltnode(6);
   else
-    L("n") = lasteltnode(5);
-  X("last name") = pnname(L("n"));
-  L("v") = N("verb node",5);
-  L("firstv") = N("first verb",5);
-  if (L("firstv"))
-    L("v") = L("firstv");	# 01/08/05 AM.
-  if (N(7) && !N("prep/phrasal",5))
+    L.n = lasteltnode(5);
+  X."last name" = pnname(L.n);
+  L.v = N5."verb node";
+  L.firstv = N5."first verb";
+  if (L.firstv)
+    L.v = L.firstv;	# 01/08/05 AM.
+  if (N7 && !N5."prep/phrasal")
     {
 	# Ambiguous -edn or inf.
-	if (singular(N(3)) && vconjq(L("v"),"-ed"))
-	  fixvg(N(5),"active","VBD");
+	if (singular(N3) && vconjq(L.v,"-ed"))
+	  fixvg(N5,"active","VBD");
 	else
-	  fixvg(N(5),"active",0);
+	  fixvg(N5,"active",0);
     }
-  if (pnvar(L("x3"),"vg count") == 1) # Lone verb in sent.
+  if (pnvar(L.x3,"vg count") == 1) # Lone verb in sent.
     {
-	if (N("voice",5) != "passive")
+	if (N5.voice != "passive")
 	  {
-  	  fixvg(N(5),"active",0);		# 01/07/05 AM.
-	  X("voice") = "active";
+  	  fixvg(N5,"active",0);		# 01/07/05 AM.
+	  X.voice = "active";
 	  }
 	}
-  else if (N(3))
+  else if (N3)
     {
-	if (N("voice",5) != "passive" &&
-	    (L("lone clause")
-	     || N("voice",5) == "active" # Not necess resolved.
-		 || X("first v in sent")	# First verb in sentence.
-		 || verbfeat(L("v"),"T5")	# MBUILD type verb.
+	if (N5.voice != "passive" &&
+	    (L."lone clause"
+	     || N5.voice == "active" # Not necess resolved.
+		 || X."first v in sent"	# First verb in sentence.
+		 || verbfeat(L.v,"T5")	# MBUILD type verb.
 		 ))
 	  {
-	  fixvg(N(5),"active",0);
-	  X("voice") = "active";
+	  fixvg(N5,"active",0);
+	  X.voice = "active";
 	  }
 	
 #    if (L("v") && !pnvar(L("v"),"mypos"))
@@ -219,11 +219,11 @@ _xNIL <-
 #	  }
 	}
 
-  if (N("voice",5))
-	X("voice") = N("voice",5);
+  if (N5.voice)
+	X.voice = N5.voice;
 #  domnvn(N(2),N(3),N(4),N(5),N(6),N(7),N(8));
 #  semclausenvn(X(),2,3,4,5,6,7,8,9);  # Domain semantics for clause.
-  X("id") = "qclause100 wf1";
+  X.id = "qclause100 wf1";
 @RULES
 _xNIL <-
 	_xSTART
@@ -249,7 +249,7 @@ _xNIL <-
 	@@
 
 @POST
-  X("pattern") = "nvnn";
+  X.pattern = "nvnn";
 @RULES
 _xNIL <-
 	_xSTART
@@ -268,9 +268,9 @@ _xNIL <-
 # Query patterns.
 # (Could be ditransitive also...)
 @POST
-  X("pattern") = "vnn";
-  X("query") = 1;
-  domvnn(X(),N(3),N(5),N(7));
+  X.pattern = "vnn";
+  X.query = 1;
+  domvnn(X(),N3,N5,N7);
 @RULES
 _xNIL <-
 	_xSTART
@@ -286,14 +286,14 @@ _xNIL <-
 
 # Singleton uncharacterized alpha.
 @POST
-  if (N("verb",2))
+  if (N2.verb)
 	{
 	alphatovg(2,0,0);
-	X("pattern") = "v";
-	X("vg node") = N(2);
+	X.pattern = "v";
+	X."vg node" = N2;
 	}
   else
-    X("pattern") = "alpha";
+    X.pattern = "alpha";
 #  pncopyvars(N(2),X());	# 03/01/05 AM.
 @RULES
 _xNIL <-
@@ -306,17 +306,17 @@ _xNIL <-
 # Patterns with segments.
 # np vg np prep seg
 @POST
-  L("x3") = pnparent(X());		# 07/13/12 AM.
-  X("vg count") = 1; # 1 verb in clause.
-  if (N(3)
-   || pnvar(L("x3"),"vg count") == 1)
+  L.x3 = pnparent(X());		# 07/13/12 AM.
+  X."vg count" = 1; # 1 verb in clause.
+  if (N3
+   || pnvar(L.x3,"vg count") == 1)
     {
-    if (!N("voice",5))
-	  X("voice") = N("voice",5) = "active";
+    if (!N5.voice)
+	  X.voice = N5.voice = "active";
 	}
   else
-    X("no subj") = 1;
-  X("vg node") = N(5);
+    X."no subj" = 1;
+  X."vg node" = N5;
 @RULES
 _xNIL <-
 	_xSTART
@@ -335,12 +335,12 @@ _xNIL <-
 # Component level segments.
 # det alpha
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_noun");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
   group(2,3,"_np");
-  pncopyvars(L("tmp3"),N(2));
-  clearpos(N(2),1,1);	# Zero out token info.
+  pncopyvars(L.tmp3,N2);
+  clearpos(N2,1,1);	# Zero out token info.
 @RULES
 _xNIL <-
 	_xSTART
@@ -350,14 +350,14 @@ _xNIL <-
 	@@
 
 @POST
-  if (N(3))
+  if (N3)
     {
-    if (!N("voice",5))
-	  X("voice") = N("voice",5) = "active";
+    if (!N5.voice)
+	  X.voice = N5.voice = "active";
 	}
   else
-    X("no subj") = 1;
-  X("vg node") = N(5);
+    X."no subj" = 1;
+  X."vg node" = N5;
   noop();
 @RULES
 _xNIL <-
@@ -372,15 +372,15 @@ _xNIL <-
 
 # Decide on some active voice.
 @POST
-  if (!vgassigned(N(5)))
-  	fixvg(N(5),"active",0);
-  if (!N("voice",5))
-	  X("voice") = N("voice",5) = "active";
-  if (!N(3))
-    X("no subj") = 1;
+  if (!vgassigned(N5))
+  	fixvg(N5,"active",0);
+  if (!N5.voice)
+	  X.voice = N5.voice = "active";
+  if (!N3)
+    X."no subj" = 1;
 
-  X("vg node") = N(5);
-  X("id") = "qclause100 nv";
+  X."vg node" = N5;
+  X.id = "qclause100 nv";
 @RULES
 _xNIL <-
 	_xSTART
@@ -392,13 +392,13 @@ _xNIL <-
 
 # lone vg at clause start.
 @POST
-  if (!vgassigned(N(3)))
-  	fixvg(N(3),X("voice"),0);
-  if (N("voice",3))
-  	X("voice") = N("voice",3);
-  X("no subj") = 1;
-  X("vg node") = N(3);
-  X("id") = "qclause100 v";
+  if (!vgassigned(N3))
+  	fixvg(N3,X.voice,0);
+  if (N3.voice)
+  	X.voice = N3.voice;
+  X."no subj" = 1;
+  X."vg node" = N3;
+  X.id = "qclause100 v";
 @RULES
 _xNIL <-
 	_xSTART
@@ -410,41 +410,41 @@ _xNIL <-
 
 # prep np conj alpha alpha noun
 @CHECK
-  if (!N("adj",4) && !N("noun",4))
+  if (!N4.adj && !N4.noun)
     fail();
-  if (!N("adj",5) && !N("noun",5))
+  if (!N5.adj && !N5.noun)
     fail();
 @POST
-  L("tmp4") = N(4);
-  L("tmp5") = N(5);
-  if (N("adj",4))
+  L.tmp4 = N4;
+  L.tmp5 = N5;
+  if (N4.adj)
     {
 	group(4,4,"_adj");
-	pncopyvars(L("tmp4"),N(4));
-	fixadj(N(4));
+	pncopyvars(L.tmp4,N4);
+	fixadj(N4);
 	}
   else
     {
 	group(4,4,"_noun");
-	pncopyvars(L("tmp4"),N(4));
-	fixnoun(N(4));
+	pncopyvars(L.tmp4,N4);
+	fixnoun(N4);
 	}
-  if (N("adj",5))
+  if (N5.adj)
     {
 	group(5,5,"_adj");
-	pncopyvars(L("tmp5"),N(5));
-	fixadj(N(5));
+	pncopyvars(L.tmp5,N5);
+	fixadj(N5);
 	}
   else
     {
 	group(5,5,"_noun");
-	pncopyvars(L("tmp5"),N(5));
-	fixnoun(N(5));
+	pncopyvars(L.tmp5,N5);
+	fixnoun(N5);
 	}
-  L("tmp6") = N(6);
+  L.tmp6 = N6;
   group(4,6,"_np");
-  pncopyvars(L("tmp6"),N(6));
-  clearpos(N(4),1,1);
+  pncopyvars(L.tmp6,N6);
+  clearpos(N4,1,1);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_xSTART _prep)]
@@ -458,10 +458,10 @@ _xNIL <-
 
 # np
 @CHECK
-  if (X("pattern"))
+  if (X.pattern)
     fail();
 @POST
-  X("pattern") = "n";
+  X.pattern = "n";
 @RULES
 _xNIL <-
 	_xSTART
@@ -473,7 +473,7 @@ _xNIL <-
 
 # Pure adverbial.
 @POST
-  X("pattern") = "x";
+  X.pattern = "x";
 #  semclauseadvls(X(),2);
 @RULES
 _xNIL <-
@@ -484,10 +484,10 @@ _xNIL <-
 
 # DEFAULT TO GET RID OF SEG.
 @POST
-  if (N("seg type"))
-	pnrename(N(1),"_" + N("seg type"));
+  if (N."seg type")
+	pnrename(N1,"_" + N."seg type");
   else
-	pnrename(N(1),"_np");	# Default.
+	pnrename(N1,"_np");	# Default.
 @RULES
 _xNIL <-
 	_seg

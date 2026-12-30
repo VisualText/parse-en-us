@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
@@ -15,7 +15,7 @@ L("hello") = 0;
 
 # noncount or mass nouns.  Need to build a full listing.
 @POST
-  N("mass") = 1;
+  N.mass = 1;
 @RULES
 _xNIL <- _xWILD [s one match=(
 advice

@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-if (!G("find html"))
+if (!G."find html")
   exitpass();
 @@CODE
 
@@ -15,30 +15,30 @@ if (!G("find html"))
 
 # Some html headers, h1 h2 etc.
 @POST
-  L("num") = N("$text",4);
-  if (L("num") == "1")
-    L("txt") = "ha";
-  else if (L("num") == "2")
-    L("txt") = "hb";
-  else if (L("num") == "3")
-    L("txt") = "hc";
-  else if (L("num") == "4")
-    L("txt") = "hd";
-  else if (L("num") == "5")
-    L("txt") = "he";
-  else if (L("num") == "6")
-    L("txt") = "hf";
+  L.num = N4.$text;
+  if (L.num == "1")
+    L.txt = "ha";
+  else if (L.num == "2")
+    L.txt = "hb";
+  else if (L.num == "3")
+    L.txt = "hc";
+  else if (L.num == "4")
+    L.txt = "hd";
+  else if (L.num == "5")
+    L.txt = "he";
+  else if (L.num == "6")
+    L.txt = "hf";
   else
-    L("txt") = "hx";
+    L.txt = "hx";
 
-  if (N(2))
+  if (N2)
     {
-	L("name") = "_E" + L("txt");
+	L.name = "_E" + L.txt;
 	}
   else
-    L("name") = "_" + L("txt");
-  group(1,5,L("name"));
-  N("tag",1) = L("name");
+    L.name = "_" + L.txt;
+  group(1,5,L.name);
+  N1.tag = L.name;
 @RULES
 _xNIL <-
 	\<
@@ -50,15 +50,15 @@ _xNIL <-
 
 # Generic html tag.
 @POST
-  L("txt") = strtolower(N("$text",3));
-  if (N(2))
+  L.txt = strtolower(N3.$text);
+  if (N2)
     {
-	L("name") = "_E" + L("txt");
+	L.name = "_E" + L.txt;
 	}
   else
-    L("name") = "_" + L("txt");
-  group(1,5,L("name"));
-  N("tag",1) = L("name");
+    L.name = "_" + L.txt;
+  group(1,5,L.name);
+  N1.tag = L.name;
 @RULES
 _xNIL <-
 	\<
@@ -70,7 +70,7 @@ _xNIL <-
 
 @POST
   group(1,3,"_comment");
-  N("tag",1) = "comment";
+  N1.tag = "comment";
 @RULES
 _xNIL <-
 	_commentTag

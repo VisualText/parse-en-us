@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
@@ -15,10 +15,10 @@ L("hello") = 0;
 @PRE
 <1,1> lowercase();
 @CHECK
-  if (N("ne type",2))
+  if (N2."ne type")
     fail();
 @POST
-  L("tmp") = lasteltnode(3);
+  L.tmp = lasteltnode(3);
 #  if (pnvar(L("tmp"),"apos-s"))
 #    {
 #    S("apos-s") = 1;
@@ -26,7 +26,7 @@ L("hello") = 0;
 #	}
 #  else
     group(2,3,"_noun");
-  pncopyvars(L("tmp"),N(2));
+  pncopyvars(L.tmp,N2);
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_xALPHA _xPUNCT _xNUM)]
@@ -35,7 +35,7 @@ _xNIL <-
 	@@
 
 @POST
-  L("tmp") = lasteltnode(3);
+  L.tmp = lasteltnode(3);
 #  if (pnvar(L("tmp"),"apos-s"))
 #    {
 #	group(2,3,"_adj");
@@ -43,7 +43,7 @@ _xNIL <-
 #	}
 #  else
     group(2,3,"_noun");
-  pncopyvars(L("tmp"),N(2));
+  pncopyvars(L.tmp,N2);
 @RULES
 _xNIL <-
 	_xSTART
@@ -52,16 +52,16 @@ _xNIL <-
 	@@
 
 @CHECK
-  if (!N("cap",3))
+  if (!N3.cap)
     fail();
-  if (N("cap",1) || N("cap",5))
+  if (N1.cap || N5.cap)
     fail();  # Need bigger handler...
 @POST
-  L("tmp4") = lasteltnode(4);
+  L.tmp4 = lasteltnode(4);
   group(2,4,"_caps");
   group(2,2,"_noun");
-  pncopyvars(L("tmp4"),N(2));
-  chpos(N(2),"NP");
+  pncopyvars(L.tmp4,N2);
+  chpos(N2,"NP");
 @RULES
 _xNIL <-
 	_xANY
@@ -80,28 +80,28 @@ _xNIL <-
 
 
 @CHECK
-  if (!N("unknown"))
+  if (!N.unknown)
     fail();
-  if (N("cap"))
+  if (N.cap)
     fail();	# Already handled by caps.
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_caps");
 #  if (pnvar(L("tmp1"),"apos-s"))
 #    group(1,1,"_adj");
 #  else
     group(1,1,"_noun");
-  pncopyvars(L("tmp1"),N(1));
-  N("cap") = 1;
-  N("ne") = 1;
+  pncopyvars(L.tmp1,N1);
+  N.cap = 1;
+  N.ne = 1;
 
   # Some domain semantics.
-  L("lc") = strtolower(N("$text"));
-  if (finddictattr(L("lc"),"persname"))
+  L.lc = strtolower(N.$text);
+  if (finddictattr(L.lc,"persname"))
     {
-	N("sem") = "person";
-    N("ne type") = "person";
-	N("ne type conf") = 70;
+	N.sem = "person";
+    N."ne type" = "person";
+	N."ne type conf" = 70;
 	}
 @RULES
 _xNIL <-
@@ -112,18 +112,18 @@ _xNIL <-
 <1,1> lowercase();
 <3,3> lowercase();
 @CHECK
-  if (N("pos num",2) > 0)
+  if (N2."pos num" > 0)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_caps");
 #  if (pnvar(L("tmp2"),"apos-s"))
 #    group(2,2,"_adj");
 #  else
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  chpos(N(2),"NP");
-  N("cap",2) = 1;
+  pncopyvars(L.tmp2,N2);
+  chpos(N2,"NP");
+  N2.cap = 1;
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_xALPHA _xPUNCT _xNUM)]
@@ -143,24 +143,24 @@ _xNIL <-
 
 #
 @CHECK
-  if (!N("glom",2) || !N("cap",2))
+  if (!N2.glom || !N2.cap)
     fail();
-  if (!N("ne",1))
+  if (!N1.ne)
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(2,3,"_caps");
   group(2,2,"_noun");
-  N("cap",2) = 1;
-  L("ne type") = pnvar(L("tmp1"),"ne type");
-  if (L("ne type") == "person")
+  N2.cap = 1;
+  L."ne type" = pnvar(L.tmp1,"ne type");
+  if (L."ne type" == "person")
     {
-	N("ne",2) = 1;
-	N("ne type",2) = "person";
-	N("ne type conf",2) = 50;
-	N("stem",2) = N("$text",2);
-	N("sem",2) = "person";
-	registerpersnames(N("$text",2));
+	N2.ne = 1;
+	N2."ne type" = "person";
+	N2."ne type conf" = 50;
+	N2.stem = N2.$text;
+	N2.sem = "person";
+	registerpersnames(N2.$text);
 	}
   # Assign POS.
 @RULES

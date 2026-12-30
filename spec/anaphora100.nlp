@@ -10,9 +10,9 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 
-if (G("verbose"))
+if (G.verbose)
   "wsd.txt" << "\n" << "ANAPHORA100 PASS" << "\n";
 @@CODE
 
@@ -20,23 +20,23 @@ if (G("verbose"))
 
 # that
 @CHECK
-  if (N("pattern",2) != "n")
+  if (N2.pattern != "n")
     fail();
 @POST
-  L("np") = N("np",2);
-  if (N("pattern",4) == "vn"
-   || N("pattern",4) == "v"
+  L.np = N2.np;
+  if (N4.pattern == "vn"
+   || N4.pattern == "v"
   	)
 	{
 	# Resolve using earlier np.
-	N("np1 remote",4) = L("np");
+	N4."np1 remote" = L.np;
 	}
-  if (N("pattern",6) == "vn"
-   || N("pattern",6) == "v"
+  if (N6.pattern == "vn"
+   || N6.pattern == "v"
   	)
 	{
 	# Resolve using earlier np.
-	N("np1 remote",6) = L("np");
+	N6."np1 remote" = L.np;
 	}
 @RULES
 _xNIL <-
@@ -50,16 +50,16 @@ _xNIL <-
 
 # that
 @CHECK
-  if (N("pattern",2) != "n")
+  if (N2.pattern != "n")
     fail();
 @POST
-  L("np") = N("np",2);
-  if (N("pattern",4) == "vn"
-   || N("pattern",4) == "v"
+  L.np = N2.np;
+  if (N4.pattern == "vn"
+   || N4.pattern == "v"
   	)
 	{
 	# Resolve using earlier np.
-	N("np1 remote",4) = L("np");
+	N4."np1 remote" = L.np;
 	}
 @RULES
 _xNIL <-
@@ -70,32 +70,32 @@ _xNIL <-
 	@@
 
 @CHECK
-  L("pat3") = N("pattern",3);
-  if (!L("pat3"))
+  L.pat3 = N3.pattern;
+  if (!L.pat3)
     fail();
-  if (strpiece(L("pat3"),0,0) != "v")
+  if (strpiece(L.pat3,0,0) != "v")
     fail();
-  L("pat2") = N("pattern",2);
-  if (!L("pat2"))
+  L.pat2 = N2.pattern;
+  if (!L.pat2)
     fail();
-  if (strpiece(L("pat2"),0,0) != "n")
+  if (strpiece(L.pat2,0,0) != "n")
     fail();
-  if (vconjq(N(3),"-en"))
+  if (vconjq(N3,"-en"))
     fail();
 @POST
   # Distribute np to second clause.
-  L("np") = N("np1",2);
-  if (!L("np"))
-    L("np") = N("np",2);
-  if (L("np"))
+  L.np = N2.np1;
+  if (!L.np)
+    L.np = N2.np;
+  if (L.np)
     {
-	N("np1 remote",3) = L("np");
+	N3."np1 remote" = L.np;
 
 	# Distribute to 3rd clause.
-	if (N("pattern",5))
+	if (N5.pattern)
 	  {
-	  if (strpiece(N("pattern",5),0,0) == "v")
-	    N("np1 remote",5) = L("np");
+	  if (strpiece(N5.pattern,0,0) == "v")
+	    N5."np1 remote" = L.np;
 	  }
 	}
 @RULES
@@ -112,18 +112,18 @@ _xNIL <-
 # X was processed by Y connected to Z.
 # Y is the resolver.
 @CHECK
-  if (N("voice",1) != "passive"
-   || N("voice",2) != "passive")
+  if (N1.voice != "passive"
+   || N2.voice != "passive")
     fail();
-  if (!N("pattern",2))
+  if (!N2.pattern)
     fail();	# Flag this to debug file...
-  if (strpiece(N("pattern",2),0,0) != "v")
+  if (strpiece(N2.pattern,0,0) != "v")
     fail();
   # Get last np in clause.
-  if (!N("last np",1))
+  if (!N1."last np")
     fail();
 @POST
-  N("np1 remote",2) = N("last np",1);
+  N2."np1 remote" = N1."last np";
 @RULES
 _xNIL <-
 	_clause
@@ -131,28 +131,28 @@ _xNIL <-
 	@@
 
 @CHECK
-  L("pat2") = N("pattern",2);
-  if (!L("pat2"))
+  L.pat2 = N2.pattern;
+  if (!L.pat2)
     fail();
-  if (strpiece(L("pat2"),0,0) != "v")
+  if (strpiece(L.pat2,0,0) != "v")
     fail();
-  L("pat1") = N("pattern",1);
-  if (!L("pat1"))
+  L.pat1 = N1.pattern;
+  if (!L.pat1)
     fail();
-  if (strpiece(L("pat1"),0,0) != "n")
+  if (strpiece(L.pat1,0,0) != "n")
     fail();
-  if (vconjq(N(2),"-en"))
+  if (vconjq(N2,"-en"))
     fail();
 @POST
   # Distribute np to second clause.
-  L("np") = N("np1",1);
-  if (!L("np"))
-    L("np") = N("np",1);
-  if (L("np"))
+  L.np = N1.np1;
+  if (!L.np)
+    L.np = N1.np;
+  if (L.np)
     {
-	N("np1 remote",2) = L("np");
+	N2."np1 remote" = L.np;
 	}
-  N("id",2) = "anaph100 c-c";
+  N2.id = "anaph100 c-c";
 @RULES
 _xNIL <-
 	_clause

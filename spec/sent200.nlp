@@ -7,15 +7,15 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
 
 @POST
-  if (pnname(N(1)) == "_vg")
-    if (!N("voice",1))
-	  N("voice",1) = "active";
+  if (pnname(N1) == "_vg")
+    if (!N1.voice)
+	  N1.voice = "active";
   # compose nps.
   singler(2,4);
 @RULES
@@ -29,44 +29,44 @@ _np <-
 
 # np , alpha seg , 
 @CHECK
-  if (N("seg type",4) != "np")
+  if (N4."seg type" != "np")
     fail();
-  if (N("seg first",4) != "adj"
-   && N("seg first",4) != "noun")
+  if (N4."seg first" != "adj"
+   && N4."seg first" != "noun")
      fail();
 @POST
-  L("tmp3") = N(3);
-  if (N("verb",3))
+  L.tmp3 = N3;
+  if (N3.verb)
     {
-	L("vc") = vconj(N(3));
-	if (L("vc") != "-edn"
-	 && L("vc") != "-en"
-	 && L("vc") != "-ing")
+	L.vc = vconj(N3);
+	if (L.vc != "-edn"
+	 && L.vc != "-en"
+	 && L.vc != "-ing")
 	  ;
 	else
 	  {
 	  group(3,3,"_adj");
-	  pncopyvars(L("tmp3"),N(3));
-	  fixadj(N(3));
-	  L("done") = 1;
+	  pncopyvars(L.tmp3,N3);
+	  fixadj(N3);
+	  L.done = 1;
 	  listadd(4,3,"false");
 	  }
 	}
 
-  if (L("done"))
+  if (L.done)
     ; # Twiddle thumbs.
-  else if (N("adj",3))
+  else if (N3.adj)
     {
 	group(3,3,"_adj");
-	pncopyvars(L("tmp3"),N(3));
-	fixadj(N(3));
+	pncopyvars(L.tmp3,N3);
+	fixadj(N3);
 	listadd(4,3,"false");
 	}
-  else if (N("noun",3))
+  else if (N3.noun)
     {
 	group(3,3,"_noun");
-	pncopyvars(L("tmp3"),N(3));
-	fixnoun(N(3));
+	pncopyvars(L.tmp3,N3);
+	fixnoun(N3);
 	listadd(4,3,"false");
 	}
 @RULES
@@ -81,10 +81,10 @@ _xNIL <-
 # Common sentential start...
 # np , vg
 @CHECK
-  if (N("voice",7))
+  if (N7.voice)
     fail();
 @POST
-  fixvg(N(7),"passive","VBN");
+  fixvg(N7,"passive","VBN");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_xSTART _qEOS)]

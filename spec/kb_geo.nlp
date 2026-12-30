@@ -14,19 +14,19 @@
 # NOTE:	Updates dictionary in kb.
 ########
 loadattr(
-	L("entry"),
-	L("attr_s"),
-	L("val")
+	L.entry,
+	L.attr_s,
+	L.val
 	)
 {
-if (!L("entry") || !L("attr_s"))
+if (!L.entry || !L.attr_s)
   return;
-L("lc") = strtolower(L("entry"));
-L("dict concept") = dictgetword(L("lc"));
-if (!L("dict concept"))
+L.lc = strtolower(L.entry);
+L."dict concept" = dictgetword(L.lc);
+if (!L."dict concept")
   return;
 
-replaceval(L("dict concept"),L("attr_s"),L("val"));
+replaceval(L."dict concept",L.attr_s,L.val);
 }
 
 
