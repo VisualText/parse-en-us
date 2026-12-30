@@ -14,10 +14,10 @@
 ## RET:	None.
 ##############
 xmlheader(
-	L("out")	# Output stream.
+	L.out	# Output stream.
 	)
 {
-L("out") << "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>"
+L.out << "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>"
 	<< "\n";
 }
 
@@ -28,11 +28,11 @@ L("out") << "<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>"
 ## RET:	None.
 ##############
 xmlstart(
-	L("tag"),	# Tag name to use.
-	L("out")	# Output stream.
+	L.tag,	# Tag name to use.
+	L.out	# Output stream.
 	)
 {
-L("out") << "<" << L("tag") << ">\n";
+L.out << "<" << L.tag << ">\n";
 }
 
 ##############
@@ -41,11 +41,11 @@ L("out") << "<" << L("tag") << ">\n";
 ## RET:	None.
 ##############
 xmlend(
-	L("tag"),	# Tag name to use.
-	L("out")	# Output stream.
+	L.tag,	# Tag name to use.
+	L.out	# Output stream.
 	)
 {
-L("out") << "</" << L("tag") << ">\n";
+L.out << "</" << L.tag << ">\n";
 }
 
 ##############
@@ -54,15 +54,15 @@ L("out") << "</" << L("tag") << ">\n";
 ## RET:	None.
 ##############
 xmlshort(
-	L("tag"),	# Tag name to use.
-	L("val"),	# Value to output.
-	L("out")	# Output stream.
+	L.tag,	# Tag name to use.
+	L.val,	# Value to output.
+	L.out	# Output stream.
 	)
 {
-L("out")
-	<< "<" << L("tag") << ">"
-	<< L("val")
-	<< "</" << L("tag") << ">"
+L.out
+	<< "<" << L.tag << ">"
+	<< L.val
+	<< "</" << L.tag << ">"
 	<< "\n";
 }
 

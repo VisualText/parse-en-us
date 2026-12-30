@@ -7,15 +7,15 @@
 ###############################################
 
 @CODE
-if (G("pretagged"))
+if (G.pretagged)
   exitpass();
 @@CODE
 
 @NODES _TEXTZONE
 
 @POST
-  S("neg") = 1;
-  S("mypos") = "VBP";
+  S.neg = 1;
+  S.mypos = "VBP";
   single();
 @RULES
 
@@ -37,8 +37,8 @@ _be [layer=(_verb)] <- aren \' t @@
 _be [layer=(_verb)] <- isn \' t @@
 
 @POST
-  S("neg") = 1;
-  S("mypos") = "VBD";
+  S.neg = 1;
+  S.mypos = "VBD";
   single();
 @RULES
 _modal <- couldn \' t @@
@@ -68,13 +68,13 @@ _xNIL <-
 @POST
   group(2,3,"_be");
   group(2,2,"_verb");
-  N("sem",2) = N("stem",2) = "be";
-  N("number",2) = "any";
-  chpos(N(2),"VBP");
-  L("tmp1") = N(1);
+  N2.sem = N2.stem = "be";
+  N2.number = "any";
+  chpos(N2,"VBP");
+  L.tmp1 = N1;
   group(1,1,"_proSubj");
   group(1,1,"_pro");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	you
@@ -85,13 +85,13 @@ _xNIL <-
 @POST
   group(2,3,"_be");
   group(2,2,"_verb");
-  N("sem",2) = N("stem",2) = "be";
-  N("number",2) = "plural";
-  chpos(N(2),"VBP");
-  L("tmp1") = N(1);
+  N2.sem = N2.stem = "be";
+  N2.number = "plural";
+  chpos(N2,"VBP");
+  L.tmp1 = N1;
   group(1,1,"_proSubj");
   group(1,1,"_pro");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	we
@@ -102,13 +102,13 @@ _xNIL <-
 @POST
   group(2,3,"_be");
   group(2,2,"_verb");
-  N("sem",2) = N("stem",2) = "be";
-  N("number",2) = "plural";
-  chpos(N(2),"VBP");
-  L("tmp1") = N(1);
+  N2.sem = N2.stem = "be";
+  N2.number = "plural";
+  chpos(N2,"VBP");
+  L.tmp1 = N1;
   group(1,1,"_proSubj");
   group(1,1,"_pro");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	they
@@ -131,7 +131,7 @@ _num <-
 
 # alpha '
 @POST
-  N("apostrophe",1) = 1;
+  N1.apostrophe = 1;
   excise(2,2);	# Trash the apostrophe.
 @RULES
 _xNIL <-
@@ -145,7 +145,7 @@ _xNIL <-
 <1,1> varz("NOSP");
 <2,2> var("NOSP");
 @POST
-  ++X("nmumbles");
+  ++X.nmumbles;
   single();
 @RULES
 _mumble <-
@@ -156,7 +156,7 @@ _mumble <-
 # Some mumbles.
 
 @POST
-  ++X("nmumbles");
+  ++X.nmumbles;
   single();
 @RULES
 

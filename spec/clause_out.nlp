@@ -7,27 +7,27 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @PATH _ROOT _TEXTZONE _sent
 
 @POST
-  if (N("sem texts") && N("sem vals"))
+  if (N."sem texts" && N."sem vals")
 	{
 	"output.txt" << "TEXT= " << phrasetext() << "\n";
-	L("ii") = 0;
-	L("max") = arraylength(N("sem texts"));
-	L("key") = N("sem texts");
-	L("val") = N("sem vals");
-	while (L("ii") < L("max"))
+	L.ii = 0;
+	L.max = arraylength(N."sem texts");
+	L.key = N."sem texts";
+	L.val = N."sem vals";
+	while (L.ii < L.max)
 		{
- 		"output.txt" << strtoupper(L("key")[L("ii")])
+ 		"output.txt" << strtoupper(L.key[L.ii])
 			<< "\t"
-			<< L("val")[L("ii")]
+			<< L.val[L.ii]
 			<< "\n"
 			;
-		++L("ii");
+		++L.ii;
 		}
 	}
 @RULES

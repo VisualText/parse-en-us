@@ -7,19 +7,19 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
 
 @CHECK
-  if (N(5))
+  if (N5)
     succeed();
-  if (N("sem",2) == "date"
-   && N("sem",4) != "date")
-    S("last-two") = 1;
+  if (N2.sem == "date"
+   && N4.sem != "date")
+    S."last-two" = 1;
 @POST
-  if (S("last-two"))
+  if (S."last-two")
     group(4,7,"_np");
   else
     group(2,7,"_np");
@@ -51,24 +51,24 @@ _xNIL <-
 # Looking at some other gloms.
 # Compose semantics...
 @POST
-  L("tmp1") = N(1);
-  L("tmp3") = N(3);
-  L("stem") = N("stem",3);
-  if (!L("stem"))
-    L("stem") = N("stem",1);
-  L("arr") = semnpnp(N(1),N(3));
-  L("sem") = L("arr")[0];
-  L("ne text") = L("arr")[1];
+  L.tmp1 = N1;
+  L.tmp3 = N3;
+  L.stem = N3.stem;
+  if (!L.stem)
+    L.stem = N1.stem;
+  L.arr = semnpnp(N1,N3);
+  L.sem = L.arr[0];
+  L."ne text" = L.arr[1];
   group(1,3,"_np");
-  pncopyvars(L("tmp1"),N(1));
-  clearpos(N(1),1,0);
-  N("glom np",1) = 1;
-  if (L("sem"))
-    N("sem") = L("sem");
-  if (L("ne text"))
-    N("ne text",1) = L("ne text");
-  if (L("stem"))
-    N("stem",1) = L("stem");
+  pncopyvars(L.tmp1,N1);
+  clearpos(N1,1,0);
+  N1."glom np" = 1;
+  if (L.sem)
+    N.sem = L.sem;
+  if (L."ne text")
+    N1."ne text" = L."ne text";
+  if (L.stem)
+    N1.stem = L.stem;
 @RULES
 _xNIL <-
 	_np

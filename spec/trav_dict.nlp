@@ -9,11 +9,11 @@
 
 exitpass();
 
-L("con") = dictfirst();
-while (L("con"))
+L.con = dictfirst();
+while (L.con)
   {
-  L("txt") = conceptname(L("con"));
-  "dict.txt" << L("txt") << "\n";
-  L("con") = dictnext(L("con"));
+  L.txt = conceptname(L.con);
+  "dict.txt" << L.txt << "\n";
+  L.con = dictnext(L.con);
   }
 @@CODE

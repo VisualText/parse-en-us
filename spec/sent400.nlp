@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
@@ -15,14 +15,14 @@ L("hello") = 0;
 # np , vg to vg , vg
 # John , trying to work... , left the room...
 @CHECK
-  if (N("pattern",2) != "n")
+  if (N2.pattern != "n")
     fail();
-  if (!N("start to-vg",5))
+  if (!N5."start to-vg")
     fail();
 @POST
-  L("vg") = N("vg node",7);
-  if (L("vg"))
-    fixvg(L("vg"),"active","VBP");
+  L.vg = N7."vg node";
+  if (L.vg)
+    fixvg(L.vg,"active","VBP");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_xSTART _qEOS)]
@@ -38,23 +38,23 @@ _xNIL <-
 # Basis for parallel construction.
 # Verbs should agree in passive/active, etc. whenever possible.
 @CHECK
-  if (!N("vg count",1)) # Verbless.
+  if (!N1."vg count") # Verbless.
     fail();
 @POST
-  if (N("voice",1) == "active")
+  if (N1.voice == "active")
     {
-	L("pos") = clausepos(N(1));
+	L.pos = clausepos(N1);
 
 	# Fill in ambiguous clauses with active voice.
-	if (!N("voice",3)  && N("no subj",3))
+	if (!N3.voice  && N3."no subj")
 	  {
-	  fixvg(N("vg node",3),"active",L("pos"));
-	  N("voice",3) = "active";
+	  fixvg(N3."vg node","active",L.pos);
+	  N3.voice = "active";
 	  }
-	if (!N("voice",6)  && N("no subj",6))
+	if (!N6.voice  && N6."no subj")
 	  {
-	  fixvg(N("vg node",6),"active",L("pos"));
-	  N("voice",6) = "active";
+	  fixvg(N6."vg node","active",L.pos);
+	  N6.voice = "active";
 	  }
 	}
 
@@ -72,15 +72,15 @@ _xNIL <-
 # clause prep clause conj clause
 # Case where first and third clause agree.
 @CHECK
-  if (N("voice",5))
+  if (N5.voice)
     fail();
-  if (N("voice",1) != "passive")
+  if (N1.voice != "passive")
     fail();
-  if (vgvgagree(N("vg node",3),N("vg node",5)))
+  if (vgvgagree(N3."vg node",N5."vg node"))
     fail();
 @POST
-  fixvg(N("vg node",5),"passive","VBN");
-  N("voice",5) = "passive";
+  fixvg(N5."vg node","passive","VBN");
+  N5.voice = "passive";
 @RULES
 _xNIL <-
 	_clause
@@ -93,15 +93,15 @@ _xNIL <-
 # clause fnword clause
 # clause than clause
 @CHECK
-  if (N("last chunk",1) != "j")
+  if (N1."last chunk" != "j")
     fail();
-  if (N("voice",3))
+  if (N3.voice)
     fail();
-  if (!N("vg node",3))
+  if (!N3."vg node")
     fail();
 @POST
-  fixvg(N("vg node",3),"passive","VBN");
-  N("voice",3) = "passive";
+  fixvg(N3."vg node","passive","VBN");
+  N3.voice = "passive";
 @RULES
 _xNIL <-
 	_clause
@@ -111,37 +111,37 @@ _xNIL <-
 
 # clause fnword clause.
 @CHECK
-  if (!N("vg count",1)) # Verbless.
+  if (!N1."vg count") # Verbless.
     fail();
-  if (!N("voice",1) && !N("voice",3))
+  if (!N1.voice && !N3.voice)
     fail();
-  if (N("voice",1) && N("voice",3)
-   && N("voice",1) != N("voice",3))
+  if (N1.voice && N3.voice
+   && N1.voice != N3.voice)
     fail();
-  if (N("pattern",3) == "nv"
-   || N("pattern",1) == "nv")
+  if (N3.pattern == "nv"
+   || N1.pattern == "nv")
     fail();	# Still not sure...
   # Check verb tense agreement here...
-  S("vg1") = N("vg node",1);
-  S("vg3") = N("vg node",3);
-  "clause-fn-clause.txt" << pnvar(S("vg1"),"$text") << "\n";
-  if (!vgvgagree(S("vg1"),S("vg3")))
+  S.vg1 = N1."vg node";
+  S.vg3 = N3."vg node";
+  "clause-fn-clause.txt" << pnvar(S.vg1,"$text") << "\n";
+  if (!vgvgagree(S.vg1,S.vg3))
     fail();
-  "clause-fn-clause.txt" << pnvar(S("vg1"),"$text") << "\n";
+  "clause-fn-clause.txt" << pnvar(S.vg1,"$text") << "\n";
 @POST
-  if (N("voice",1))
-    L("voice") = N("voice",1);
+  if (N1.voice)
+    L.voice = N1.voice;
   else
     {
-    L("voice") = N("voice",3);
-	N("voice",1) = L("voice");
+    L.voice = N3.voice;
+	N1.voice = L.voice;
 	}
-  if (!N("voice",3))
-    N("voice",3) = L("voice");
-  fixvg(S("vg3"),L("voice"),clausepos(N(1)));
-  fixvg(S("vg1"),L("voice"),clausepos(N(3)));
-  N("sent400 c-and-c",1) = 1;
-  N("sent400 c-and-c",3) = 1;
+  if (!N3.voice)
+    N3.voice = L.voice;
+  fixvg(S.vg3,L.voice,clausepos(N1));
+  fixvg(S.vg1,L.voice,clausepos(N3));
+  N1."sent400 c-and-c" = 1;
+  N3."sent400 c-and-c" = 1;
 @RULES
 _xNIL <-
 	_clause
@@ -151,26 +151,26 @@ _xNIL <-
 
 # clause fnword clause.
 @CHECK
-  if (N("sent400 c-fun-c",1))
+  if (N1."sent400 c-fun-c")
     fail();
-  if (N("voice",1))
+  if (N1.voice)
     fail();
-  if (!N("voice",3))
+  if (!N3.voice)
     fail();
-  if (N("pattern",1) != "nv")
+  if (N1.pattern != "nv")
     fail();
-  if (!N("pattern",3))
+  if (!N3.pattern)
     fail();
-  S("vg1") = N("vg node",1);
-  S("vg3") = N("vg node",3);
+  S.vg1 = N1."vg node";
+  S.vg3 = N3."vg node";
 @POST
-  L("voice") = N("voice",3);
-  N("voice",1) = L("voice");
-  if (strpiece(N("pattern",3),0,0) == "v")
-    fixvg(S("vg1"),"active","VBD");
+  L.voice = N3.voice;
+  N1.voice = L.voice;
+  if (strpiece(N3.pattern,0,0) == "v")
+    fixvg(S.vg1,"active","VBD");
   else
-    fixvg(S("vg1"),L("voice"),clausepos(N(3)));
-  N("sent400 c-fun-c",1) = 1;
+    fixvg(S.vg1,L.voice,clausepos(N3));
+  N1."sent400 c-fun-c" = 1;
 @RULES
 _xNIL <-
 	_clause
@@ -184,14 +184,14 @@ _xNIL <-
 # verbless 2nd...
 # apposition...
 @CHECK
-  if (!N("vg count",1)) # Verbless.
+  if (!N1."vg count") # Verbless.
     fail();
-  if (N("voice",1)
-   || N("vg count",3) > 0)
+  if (N1.voice
+   || N3."vg count" > 0)
     fail();
 @POST
-  fixvg(N("vg node",1),"active","VBP");
-  N("voice",1) = "active";
+  fixvg(N1."vg node","active","VBP");
+  N1.voice = "active";
 @RULES
 _xNIL <-
 	_clause
@@ -212,10 +212,10 @@ _xNIL <-
 # clause , that
 # that
 @CHECK
-  if (N("mypos",3) == "IN")
+  if (N3.mypos == "IN")
     fail();
 @POST
-  chpos(N(3),"IN");	# that/IN
+  chpos(N3,"IN");	# that/IN
 @RULES
 _xNIL <-
 	_clause
@@ -226,29 +226,29 @@ _xNIL <-
 # clause , clause , clause
 # Want first to be an np.  Appositive case.
 @CHECK
-  if (N("vg count",1))
+  if (N1."vg count")
     fail();	# Require verbless.
-  if (N("pattern",1) != "n")
+  if (N1.pattern != "n")
     fail();	# Require np.
 @POST
-	L("vg3") = N("vg node",3);
-	if (L("vg3"))
-	  L("v3") = pnvar(L("vg3"),"first verb");
-	if (L("v3"))
-	 if (!pnvar(L("v3"),"mypos")) # Unresolved.
+	L.vg3 = N3."vg node";
+	if (L.vg3)
+	  L.v3 = pnvar(L.vg3,"first verb");
+	if (L.v3)
+	 if (!pnvar(L.v3,"mypos")) # Unresolved.
 	  {
-	  L("vc3") = vconj(L("v3"));
-	  if (L("vc3") == "-edn")
+	  L.vc3 = vconj(L.v3);
+	  if (L.vc3 == "-edn")
 	    {
-	    fixvg(L("vg3"),"passive","VBN");	# 01/25/05 AM.
-		N("voice",3) = "passive";
+	    fixvg(L.vg3,"passive","VBN");	# 01/25/05 AM.
+		N3.voice = "passive";
 		}
 	  }
 	
-	L("vg") = N("vg node",5);
-	fixvg(L("vg"),"active","VBP");
-	N("voice",5) = "active";
-	N("sent400 ccc",5) = 1;
+	L.vg = N5."vg node";
+	fixvg(L.vg,"active","VBP");
+	N5.voice = "active";
+	N5."sent400 ccc" = 1;
 @RULES
 _xNIL <-
 	_clause
@@ -261,21 +261,21 @@ _xNIL <-
 # clause , clause , clause
 # Want 1st to end with vg, last to start with vg.
 @CHECK
-  if (N("pattern",1) != "nv")
+  if (N1.pattern != "nv")
     fail();
-  if (!N("pattern",5))
+  if (!N5.pattern)
     fail();
-  if (strpiece(N("pattern",5),0,0) != "v")
+  if (strpiece(N5.pattern,0,0) != "v")
     fail();	# Need start with a verb.
-  if (N("voice",1))
+  if (N1.voice)
     fail();
-  if (!N("vg node",1))
+  if (!N1."vg node")
     fail();
 @POST
-  L("vg") = N("vg node",1);
-  fixvg(L("vg"),"passive","VBN");
-  N("voice",1) = "passive";
-  N("id",1) = "sent400 c--c--c";
+  L.vg = N1."vg node";
+  fixvg(L.vg,"passive","VBN");
+  N1.voice = "passive";
+  N1.id = "sent400 c--c--c";
 @RULES
 _xNIL <-
 	_clause
@@ -288,34 +288,34 @@ _xNIL <-
 
 # clause clause clause
 @CHECK
-  if (N("pattern",2) != "n"
-   && !N("ellipted-copula",2) )
+  if (N2.pattern != "n"
+   && !N2."ellipted-copula" )
     fail();
-  if (N("voice",3))
+  if (N3.voice)
     fail();
-  if (N("voice",4) != "active")
+  if (N4.voice != "active")
     fail();
-  S("vg3") = N("vg node",3);
-  S("v3") = pnvar(S("vg3"),"first verb");
-  S("vc3") = vconj(S("v3"));
-  "blimp.txt" << S("vc3") << "\n";
-  if (S("vc3") != "-edn")
+  S.vg3 = N3."vg node";
+  S.v3 = pnvar(S.vg3,"first verb");
+  S.vc3 = vconj(S.v3);
+  "blimp.txt" << S.vc3 << "\n";
+  if (S.vc3 != "-edn")
     fail();
 @POST
-  if (N("ellipted-copula",2))
+  if (N2."ellipted-copula")
     {
-	fixvg(S("vg3"),"active","VBD");
-	N("voice",3) = "active";
+	fixvg(S.vg3,"active","VBD");
+	N3.voice = "active";
 	}
   else
     {
-    fixvg(S("vg3"),"passive","VBN");
-    N("voice",3) = "passive";
+    fixvg(S.vg3,"passive","VBN");
+    N3.voice = "passive";
 	}
-  L("vg4") = N("vg node",4);
-  if (L("vg4"))
-    fixvg(L("vg4"),"active","VBP");
-  N("sent400 c-c-c",2) = 1;
+  L.vg4 = N4."vg node";
+  if (L.vg4)
+    fixvg(L.vg4,"active","VBP");
+  N2."sent400 c-c-c" = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -329,76 +329,76 @@ _xNIL <-
 @CHECK
 #  if (!N("start to-vg",2))
 #    fail();
-  if (N("voice",1) && N("voice",2))
+  if (N1.voice && N2.voice)
     fail();
-  if (!N("voice",1) && !N("voice",2))
+  if (!N1.voice && !N2.voice)
     fail();
-  if (!N("vg count",1) || !N("vg count",2))
+  if (!N1."vg count" || !N2."vg count")
   	fail();
 @POST
-  if (N("voice",1) && !N("voice",2))
+  if (N1.voice && !N2.voice)
     {
-	if ((N("pattern",1) == "nvn" || N("pattern",1) == "vn"
-		|| (N("pattern",1) == "v" && N("last name",1) == "_advl") )
-	 && (N("pattern",2) == "v"   || N("pattern",2) == "vn"
-	     || N("pattern",2) == "vp"	# 05/16/07 AM.
+	if ((N1.pattern == "nvn" || N1.pattern == "vn"
+		|| (N1.pattern == "v" && N1."last name" == "_advl") )
+	 && (N2.pattern == "v"   || N2.pattern == "vn"
+	     || N2.pattern == "vp"	# 05/16/07 AM.
 	))
 	  {
-	  fixvg(N("vg node",2),"passive","VBN");
-	  N("voice",2) = "passive";
+	  fixvg(N2."vg node","passive","VBN");
+	  N2.voice = "passive";
 	  }
-	else if (N("voice",1) == "active"
-	 && N("last name",1) == "_advl"
-	 && N("first name",2) == "_vg")
+	else if (N1.voice == "active"
+	 && N1."last name" == "_advl"
+	 && N2."first name" == "_vg")
 	   {
-	   fixvg(N("vg node",2),"passive","VBN");
-	   N("voice",2) = "passive";
+	   fixvg(N2."vg node","passive","VBN");
+	   N2.voice = "passive";
 	   }
 	}
-  else if (!N("voice",1) && N("voice",2))
+  else if (!N1.voice && N2.voice)
     {
-	L("pat1") = N("pattern",1);
-	L("pat2") = N("pattern",2);
-	L("vg") = N("vg node",2);
-	L("v") = pnvar(L("vg"),"first verb");
-	L("vc") = vconj(L("v"));
-	if (L("pat1"))
+	L.pat1 = N1.pattern;
+	L.pat2 = N2.pattern;
+	L.vg = N2."vg node";
+	L.v = pnvar(L.vg,"first verb");
+	L.vc = vconj(L.v);
+	if (L.pat1)
 	  {
-	  if (N("to-vg",2)
-	   || L("vc") == "-ing")
+	  if (N2."to-vg"
+	   || L.vc == "-ing")
 	    {
 		# Tentative....
-		fixvg(N("vg node",1),"active","VBP");
-		N("voice",1) = "active";
+		fixvg(N1."vg node","active","VBP");
+		N1.voice = "active";
 		}
-	  else if (L("pat1") == "nv")			# 06/21/06 AM.
+	  else if (L.pat1 == "nv")			# 06/21/06 AM.
 	  	{
-		fixvg(N("vg node",1),"active","VBD");
-		N("voice",1) = "active";
+		fixvg(N1."vg node","active","VBD");
+		N1.voice = "active";
 		}
 #	  else if (strendswith(L("pat1"),"v"))	# 06/21/06 AM.
-	  else if (L("pat1") == "v")			# 06/21/06 AM.
+	  else if (L.pat1 == "v")			# 06/21/06 AM.
 	    {
-		if (N("ellipted-copula",1))
+		if (N1."ellipted-copula")
 		  {
-		  fixvg(N("vg node",1),"active","VBD");
-		  N("voice",1) = "active";
+		  fixvg(N1."vg node","active","VBD");
+		  N1.voice = "active";
 		  }
 		else
 		  {
-		  fixvg(N("vg node",1),"passive","VBN");
-		  N("voice",1) = "passive";
+		  fixvg(N1."vg node","passive","VBN");
+		  N1.voice = "passive";
 		  }
 		}
 	  }
-	if (!N("voice",1) && L("pat2"))
-	  if (strpiece(L("pat2"),0,0) == "v")
+	if (!N1.voice && L.pat2)
+	  if (strpiece(L.pat2,0,0) == "v")
 	    {
-	    fixvg(N("vg node",1),"active","VBD");
-		N("voice",1) = "active";
+	    fixvg(N1."vg node","active","VBD");
+		N1.voice = "active";
 		}
 	}
-  N("sent400 c-c",1) = 1;
+  N1."sent400 c-c" = 1;
 @RULES
 _xNIL <-
 	_clause
@@ -407,19 +407,19 @@ _xNIL <-
 
 # Last clause nv.
 @CHECK
-  if (N("voice",1))
+  if (N1.voice)
     fail();
 @POST
-  N("sent400 last-clause",1) = 1;
-  if (N("pattern",1) == "nv")
+  N1."sent400 last-clause" = 1;
+  if (N1.pattern == "nv")
 	{
-    fixvg(N("vg node",1),"active","VBD");
-    N("voice",1) = "active";
+    fixvg(N1."vg node","active","VBD");
+    N1.voice = "active";
 	}
-  else if (N("pattern",1) == "v")
+  else if (N1.pattern == "v")
 	{
-    fixvg(N("vg node",1),"passive","VBN");
-    N("voice",1) = "passive";
+    fixvg(N1."vg node","passive","VBN");
+    N1.voice = "passive";
 	}
 @RULES
 _xNIL <-
@@ -434,9 +434,9 @@ _xNIL <-
 <3,3> vareq("pattern","nv");
 <3,3> varz("voice");
 @POST
-  L("vg") = N("vg node",3);
-  fixvg(L("vg"),"passive","VBN");
-  N("voice",3) = "passive";
+  L.vg = N3."vg node";
+  fixvg(L.vg,"passive","VBN");
+  N3.voice = "passive";
 @RULES
 _xNIL <-
 	_clause
@@ -450,22 +450,22 @@ _xNIL <-
 <4,4> varz("voice");
 <4,4> vareq("pattern","v");
 @POST
-  L("vg") = N("vg node",2);
-  if (L("vg"))
-    L("v") = pnvar(L("vg"),"verb node");
-  if (L("v"))
-    L("pos") = pnvar(L("v"),"mypos");
-  L("vg4") = N("vg node",4);
-  if (N("last name",2) == "_advl"
-   || N("last name",4) == "_advl")
+  L.vg = N2."vg node";
+  if (L.vg)
+    L.v = pnvar(L.vg,"verb node");
+  if (L.v)
+    L.pos = pnvar(L.v,"mypos");
+  L.vg4 = N4."vg node";
+  if (N2."last name" == "_advl"
+   || N4."last name" == "_advl")
   	{
-	fixvg(L("vg4"),"passive","VBN");
-	N("voice",4) = "passive";
+	fixvg(L.vg4,"passive","VBN");
+	N4.voice = "passive";
 	}
   else
 	{
-    fixvg(L("vg4"),"active",L("pos"));
-	N("voice",4) = "active";
+    fixvg(L.vg4,"active",L.pos);
+	N4.voice = "active";
 	}
 @RULES
 _xNIL <-
@@ -482,14 +482,14 @@ _xNIL <-
 <3,3> varz("voice");
 <3,3> vareq("pattern","v");
 @POST
-  L("vg") = N("vg node",1);
-  if (L("vg"))
-    L("v") = pnvar(L("vg"),"verb node");
-  if (L("v"))
-    L("pos") = pnvar(L("v"),"mypos");
-  L("vg3") = N("vg node",3);
-  fixvg(L("vg3"),"active",L("pos"));
-  N("voice",3) = "active";
+  L.vg = N1."vg node";
+  if (L.vg)
+    L.v = pnvar(L.vg,"verb node");
+  if (L.v)
+    L.pos = pnvar(L.v,"mypos");
+  L.vg3 = N3."vg node";
+  fixvg(L.vg3,"active",L.pos);
+  N3.voice = "active";
 @RULES
 _xNIL <-
 	_clause
@@ -500,20 +500,20 @@ _xNIL <-
 # fnword clause , clause
 # ex: when blah , say blah.
 @CHECK
-  S("vg4") = N("vg node",4);
-  if (!S("vg4"))
+  S.vg4 = N4."vg node";
+  if (!S.vg4)
     fail();
-  if (vgassigned(S("vg4")))
+  if (vgassigned(S.vg4))
    	fail();
-  if (!vconjq(S("vg4"),"inf"))
+  if (!vconjq(S.vg4,"inf"))
   	fail();
-  if (!N("pattern",4))
+  if (!N4.pattern)
   	fail();
-  L("ch") = strpiece(N("pattern",4),0,0);
-  if (L("ch") != "v")
+  L.ch = strpiece(N4.pattern,0,0);
+  if (L.ch != "v")
   	fail();
 @POST
-  fixvg(S("vg4"),"active","VB");	# Imperative.
+  fixvg(S.vg4,"active","VB");	# Imperative.
 @RULES
  _xNIL <-
  	_whword [s]

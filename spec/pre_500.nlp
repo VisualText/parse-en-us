@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-if (!G("pretagged"))
+if (!G.pretagged)
   exitpass();
 @@CODE
 
@@ -21,19 +21,19 @@ _xNIL <-
 	@@
 
 @POST
-  if (X("posarr len",3))
+  if (X3."posarr len")
     {
-    N("posarr") = X("posarr",3);
-	N("posarr len") = X("posarr len",3);
+    N.posarr = X3.posarr;
+	N."posarr len" = X3."posarr len";
 	}
-  else if (X("nopos",3))
-    N("nopos") = 1;
+  else if (X3.nopos)
+    N.nopos = 1;
   # Tokenize multi-element texts.
-  if (pnnext(N(1)))
+  if (pnnext(N1))
     {
     xrename("_tok");
-	X("posarr",4) = X("posarr",3);
-	X("posarr len",4) = X("posarr len",3);
+	X4.posarr = X3.posarr;
+	X4."posarr len" = X3."posarr len";
 	# Still scoring on tokens!	# 10/16/04 AM.
 #	X("nopos",4) = 1;
 	}

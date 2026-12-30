@@ -8,14 +8,14 @@
 
 @CODE
 # If found new sentence breaks, do this pass.
-if (!G("eos"))
+if (!G.eos)
   exitpass();
 @@CODE
 
 @NODES _TEXTZONE
 
 @CHECK
-  if (!N("eos"))
+  if (!N.eos)
     fail();
 @RULES
 _EOS <-

@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
@@ -27,7 +27,7 @@ _xNIL <-
 # Some abbreviatons.
 @POST
   pncopyvars(1);
-  S("mypos") = "NP";
+  S.mypos = "NP";
   single();
 @RULES
 _companyDESIG [layer=(_abbr _noun)] <-
@@ -36,7 +36,7 @@ _companyDESIG [layer=(_abbr _noun)] <-
 	\. [opt]
 	@@
 @POST
-  S("mypos") = "NP";
+  S.mypos = "NP";
   single();
 @RULES
 #n.v.
@@ -48,7 +48,7 @@ _companyDESIG <-
 	@@
 
 @POST
-  S("cap") = 1;
+  S.cap = 1;
   singler(1,2);
 @RULES
 _abbr [layer=_noun] <-
@@ -60,20 +60,20 @@ _abbr [layer=_noun] <-
 
 # 10/07/06 AM.
 @CHECK
-  L("txt") = strtolower(N("$text",1));
-  if (spellword(L("txt")))	# 04/22/07 AM.
+  L.txt = strtolower(N1.$text);
+  if (spellword(L.txt))	# 04/22/07 AM.
 	fail();
-  L("len") = strlength(L("txt"));
-  if (L("len") > 3)	# 04/22/07 AM.
+  L.len = strlength(L.txt);
+  if (L.len > 3)	# 04/22/07 AM.
 	fail();
-  if (finddictattr(L("txt"),"common-cap"))	# 04/23/07 AM.
+  if (finddictattr(L.txt,"common-cap"))	# 04/23/07 AM.
  	fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,2,"_abbr");
   group(1,1,"_noun");
-  pncopyvars(L("tmp1"),N(1));
-  N("cap",1) = 1;
+  pncopyvars(L.tmp1,N1);
+  N1.cap = 1;
 @RULES
 _xNIL <-
 	_xCAP
@@ -113,7 +113,7 @@ _xNIL <-
 <1,1> length(1);
 @POST
   group(1,2,"_letabbr");
-  N("cap",1) = 1;	# 04/21/07 AM.
+  N1.cap = 1;	# 04/21/07 AM.
 @RULES
 _xNIL <-
 	_xCAP
@@ -125,11 +125,11 @@ _xNIL <-
 #@PRE
 #<1,1> lowercase();
 @POST
-  L("txt") = N("$text",2);
-  if (L("txt") == "?")
-    S("sent end") = "interrogative";
-  else if (L("txt") == "!")
-    S("sent end") = "exclamatory";
+  L.txt = N2.$text;
+  if (L.txt == "?")
+    S."sent end" = "interrogative";
+  else if (L.txt == "!")
+    S."sent end" = "exclamatory";
   singler(2,3);
 @RULES
 _qEOS <-
@@ -141,11 +141,11 @@ _qEOS <-
 
 # Period at end of text zone.
 @POST
-  L("txt") = N("$text",2);
-  if (L("txt") == "?")
-    S("sent end") = "interrogative";
-  else if (L("txt") == "!")
-    S("sent end") = "exclamatory";
+  L.txt = N2.$text;
+  if (L.txt == "?")
+    S."sent end" = "interrogative";
+  else if (L.txt == "!")
+    S."sent end" = "exclamatory";
   singler(2,3);
 @RULES
 _qEOS <-
@@ -216,25 +216,25 @@ _xNIL <-
 
 # Rearguard.
 @POST
-  ++G("unhandled periods");
-  if (G("error"))
+  ++G."unhandled periods";
+  if (G.error)
   "err1.txt" << "[Unhandled period]" << "\n";
-  L("n") = N(1);
-  L("prev") = pnprev(L("n"));
-  if (L("prev")) L("prev") = pnprev(L("prev"));
-  L("next") = pnnext(L("n"));
-  if (L("next")) L("next") = pnnext(L("next"));
-  if (L("next")) L("next") = pnnext(L("next"));
-  if (L("prev"))
-    L("s") = pnvar(L("prev"),"$ostart");
+  L.n = N1;
+  L.prev = pnprev(L.n);
+  if (L.prev) L.prev = pnprev(L.prev);
+  L.next = pnnext(L.n);
+  if (L.next) L.next = pnnext(L.next);
+  if (L.next) L.next = pnnext(L.next);
+  if (L.prev)
+    L.s = pnvar(L.prev,"$ostart");
   else
-    L("s") = N("$ostart");
-  if (L("next"))
-    L("e") = pnvar(L("next"),"$oend");
+    L.s = N.$ostart;
+  if (L.next)
+    L.e = pnvar(L.next,"$oend");
   else
-    L("e") = N("$oend");
-  if (G("error"))
-  "err1.txt" << " " << inputrange(L("s"),L("e"));
+    L.e = N.$oend;
+  if (G.error)
+  "err1.txt" << " " << inputrange(L.s,L.e);
 @RULES
 _xNIL <-
 	\. [plus]
@@ -243,11 +243,11 @@ _xNIL <-
 # Pre-tagged issue.
 # possessive apostrophe
 @CHECK
-  if (N("posarr") != "POS") # possessive.
+  if (N.posarr != "POS") # possessive.
     fail();
 @POST
   pncopyvars();
-  S("mypos") = "POS";
+  S.mypos = "POS";
   single();
 @RULES
 _aposX <-
@@ -256,8 +256,8 @@ _aposX <-
 
 # ``
 @POST
-  S("dblquote start") = 1;
-  S("nopos") = 1;
+  S."dblquote start" = 1;
+  S.nopos = 1;
   single();
 @RULES
 _dblquote <-
@@ -266,8 +266,8 @@ _dblquote <-
 	@@
 # ''
 @POST
-  S("dblquote end") = 1;
-  S("nopos") = 1;
+  S."dblquote end" = 1;
+  S.nopos = 1;
   single();
 @RULES
 _dblquote <-
@@ -278,13 +278,13 @@ _dblquote <-
 
 # alpha *
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,2,"_noun");
-  pncopyvars(L("tmp1"),N(1));
-  N("text",1) = pnvar(L("tmp1"),"$text");
-  N("punct end",1) = "*";
-  if (strisupper(N("text",1)))
-    chpos(N(1),"NP");
+  pncopyvars(L.tmp1,N1);
+  N1.text = pnvar(L.tmp1,"$text");
+  N1."punct end" = "*";
+  if (strisupper(N1.text))
+    chpos(N1,"NP");
 @RULES
 _xNIL <- # 19
 	_xALPHA
@@ -293,11 +293,11 @@ _xNIL <- # 19
 
 # num s
 @POST
-  N("nospace after",1) = 1;
-  L("num") = N("$text",1);
+  N1."nospace after" = 1;
+  L.num = N1.$text;
   group(1,2,"_noun");
-  N("num",1) = L("num");
-  chpos(N(1),"CD");
+  N1.num = L.num;
+  chpos(N1,"CD");
 @RULES
 _xNIL <-
 	_xNUM
@@ -319,44 +319,44 @@ _xNIL <-
 # alpha - alpha
 # alpha dash alpha
 @POST
-  L("tmp3") = N(3);
-  L("txt") = strtolower(N("$text",3));
-  if (strisupper(N("$text",1)) || strisupper(N("$text",3)))
-    L("cap") = 1;
-  if (strisupper(N("$text",3)))
-    L("cap3") = 1;
-  if (N("verb",3))
+  L.tmp3 = N3;
+  L.txt = strtolower(N3.$text);
+  if (strisupper(N1.$text) || strisupper(N3.$text))
+    L.cap = 1;
+  if (strisupper(N3.$text))
+    L.cap3 = 1;
+  if (N3.verb)
     {
-	L("vc") = vconj(N(3));
-	if (L("vc") == "-ing"
-	 || L("vc") == "-en"
-	 || L("vc") == "-edn")
-	  L("inflected") = 1;
+	L.vc = vconj(N3);
+	if (L.vc == "-ing"
+	 || L.vc == "-en"
+	 || L.vc == "-edn")
+	  L.inflected = 1;
 	}
-  if (!spellword(L("txt")) || L("cap"))
+  if (!spellword(L.txt) || L.cap)
     {
 	group(3,3,"_noun");
 	group(1,3,"_noun");
-    chpos(N(1),"NP");
+    chpos(N1,"NP");
 	}
-  else if (N("adj",3) || L("inflected"))
+  else if (N3.adj || L.inflected)
     {
 	group(3,3,"_adj");
 	group(1,3,"_adj");
 	}
-  else if (N("noun",3))
+  else if (N3.noun)
     {
 	# Default to adj for now.
-	L("tmp3") = N(3);
+	L.tmp3 = N3;
 	group(3,3,"_noun");
-	pncopyvars(L("tmp3"),N(3));
-	fixnoun(N(3));
-	L("pos") = N("mypos",3);
+	pncopyvars(L.tmp3,N3);
+	fixnoun(N3);
+	L.pos = N3.mypos;
 	group(1,3,"_adj");
-	if (pnvar(L("tmp3"),"sem") == "date")
-	  chpos(N(1),"JJ");  # eg., "five-year".
+	if (pnvar(L.tmp3,"sem") == "date")
+	  chpos(N1,"JJ");  # eg., "five-year".
 	else
-	  chpos(N(1),L("pos")); # NN or NNS...
+	  chpos(N1,L.pos); # NN or NNS...
 	}
   else
     {
@@ -364,13 +364,13 @@ _xNIL <-
 	group(3,3,"_adj");
 	group(1,3,"_adj");
 	}
-  N("hyphenated",1) = 1;
-  if (L("cap"))
-    N("cap",1) = 1;
-  if (L("cap3"))
-	N("pos_np") = "NP";	# 06/08/06 AM.
+  N1.hyphenated = 1;
+  if (L.cap)
+    N1.cap = 1;
+  if (L.cap3)
+	N.pos_np = "NP";	# 06/08/06 AM.
   else
-    N("pos_np") = "JJ";	# Default.	# 06/07/06 AM.
+    N.pos_np = "JJ";	# Default.	# 06/07/06 AM.
 @RULES
 _xNIL <-
 	_xALPHA # [s] buggy -- can't reduce nonlit to lit.
@@ -383,7 +383,7 @@ _xNIL <-
 @PRE
 <2,2> length(1);
 @POST
-  chpos(N(2),"NN");
+  chpos(N2,"NN");
   group(1,3,"_listitem");
   group(1,1,"_noun");
 @RULES

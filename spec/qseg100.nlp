@@ -10,7 +10,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _seg
@@ -18,60 +18,60 @@ L("hello") = 0;
 
 # Assume we're here because this is an np.
 @CHECK
-  if (!N(2) && !N(3) && !N(4))
+  if (!N2 && !N3 && !N4)
     fail();	# Handle the raw alpha alpha elsewhere.
-  if (!N("noun",6))	# 01/12/05 AM.
+  if (!N6.noun)	# 01/12/05 AM.
   	fail();
 @POST
-  if (N("verb",6))
-    X("last verb") = 1; # Last is possibly a verb.
-  if (numbersagree(N(2),N(6)) )
-    X("noun agree") = 1;
-  X("vconj") = vconj(N(6));
+  if (N6.verb)
+    X."last verb" = 1; # Last is possibly a verb.
+  if (numbersagree(N2,N6) )
+    X."noun agree" = 1;
+  X.vconj = vconj(N6);
   xrename("_np");
-  pncopyvars(N(6),X());
+  pncopyvars(N6,X());
   clearpos(X(),1,1);	# Zero out token info.
   
   # Heur: assign pos to alphas.
-  L("tmp6") = N(6);
+  L.tmp6 = N6;
   group(6,6,"_noun");
-  pncopyvars(L("tmp6"),N(6));
+  pncopyvars(L.tmp6,N6);
 
-  L("tmp5") = N(5);
-  if (N("adj",5))
+  L.tmp5 = N5;
+  if (N5.adj)
     {
     group(5,5,"_adj");
-	pncopyvars(L("tmp5"),N(5));
-	if (N(4))
-	  L("firstj") = N(4);
+	pncopyvars(L.tmp5,N5);
+	if (N4)
+	  L.firstj = N4;
 	else
-	  L("firstj") = N(5);
-	L("lastj") = N(5);
-	fixadjs(L("firstj"),L("lastj"));
-	fixnoun(N(6));
+	  L.firstj = N5;
+	L.lastj = N5;
+	fixadjs(L.firstj,L.lastj);
+	fixnoun(N6);
 	}
-  else if (N("noun",5))
+  else if (N5.noun)
     {
     group(5,5,"_noun");
-	pncopyvars(L("tmp5"),N(5));
-	fixnouns(N(5),N(6));
-	if (N(4))
-	  fixadjs(N(4),N(4));
+	pncopyvars(L.tmp5,N5);
+	fixnouns(N5,N6);
+	if (N4)
+	  fixadjs(N4,N4);
 	}
-  else if (N("verb",5))
+  else if (N5.verb)
     {
     group(5,5,"_adj");
-	pncopyvars(L("tmp5"),N(5));
-	if (N(4))
-	  L("firstj") = N(4);
+	pncopyvars(L.tmp5,N5);
+	if (N4)
+	  L.firstj = N4;
 	else
-	  L("firstj") = N(5);
-	fixadjs(L("firstj"),N(5));
+	  L.firstj = N5;
+	fixadjs(L.firstj,N5);
 	}
   else  # don't know; don't care anyway...
-    pncopyvars(L("tmp5"),N(5));
+    pncopyvars(L.tmp5,N5);
 
-  X("id") = "qseq100 dqa alph-alph";
+  X.id = "qseq100 dqa alph-alph";
 @RULES
 _xNIL <-
 	_xSTART
@@ -84,23 +84,23 @@ _xNIL <-
 	@@
 
 @CHECK
-  if (!N(2) && !N(3) && !N(4) && !N(5))
+  if (!N2 && !N3 && !N4 && !N5)
     fail();	# Handle the raw alpha elsewhere.
-  if (!N("noun",6))
+  if (!N6.noun)
     fail();
-  if (N("verb",6))
+  if (N6.verb)
     fail();
 @POST
-  if (N("verb",6))
-    X("last verb") = 1; # Last is possibly a verb.
+  if (N6.verb)
+    X."last verb" = 1; # Last is possibly a verb.
 #  if (numbersagree(N(2),N(6)) )
 #    X("noun agree") = 1;
-  X("vconj") = vconj(N(6));
-  L("tmp6") = N(6);
+  X.vconj = vconj(N6);
+  L.tmp6 = N6;
   group(6,6,"_noun");
-  pncopyvars(L("tmp6"),N(6));
+  pncopyvars(L.tmp6,N6);
   xrename("_np");
-  pncopyvars(N(6),X());
+  pncopyvars(N6,X());
   clearpos(X(),1,1);	# Zero out token info.
 @RULES
 _xNIL <-
@@ -114,16 +114,16 @@ _xNIL <-
 	@@
 
 @CHECK
-  if (X("seg type") != "np")
+  if (X."seg type" != "np")
     fail();
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   fixnpnonhead(2);
   group(3,3,"_noun");
-  pncopyvars(L("tmp3"),N(3));
-  fixnoun(N(3));
+  pncopyvars(L.tmp3,N3);
+  fixnoun(N3);
   xrename("_np");
-  pncopyvars(L("tmp3"),X());
+  pncopyvars(L.tmp3,X());
   clearpos(X(),1,1);	# Zero out token info.
 @RULES
 _xNIL <-

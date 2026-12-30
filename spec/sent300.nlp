@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
@@ -16,7 +16,7 @@ L("hello") = 0;
 
 # Count clauses in a sentence.
 @POST
-  N("clause num") = ++X("clauses");
+  N."clause num" = ++X.clauses;
 @RULES
 _xNIL <-
 	_clause
@@ -24,7 +24,7 @@ _xNIL <-
 
 # ^ if
 @POST
-  X("conditional") = 1;	# 05/08/07 AM.
+  X.conditional = 1;	# 05/08/07 AM.
 @RULES
 _xNIL <-
 	_xSTART

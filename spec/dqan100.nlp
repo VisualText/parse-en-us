@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
@@ -26,23 +26,23 @@ _np <-
 
 # Not sure why alpha in first position in these rules....
 @CHECK
-  if (!N(2) && !N(3) && !N(4))
+  if (!N2 && !N3 && !N4)
     fail();
   dqaninfo(2,3,4,5);
-  if (!numbersagree(S("first"),S("last")))
+  if (!numbersagree(S.first,S.last))
     fail();	# 06/15/06 AM.
 @POST
-  if (N(3))
-  if (!nonliteral(N(3)))
+  if (N3)
+  if (!nonliteral(N3))
     {
-	L("tmp3") = N(3);
+	L.tmp3 = N3;
 	group(3,3,"_num");
-	pncopyvars(L("tmp3"),N(3));
+	pncopyvars(L.tmp3,N3);
 	}
-  if (N(4))
+  if (N4)
     {
-	L("firstj") = N(4);
-	L("lastj") = lasteltnode(4);
+	L.firstj = N4;
+	L.lastj = lasteltnode(4);
 	}
   groupnp();
 @RULES
@@ -72,11 +72,11 @@ _xNIL <-
 	@@
 
 @POST
-  L("tmp4") = lasteltnode(4);
-  pncopyvars(L("tmp4"));
+  L.tmp4 = lasteltnode(4);
+  pncopyvars(L.tmp4);
   sclearpos(1,0);
   S("bracket",2) = 1;
-  S("ne") = 0;
+  S.ne = 0;
   singler(2,4);
 @RULES
 _np <-
@@ -88,8 +88,8 @@ _np <-
 	@@
 
 @POST
-  L("n") = lasteltnode(4);
-  pncopyvars(L("n"));
+  L.n = lasteltnode(4);
+  pncopyvars(L.n);
   sclearpos(1,0);	# Zero out token info.
   singler(1,4);
 @RULES
@@ -115,8 +115,8 @@ _np <-
 
 # nounless.
 @POST
-  L("tmp2") = lasteltnode(2);
-  pncopyvars(L("tmp2"));
+  L.tmp2 = lasteltnode(2);
+  pncopyvars(L.tmp2);
   sclearpos(1,0);
   singler(1,2);
 @RULES
@@ -129,13 +129,13 @@ _np <-
 # vg part of
 # idiomatic
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
+  pncopyvars(L.tmp2,N2);
   nountonp(2,1);
-  if (pnname(N(1)) == "_vg")
-    if (!N("voice",1))
-	  N("voice",1) = "active";
+  if (pnname(N1) == "_vg")
+    if (!N1.voice)
+	  N1.voice = "active";
 @RULES
 _xNIL <-
 	_vg
@@ -158,15 +158,15 @@ _np <-
 
 # prep noun alpha .
 @CHECK
-  if (!N("noun",3))
+  if (!N3.noun)
     fail();
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,3,"_noun");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
   group(2,3,"_np");
-  pncopyvars(L("tmp3"),N(2));
-  clearpos(N(2),1,1);	# Zero out token info.
+  pncopyvars(L.tmp3,N2);
+  clearpos(N2,1,1);	# Zero out token info.
 @RULES
 _xNIL <-
 	_prep
@@ -177,19 +177,19 @@ _xNIL <-
 
 # det alpha
 @CHECK
-  if (!N("noun",2) && !N("adj",2))
+  if (!N2.noun && !N2.adj)
     fail();
-  if (N("noun",2) && N("adj",2)) # Can't decide yet.
+  if (N2.noun && N2.adj) # Can't decide yet.
     fail();
 @POST
-  L("tmp2") = N(2);
-  if (N("noun",2))
+  L.tmp2 = N2;
+  if (N2.noun)
     group(2,2,"_noun");
-  else if (N("adj",2))
+  else if (N2.adj)
     group(2,2,"_adj");
-  pncopyvars(L("tmp2"),N(2));
-  if (pnname(N(2)) == "_adj")
-    fixadj(N(2));
+  pncopyvars(L.tmp2,N2);
+  if (pnname(N2) == "_adj")
+    fixadj(N2);
 @RULES
 _xNIL <-
 	_det
@@ -198,12 +198,12 @@ _xNIL <-
 
 # alpha conj det
 @CHECK
-  if (!N("noun",1))
+  if (!N1.noun)
     fail();
 @POST
-  L("tmp1") = N(1);
+  L.tmp1 = N1;
   group(1,1,"_noun");
-  pncopyvars(L("tmp1"),N(1));
+  pncopyvars(L.tmp1,N1);
 @RULES
 _xNIL <-
 	_xALPHA
@@ -213,10 +213,10 @@ _xNIL <-
 
 # pro
 @POST
-  if (pnname(N(3)) == "_vg")
-    if (!N("voice",3))
-	  N("voice",3) = "active";
-  if (pnname(N(2)) == "_pro")
+  if (pnname(N3) == "_vg")
+    if (!N3.voice)
+	  N3.voice = "active";
+  if (pnname(N2) == "_pro")
     {
 	nountonp(2,1);
 	}
@@ -230,23 +230,23 @@ _xNIL <-
 # prep adj alpha
 # dqa alpha
 @CHECK
-  if (!N("noun",5) && !N("adj",5))
+  if (!N5.noun && !N5.adj)
     fail();
   dqaninfo(2,3,4,5);
-  if (!numbersagree(S("first"),S("last")))
+  if (!numbersagree(S.first,S.last))
     fail();
 @POST
-  L("tmp5") = N(5);
+  L.tmp5 = N5;
   group(5,5,"_noun");
-  pncopyvars(L("tmp5"),N(5));
-  if (!N(4))
-    S("firstan") = N(5);
-  S("firstn") = S("last") = S("lastn")
-  	= S("lastan") = N(5);	# Reset stuff.
+  pncopyvars(L.tmp5,N5);
+  if (!N4)
+    S.firstan = N5;
+  S.firstn = S.last = S.lastn
+  	= S.lastan = N5;	# Reset stuff.
   groupnp();
-  if (pnname(N(1)) == "_vg")
-    if (!N("voice",1))
-	  N("voice",1) = "active";
+  if (pnname(N1) == "_vg")
+    if (!N1.voice)
+	  N1.voice = "active";
 @RULES
 _xNIL <-
 	_xWILD [one match=(_prep _conj _verb _vg)]
@@ -276,27 +276,27 @@ _xNIL <-
 # alpha alpha
 # TOO BROAD.
 @CHECK
-  if (N("verb",2) || N("verb",3))
+  if (N2.verb || N3.verb)
     fail();
-  if (!N("adj",2) && !N("noun",2))
+  if (!N2.adj && !N2.noun)
     fail();
-  if (!N("adj",3) && !N("noun",3))
+  if (!N3.adj && !N3.noun)
     fail();
 @POST
-  L("tmp3") = N(3);
-  L("tmp2") = N(2);
-  if (N("adj",2))
+  L.tmp3 = N3;
+  L.tmp2 = N2;
+  if (N2.adj)
     group(2,2,"_adj");
   else
     group(2,2,"_noun");
-  pncopyvars(L("tmp2"),N(2));
-  if (pnname(N(2)) == "_adj")
-    fixadj(N(2));
+  pncopyvars(L.tmp2,N2);
+  if (pnname(N2) == "_adj")
+    fixadj(N2);
   group(3,3,"_noun");
-  pncopyvars(L("tmp3"),N(3));
+  pncopyvars(L.tmp3,N3);
   group(2,3,"_np");
-  pncopyvars(L("tmp3"),N(2));
-  clearpos(N(2),1,1);	# Zero out token info.
+  pncopyvars(L.tmp3,N2);
+  clearpos(N2,1,1);	# Zero out token info.
 @RULES
 _xNIL <-
 	_xWILD [one match=(\, _dbldash)]
@@ -307,21 +307,21 @@ _xNIL <-
 
 # low for
 @CHECK
-  if (N("adj",2) && N("noun",2))
+  if (N2.adj && N2.noun)
     fail();	# Can't decide here.
-  if (!N("adj",2) && !N("noun",2))
+  if (!N2.adj && !N2.noun)
     fail();
-  if (N("verb",2))
+  if (N2.verb)
     fail();
 @POST
-  L("tmp2") = N(2);
-  if (N("noun",2))
+  L.tmp2 = N2;
+  if (N2.noun)
     group(2,2,"_noun");
   else
     group(2,2,"_adj");
-  pncopyvars(L("tmp2"),N(2));
-  if (pnname(N(2)) == "_adj")
-    fixadj(N(2));
+  pncopyvars(L.tmp2,N2);
+  if (pnname(N2) == "_adj")
+    fixadj(N2);
   nountonp(2,1);
 @RULES
 _xNIL <-
@@ -332,20 +332,20 @@ _xNIL <-
 
 # verb alpha
 @CHECK
-  if (N("pos num",2) != 2)
+  if (N2."pos num" != 2)
     fail();
-  if (!N("verb",2))
+  if (!N2.verb)
     fail();
-  if (!vconjq(N(1),"inf"))
+  if (!vconjq(N1,"inf"))
     fail();
   # Check for helping verbs etc.
 @POST
-  L("tmp2") = N(2);
-  if (N("noun",2))
+  L.tmp2 = N2;
+  if (N2.noun)
     {
 	group(2,2,"_noun");
-	pncopyvars(L("tmp2"),N(2));
-	fixnoun(N(2));
+	pncopyvars(L.tmp2,N2);
+	fixnoun(N2);
 	}
 @RULES
 _xNIL <-
@@ -356,12 +356,12 @@ _xNIL <-
 # well over
 # well under
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_adv");
-  pncopyvars(L("tmp2"),N(2));
-  if (pnname(N(1)) == "_vg")
-    if (!N("voice",1))
-	  N("voice",1) = "active";
+  pncopyvars(L.tmp2,N2);
+  if (pnname(N1) == "_vg")
+    if (!N1.voice)
+	  N1.voice = "active";
 @RULES
 _xNIL <-
 	_xWILD [one match=(_verb _vg)]
@@ -372,11 +372,11 @@ _xNIL <-
 # _adjc is constituent level concept, like _vg, _np.
 # vg adj
 @POST
-  L("tmp3") = N(3);
+  L.tmp3 = N3;
   group(3,4,"_adjc");
-  pncopyvars(L("tmp3"),N(3));
-  N("ignorepos",3) = 1;	# commented 04/19/07 AM. (why)
-  N("posarr len",3) = 0;	# 04/21/07 AM.
+  pncopyvars(L.tmp3,N3);
+  N3.ignorepos = 1;	# commented 04/19/07 AM. (why)
+  N3."posarr len" = 0;	# 04/21/07 AM.
 @RULES
 _xNIL <-
 	_xWILD [one match=(_noun _np _vg)]
@@ -404,21 +404,21 @@ _np <-
 # verb alpha dqan
 # vg alpha dqan
 @CHECK
-  if (!N("adj",2) && !N("noun",2))
+  if (!N2.adj && !N2.noun)
     fail();
 @POST
-  L("tmp2") = N(2);
-  if (N("adj",2))
+  L.tmp2 = N2;
+  if (N2.adj)
     {
 	group(2,2,"_adj");
-	pncopyvars(L("tmp2"),N(2));
-	fixadj(N(2));
+	pncopyvars(L.tmp2,N2);
+	fixadj(N2);
 	}
-  else if (N("noun",2))
+  else if (N2.noun)
     {
 	group(2,2,"_noun");
-	pncopyvars(L("tmp2"),N(2));
-	fixnoun(N(2));
+	pncopyvars(L.tmp2,N2);
+	fixnoun(N2);
 	}
 @RULES
 _xNIL <-
@@ -431,7 +431,7 @@ _xNIL <-
 @PRE
 <1,1> varz("proposs");
 @CHECK
-  if (pnname(N(1)) == "_np")
+  if (pnname(N1) == "_np")
     fail();
 @POST
   nountonp(1,1);

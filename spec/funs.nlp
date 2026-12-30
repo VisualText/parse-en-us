@@ -23,63 +23,63 @@
 ########
 
 lookupalphadicttokz(
-	L("text"),	# Lowercased text for word.
-	L("node")	# The node representing the word.
+	L.text,	# Lowercased text for word.
+	L.node	# The node representing the word.
 	)
 {
-if (!(L("wordcon") = dictfindword(L("text"))))
+if (!(L.wordcon = dictfindword(L.text)))
 	return;	# Not handling unknown words here.
-pnreplaceval(L("node"),"wordcon", L("wordcon"));
+pnreplaceval(L.node,"wordcon", L.wordcon);
 
 # Grab some attributes from kb.	# 06/24/02 AM.
-if (L("nsem") = conval(L("wordcon"),"nounsem"))	# 06/24/02 AM.
+if (L.nsem = conval(L.wordcon,"nounsem"))	# 06/24/02 AM.
   {
-  pnreplaceval(L("node"),"nounsem",L("nsem"));	# 06/24/02 AM.
-  if (inhierarchy(L("nsem"),"event"))	# 06/26/02 AM.
-      pnreplaceval(L("node"),"eventive",1);	# 06/24/02 AM.
-  pnreplaceval(L("node"),"sem",conceptname(L("nsem")));
+  pnreplaceval(L.node,"nounsem",L.nsem);	# 06/24/02 AM.
+  if (inhierarchy(L.nsem,"event"))	# 06/26/02 AM.
+      pnreplaceval(L.node,"eventive",1);	# 06/24/02 AM.
+  pnreplaceval(L.node,"sem",conceptname(L.nsem));
   }
 #domobject(L("text"),L("node"),L("nsem"));
 
-L("pos num") = pnvar(L("node"),"pos num");
+L."pos num" = pnvar(L.node,"pos num");
 
-if (L("pos num") > 0 && !pnvar(L("node"),"stem"))	# [MOVED_UP]	# 12/29/20 AM.
+if (L."pos num" > 0 && !pnvar(L.node,"stem"))	# [MOVED_UP]	# 12/29/20 AM.
   {
-  if (L("stem") = nvstem(L("text")))
-  	pnreplaceval(L("node"),"stem",L("stem"));
+  if (L.stem = nvstem(L.text))
+  	pnreplaceval(L.node,"stem",L.stem);
   else
-    pnreplaceval(L("node"),"stem",L("text"));
+    pnreplaceval(L.node,"stem",L.text);
   }
 
 #L("pos") = 0;
-if (L("pos num") == 1)
+if (L."pos num" == 1)
 	{
-    if (pnvar(L("node"),"noun")) { pnreplaceval(L("node"),"pos","_noun"); return; }
-	if (pnvar(L("node"),"verb"))
+    if (pnvar(L.node,"noun")) { pnreplaceval(L.node,"pos","_noun"); return; }
+	if (pnvar(L.node,"verb"))
 		{
-		pnreplaceval(L("node"),"pos","_verb");
+		pnreplaceval(L.node,"pos","_verb");
 		
 		# Any -ing verb can be an eventive noun.
-		if (strendswith(L("text"),"ing"))
-			pnreplaceval(L("node"),"eventive",1);
+		if (strendswith(L.text,"ing"))
+			pnreplaceval(L.node,"eventive",1);
 		return;
 		}
 	####### [REWORK]	# 12/29/20 AM.
 	# TODO:	NORMALIZE THESE IN THE KB DICTIONARY AND IN ANALYZERS.
-	if (pnvar(L("node"),"adj"))			{ pnreplaceval(L("node"),"pos","_adj"); chpos(L("node"),"JJ"); return; }
-	if (pnvar(L("node"),"adv"))			{ pnreplaceval(L("node"),"pos","_adv"); chpos(L("node"),"RB"); return; }
-	if (pnvar(L("node"),"prep"))		{ pnreplaceval(L("node"),"pos","_prep"); chpos(L("node"),"IN"); return; }
-	if (pnvar(L("node"),"pro"))			{ pnreplaceval(L("node"),"pos","_pro"); chpos(L("node"),"PRP"); return; }
-	if (pnvar(L("node"),"conj")) 		{ pnreplaceval(L("node"),"pos","_conj"); chpos(L("node"),"CC"); return; }
-	if (pnvar(L("node"),"det"))			{ pnreplaceval(L("node"),"pos","_det"); chpos(L("node"),"DT"); return; }
-	if (pnvar(L("node"),"interj"))		{ pnreplaceval(L("node"),"pos","_interj"); chpos(L("node"),"UH"); return; }
+	if (pnvar(L.node,"adj"))			{ pnreplaceval(L.node,"pos","_adj"); chpos(L.node,"JJ"); return; }
+	if (pnvar(L.node,"adv"))			{ pnreplaceval(L.node,"pos","_adv"); chpos(L.node,"RB"); return; }
+	if (pnvar(L.node,"prep"))		{ pnreplaceval(L.node,"pos","_prep"); chpos(L.node,"IN"); return; }
+	if (pnvar(L.node,"pro"))			{ pnreplaceval(L.node,"pos","_pro"); chpos(L.node,"PRP"); return; }
+	if (pnvar(L.node,"conj")) 		{ pnreplaceval(L.node,"pos","_conj"); chpos(L.node,"CC"); return; }
+	if (pnvar(L.node,"det"))			{ pnreplaceval(L.node,"pos","_det"); chpos(L.node,"DT"); return; }
+	if (pnvar(L.node,"interj"))		{ pnreplaceval(L.node,"pos","_interj"); chpos(L.node,"UH"); return; }
 	# TODO: SHORTEN THESE IN KB DICT.
-	if (pnvar(L("node"),"adjective"))	{ pnreplaceval(L("node"),"pos","_adj"); chpos(L("node"),"JJ"); return; }
-	if (pnvar(L("node"),"adverb"))		{ pnreplaceval(L("node"),"pos","_adv"); chpos(L("node"),"RB"); return; }
-	if (pnvar(L("node"),"pronoun"))		{ pnreplaceval(L("node"),"pos","_pro"); chpos(L("node"),"PRP"); return; }
-	if (pnvar(L("node"),"conjunction")) { pnreplaceval(L("node"),"pos","_conj");	# FIX.	# 12/29/20 AM.
-																				chpos(L("node"),"CC"); return; }
-	if (pnvar(L("node"),"interjection"))	{ pnreplaceval(L("node"),"pos","_interj"); chpos(L("node"),"UH"); return; }
+	if (pnvar(L.node,"adjective"))	{ pnreplaceval(L.node,"pos","_adj"); chpos(L.node,"JJ"); return; }
+	if (pnvar(L.node,"adverb"))		{ pnreplaceval(L.node,"pos","_adv"); chpos(L.node,"RB"); return; }
+	if (pnvar(L.node,"pronoun"))		{ pnreplaceval(L.node,"pos","_pro"); chpos(L.node,"PRP"); return; }
+	if (pnvar(L.node,"conjunction")) { pnreplaceval(L.node,"pos","_conj");	# FIX.	# 12/29/20 AM.
+																				chpos(L.node,"CC"); return; }
+	if (pnvar(L.node,"interjection"))	{ pnreplaceval(L.node,"pos","_interj"); chpos(L.node,"UH"); return; }
 		####### [REWORK]	# 12/29/20 AM.
 
 #	else
@@ -107,102 +107,102 @@ if (L("pos num") == 1)
 ########
 
 lookupalpha(
-	L("text"),	# Lowercased text for word.
-	L("node")	# The node representing the word.
+	L.text,	# Lowercased text for word.
+	L.node	# The node representing the word.
 	)
 {
-if (!(L("wordcon") = dictfindword(L("text"))))
+if (!(L.wordcon = dictfindword(L.text)))
 	return;	# Not handling unknown words here.
-pnreplaceval(L("node"),"wordcon", L("wordcon"));
+pnreplaceval(L.node,"wordcon", L.wordcon);
 
 # Grab some attributes from kb.	# 06/24/02 AM.
-if (L("nsem") = conval(L("wordcon"),"nounsem"))	# 06/24/02 AM.
+if (L.nsem = conval(L.wordcon,"nounsem"))	# 06/24/02 AM.
   {
-  pnreplaceval(L("node"),"nounsem",L("nsem"));	# 06/24/02 AM.
-  if (inhierarchy(L("nsem"),"event"))	# 06/26/02 AM.
-      pnreplaceval(L("node"),"eventive",1);	# 06/24/02 AM.
-  pnreplaceval(L("node"),"sem",conceptname(L("nsem")));
+  pnreplaceval(L.node,"nounsem",L.nsem);	# 06/24/02 AM.
+  if (inhierarchy(L.nsem,"event"))	# 06/26/02 AM.
+      pnreplaceval(L.node,"eventive",1);	# 06/24/02 AM.
+  pnreplaceval(L.node,"sem",conceptname(L.nsem));
   }
 #domobject(L("text"),L("node"),L("nsem"));
 
-L("vals") = findvals(L("wordcon"), "pos");
-L("pos num") = 0;
-L("pos") = 0;
-while (L("vals"))
+L.vals = findvals(L.wordcon, "pos");
+L."pos num" = 0;
+L.pos = 0;
+while (L.vals)
 	{
-	L("val") = getstrval(L("vals"));
-	if (L("val") == "noun")
+	L.val = getstrval(L.vals);
+	if (L.val == "noun")
 		{
-		pnreplaceval(L("node"),"noun", 1);
-		L("pos") = "_noun";
+		pnreplaceval(L.node,"noun", 1);
+		L.pos = "_noun";
 #		eventivenoun(L("text"),L("node"));
 		}
-	else if (L("val") == "verb")
+	else if (L.val == "verb")
 		{
-		pnreplaceval(L("node"),"verb", 1);
-		L("pos") = "_verb";
+		pnreplaceval(L.node,"verb", 1);
+		L.pos = "_verb";
 		
 		# Any -ing verb can be an eventive noun.
-		if (strendswith(L("text"),"ing"))
-			pnreplaceval(L("node"),"eventive",1);
+		if (strendswith(L.text,"ing"))
+			pnreplaceval(L.node,"eventive",1);
 		}
-	else if (L("val") == "adjective")
+	else if (L.val == "adjective")
 		{
-		pnreplaceval(L("node"),"adj", 1);
-		L("pos") = "_adj";
+		pnreplaceval(L.node,"adj", 1);
+		L.pos = "_adj";
 		}
-	else if (L("val") == "adverb")
+	else if (L.val == "adverb")
 		{
-		pnreplaceval(L("node"),"adv", 1);
-		L("pos") = "_adv";
+		pnreplaceval(L.node,"adv", 1);
+		L.pos = "_adv";
 		}
-	else if (L("val") == "prep")
+	else if (L.val == "prep")
 		{
-		pnreplaceval(L("node"),"prep", 1);
-		L("pos") = "_prep";
+		pnreplaceval(L.node,"prep", 1);
+		L.pos = "_prep";
 		}
-	else if (L("val") == "pronoun")
+	else if (L.val == "pronoun")
 		{
-		pnreplaceval(L("node"),"pro", 1);
-		L("pos") = "_pro";
+		pnreplaceval(L.node,"pro", 1);
+		L.pos = "_pro";
 		}
-	else if (L("val") == "conj"
-	 || L("val") == "conjunction")	# 03/20/02 AM.
+	else if (L.val == "conj"
+	 || L.val == "conjunction")	# 03/20/02 AM.
 		{
-		pnreplaceval(L("node"),"conj", 1);
-		L("pos") = "_conj";
+		pnreplaceval(L.node,"conj", 1);
+		L.pos = "_conj";
 		}
-	else if (L("val") == "interj")
+	else if (L.val == "interj")
 		{
-		pnreplaceval(L("node"),"interj", 1);
-		L("pos") = "_interj";
+		pnreplaceval(L.node,"interj", 1);
+		L.pos = "_interj";
 		}
-	else if (L("val") == "det")
+	else if (L.val == "det")
 		{
-		pnreplaceval(L("node"),"det", 1);
-		L("pos") = "_det";
+		pnreplaceval(L.node,"det", 1);
+		L.pos = "_det";
 		}
 	else
 	    {
 		# Hmm.  Found "abbreviation" as one unhandled
 		# pos.  # 12/08/01 AM.
 #		"misc.txt" << "abbreviation=" << L("text") << "\n";
-		pnreplaceval(L("node"),"abbr",1);
+		pnreplaceval(L.node,"abbr",1);
 		# L("pos") = 0;
 		}
-	L("vals") = nextval(L("vals"));
-	++L("pos num");
+	L.vals = nextval(L.vals);
+	++L."pos num";
 	}
-pnreplaceval(L("node"),"pos num", L("pos num"));
+pnreplaceval(L.node,"pos num", L."pos num");
 
-if (L("pos") && !pnvar(L("node"),"pos")) # 06/05/05 AM.
-   pnreplaceval(L("node"),"pos",L("pos"));
-if (L("pos num") > 0 && !pnvar(L("node"),"stem"))
+if (L.pos && !pnvar(L.node,"pos")) # 06/05/05 AM.
+   pnreplaceval(L.node,"pos",L.pos);
+if (L."pos num" > 0 && !pnvar(L.node,"stem"))
   {
-  if (L("stem") = nvstem(L("text")))
-  	pnreplaceval(L("node"),"stem",L("stem"));
+  if (L.stem = nvstem(L.text))
+  	pnreplaceval(L.node,"stem",L.stem);
   else
-    pnreplaceval(L("node"),"stem",L("text"));
+    pnreplaceval(L.node,"stem",L.text);
   }
 }
 
@@ -234,151 +234,151 @@ if (L("pos num") > 0 && !pnvar(L("node"),"stem"))
 #	point.
 ########
 
-vgagree(L("m"),L("h"),L("b"),L("being"),L("v"))
+vgagree(L.m,L.h,L.b,L.being,L.v)
 {
 #if (L("m"))
 #  "vg.txt" << "m=" << pnvar(L("m"),"$text") << "\n";
 #if (L("v"))
 #  "vg.txt" << "v=" << pnvar(L("v"),"$text") << "\n";
 
-L("ret")[0] = 1; # Agreement till proved otherwise.
-L("ret")[3] = 0; # Set return vals to zero.
+L.ret[0] = 1; # Agreement till proved otherwise.
+L.ret[3] = 0; # Set return vals to zero.
 
-L("need") = 0;	# What's needed next.
+L.need = 0;	# What's needed next.
 	# Vals = "inf","en","en-ing".
-L("first") = 0; # First element seen.
-L("last") = 0;  # Last element seen.
+L.first = 0; # First element seen.
+L.last = 0;  # Last element seen.
 
-if (L("m")) # MODAL
+if (L.m) # MODAL
   {
   # Need to set can-could type of modality here, or "future".
 
-    L("need") = "inf";
-  if (!L("first"))
-    L("first") = L("m");
-  L("last") = L("m");
+    L.need = "inf";
+  if (!L.first)
+    L.first = L.m;
+  L.last = L.m;
   }
 
-if (L("h"))	# HAVE
+if (L.h)	# HAVE
   {
-  if (L("need") == "inf"
-   && !pnvar(L("h"),"inf") )
+  if (L.need == "inf"
+   && !pnvar(L.h,"inf") )
     {
 	# eg, "WILL HAD".
-	L("ret")[0] = 0;	# NO AGREEMENT.
-	return L("ret");
+	L.ret[0] = 0;	# NO AGREEMENT.
+	return L.ret;
 	}
 
-  L("need") = "en";
-  if (!L("first"))
-    L("first") = L("h");
-  L("last") = L("h");
+  L.need = "en";
+  if (!L.first)
+    L.first = L.h;
+  L.last = L.h;
   }
 
-if (L("b"))	# BE
+if (L.b)	# BE
   {
-  if (L("need") == "inf")
+  if (L.need == "inf")
     {
-    if (!pnvar(L("b"),"inf"))
+    if (!pnvar(L.b,"inf"))
       {
 	  # eg, "WILL BEEN".
-	  L("ret")[0] = 0;	# NO AGREEMENT.
-	  return L("ret");
+	  L.ret[0] = 0;	# NO AGREEMENT.
+	  return L.ret;
 	  }
 	}
-  else if (L("need") == "en"  # BUG FIX.	# 07/10/02 AM.
-   && !pnvar(L("b"),"-en") )
+  else if (L.need == "en"  # BUG FIX.	# 07/10/02 AM.
+   && !pnvar(L.b,"-en") )
     {
 	# eg, "HAVE ARE".
-	L("ret")[0] = 0;	# NO AGREEMENT.
-	return L("ret");
+	L.ret[0] = 0;	# NO AGREEMENT.
+	return L.ret;
 	}
   
-  L("need") = "en-ing";
-  if (!L("first"))
-    L("first") = L("b");
-  L("last") = L("b");
+  L.need = "en-ing";
+  if (!L.first)
+    L.first = L.b;
+  L.last = L.b;
   }
 
-if (L("being"))	# BEING
+if (L.being)	# BEING
   {
-  if (L("need") == "inf")
+  if (L.need == "inf")
     {
 	# eg, "WILL BEING".
-	L("ret")[0] = 0;	# NO AGREEMENT.
-	return L("ret");
+	L.ret[0] = 0;	# NO AGREEMENT.
+	return L.ret;
 	}
-  else if (L("need") == "en")	# BUG FIX.	# 07/10/02 AM.
+  else if (L.need == "en")	# BUG FIX.	# 07/10/02 AM.
     {
 	# eg, "HAVE BEING".
-	L("ret")[0] = 0;	# NO AGREEMENT.
-	return L("ret");
+	L.ret[0] = 0;	# NO AGREEMENT.
+	return L.ret;
 	}
   # else 0 or "en-ing" are OK.
 
-  L("need") = "en";
-  if (!L("first"))
-    L("first") = L("being");
-  L("last") = L("being");
+  L.need = "en";
+  if (!L.first)
+    L.first = L.being;
+  L.last = L.being;
   }
 
-if (L("v"))	# VERB
+if (L.v)	# VERB
   {
-  L("vsuff") = vconj(L("v"));
-  if (!L("vsuff"))
+  L.vsuff = vconj(L.v);
+  if (!L.vsuff)
       {
 	  # eg, "WAS BEEN".
-	  L("ret")[0] = 0;	# NO AGREEMENT.
-	  return L("ret");
+	  L.ret[0] = 0;	# NO AGREEMENT.
+	  return L.ret;
 	  }
 
-  if (L("need") == "inf")
+  if (L.need == "inf")
     {
-	if (!vconjq(L("v"),"inf"))
+	if (!vconjq(L.v,"inf"))
       {
 	  # eg, "WILL ATE".
-	  L("ret")[0] = 0;	# NO AGREEMENT.
-	  return L("ret");
+	  L.ret[0] = 0;	# NO AGREEMENT.
+	  return L.ret;
 	  }
 	}
-  else if (L("need") == "en")	# BUG FIX.	# 07/10/02 AM.
+  else if (L.need == "en")	# BUG FIX.	# 07/10/02 AM.
     {
-	if (!vconjq(L("v"),"-en"))
+	if (!vconjq(L.v,"-en"))
       {
 	  # eg, "HAVE ATE".
-	  L("ret")[0] = 0;	# NO AGREEMENT.
-	  return L("ret");
+	  L.ret[0] = 0;	# NO AGREEMENT.
+	  return L.ret;
 	  }
 	}
-  else if (L("need") == "en-ing")
+  else if (L.need == "en-ing")
     {
-    if (L("vsuff") == "-edn"
-	 || L("vsuff") == "-en" )
+    if (L.vsuff == "-edn"
+	 || L.vsuff == "-en" )
 	  {
-	  L("ret")[1] = 1;  # SETS PASSIVE VOICE FOR VG.
+	  L.ret[1] = 1;  # SETS PASSIVE VOICE FOR VG.
 	  }
-	else if (L("vsuff") == "-ing")
+	else if (L.vsuff == "-ing")
 	  {
 	  }
 	else
       {
 	  # eg, "WAS ATE".
-	  L("ret")[0] = 0;	# NO AGREEMENT.
-	  return L("ret");
+	  L.ret[0] = 0;	# NO AGREEMENT.
+	  return L.ret;
 	  }
 	}
   # else 0 is OK.
   
-  if (!L("first"))
-    L("first") = L("v");
-  L("last") = L("v");
+  if (!L.first)
+    L.first = L.v;
+  L.last = L.v;
   }
 
 # TODO: Use first and last to determine need to the left
 # and need to the right of this verb group.  eg, for
 # resolving question syntax to left, unknown words to right.
 
-return L("ret");
+return L.ret;
 }
 
 ########
@@ -395,61 +395,61 @@ return L("ret");
 #	If asking for "-edn", get anything that qualifies.
 ########
 
-vconjq(L("v"), L("need"))
+vconjq(L.v, L.need)
 {
-if (!L("v") || !L("need"))
+if (!L.v || !L.need)
   {
   "err.txt" << "vcongj: ";
-  "err.txt" << L("need") << "  " << phrasetext();
-  "err.txt" << "  " << G("$passnum") << "," << G("$rulenum") << "\n";
+  "err.txt" << L.need << "  " << phrasetext();
+  "err.txt" << "  " << G.$passnum << "," << G.$rulenum << "\n";
   return 0;
   }
 
-if (pnname(L("v")) == "_vg")
-  L("v") = pnvar(L("v"),"verb node"); # 05/20/07 AM.
-if (!L("v"))
+if (pnname(L.v) == "_vg")
+  L.v = pnvar(L.v,"verb node"); # 05/20/07 AM.
+if (!L.v)
   {
   "err.txt" << "vcongj: ";
-  "err.txt" << L("need") << "  " << phrasetext();
-  "err.txt" << "  " << G("$passnum") << "," << G("$rulenum") << "\n";
+  "err.txt" << L.need << "  " << phrasetext();
+  "err.txt" << "  " << G.$passnum << "," << G.$rulenum << "\n";
   return 0;
   }
 
 # Exact match.
-if (pnvar(L("v"),L("need")))
+if (pnvar(L.v,L.need))
   return 1;
 
 # OPT: May want to collapse all this to one var!
-if (pnvar(L("v"),"-edn"))	# Irregular verb +edn ending.
+if (pnvar(L.v,"-edn"))	# Irregular verb +edn ending.
   {
-  if (L("need") == "-en"
-   || L("need") == "-ed")
+  if (L.need == "-en"
+   || L.need == "-ed")
     return 1;
   return 0;	# Assume no match.
   }
 
-if (L("need") == "-edn")
+if (L.need == "-edn")
   {
-  if (pnvar(L("v"),"-en")
-   || pnvar(L("v"),"-ed"))	# Changing to an OR. # 05/28/07 AM.
+  if (pnvar(L.v,"-en")
+   || pnvar(L.v,"-ed"))	# Changing to an OR. # 05/28/07 AM.
     return 1;
   }
 
 # If any nonmatching conjugation present, assume failure.
 # (Features should be complete, if present.)
-if (pnvar(L("v"),"-en"))	# Irregular +en
+if (pnvar(L.v,"-en"))	# Irregular +en
   return 0;
-if (pnvar(L("v"),"inf"))	# Exception like "need".
+if (pnvar(L.v,"inf"))	# Exception like "need".
   return 0;
-if (pnvar(L("v"),"-ed"))	# Irregular like "ate".
+if (pnvar(L.v,"-ed"))	# Irregular like "ate".
   return 0;
-if (pnvar(L("v"),"-ing"))
+if (pnvar(L.v,"-ing"))
   return 0;
-if (pnvar(L("v"),"-s"))
+if (pnvar(L.v,"-s"))
   return 0;
 
 # Moved this down here. # 06/03/06 AM.
-if (pnvar(L("v"),"stem") == "be") # Special case.
+if (pnvar(L.v,"stem") == "be") # Special case.
   {
   # Todo: Can now handle all these....
   return 0;
@@ -458,24 +458,24 @@ if (pnvar(L("v"),"stem") == "be") # Special case.
 # NOT IRREGULAR, SO USE LITERAL TEXT.
 # Need a convention for getting just the verb's text.
 # eg in something like "haven't".
-L("vtext") = nodetext(L("v"));
+L.vtext = nodetext(L.v);
 #"vg.txt" << "vconj text=" << L("vtext") << "\n";
-if (!L("vtext"))
+if (!L.vtext)
   return 0;
-if (strendswith(L("vtext"),"ed"))
+if (strendswith(L.vtext,"ed"))
   {
-  if (L("need") == "-edn"
-   || L("need") == "-en"
-   || L("need") == "-ed")
+  if (L.need == "-edn"
+   || L.need == "-en"
+   || L.need == "-ed")
     return 1;	# "Normal" verb with ambiguous ed ending.
   return 0;
   }
-if (strendswith(L("vtext"),"ing"))
-  return L("need") == "-ing";
+if (strendswith(L.vtext,"ing"))
+  return L.need == "-ing";
 #if (suffix(L("vtext"),"s"))	# "s" is a proper suffix.
-if (nvsuff(L("vtext")) == "-s")	# 06/15/06 AM.
-  return L("need") == "-s";
-return L("need") == "inf";	# Assume found uninflected form.
+if (nvsuff(L.vtext) == "-s")	# 06/15/06 AM.
+  return L.need == "-s";
+return L.need == "inf";	# Assume found uninflected form.
 }
 
 ########
@@ -490,42 +490,42 @@ return L("need") == "inf";	# Assume found uninflected form.
 #		Need to handle highly ambiguous, eg, "set".
 ########
 
-vconj(L("v"))
+vconj(L.v)
 {
-if (!L("v"))
+if (!L.v)
   return 0;
 
 # OPT: May want to collapse all this to one var!
-if (pnvar(L("v"),"-edn"))	# Irregular verb +edn ending.
+if (pnvar(L.v,"-edn"))	# Irregular verb +edn ending.
   return "-edn";
-if (pnvar(L("v"),"-en"))	# Irregular +en
+if (pnvar(L.v,"-en"))	# Irregular +en
   return "-en";
-if (pnvar(L("v"),"inf"))	# Exception like "need".
+if (pnvar(L.v,"inf"))	# Exception like "need".
   return "inf";
-if (pnvar(L("v"),"-ed"))	# Irregular like "ate".
+if (pnvar(L.v,"-ed"))	# Irregular like "ate".
   return "-ed";
-if (pnvar(L("v"),"-ing"))
+if (pnvar(L.v,"-ing"))
   return "-ing";
-if (pnvar(L("v"),"-s"))
+if (pnvar(L.v,"-s"))
   return "-s";
 
 # Moved this down here. # 06/03/06 AM.
-if (pnvar(L("v"),"stem") == "be") # Special case.
+if (pnvar(L.v,"stem") == "be") # Special case.
   return 0;
 
 # NOT IRREGULAR, SO USE LITERAL TEXT.
 # Need a convention for getting just the verb's text.
 # eg in something like "haven't".
-L("vtext") = nodetext(L("v"));
+L.vtext = nodetext(L.v);
 #"vg.txt" << "vconj text=" << L("vtext") << "\n";
-if (!L("vtext"))
+if (!L.vtext)
   return 0;
-if (strendswith(L("vtext"),"ed"))
+if (strendswith(L.vtext,"ed"))
   return "-edn";	# "Normal" verb with ambiguous ed ending.
-if (strendswith(L("vtext"),"ing"))
+if (strendswith(L.vtext,"ing"))
   return "-ing";
 #if (suffix(L("vtext"),"s"))	# "s" is a proper suffix.
-if (nvsuff(L("vtext")) == "-s")	# 06/15/06 AM.
+if (nvsuff(L.vtext) == "-s")	# 06/15/06 AM.
   return "-s";
 return "inf";	# Assume found uninflected form.
 }
@@ -537,24 +537,24 @@ return "inf";	# Assume found uninflected form.
 ## NOTE:	Assume array of non-empty values.
 ##############
 
-qaddstr(L("txt"),L("arr"))
+qaddstr(L.txt,L.arr)
 {
-if (!L("txt"))
-  return L("arr");
-if (!L("arr"))
-  return L("txt");
+if (!L.txt)
+  return L.arr;
+if (!L.arr)
+  return L.txt;
 
-L("ii") = 0;
-while (L("elt") = L("arr")[L("ii")] )
+L.ii = 0;
+while (L.elt = L.arr[L.ii] )
   {
-  L("t") = L("arr")[L("ii")];
-  if (strequalnocase(L("txt"),L("t")))
-    return L("arr");	# String aleady there.
-  ++L("ii");
+  L.t = L.arr[L.ii];
+  if (strequalnocase(L.txt,L.t))
+    return L.arr;	# String aleady there.
+  ++L.ii;
   }
 # Didn't find text, so add to end.
-L("arr")[L("ii")] = L("txt");
-return L("arr");
+L.arr[L.ii] = L.txt;
+return L.arr;
 }
 
 ##############
@@ -564,23 +564,23 @@ return L("arr");
 ## NOTE:	Assume array of non-empty values.
 ##############
 
-qaddvalue(L("val"),L("arr"))
+qaddvalue(L.val,L.arr)
 {
-if (!L("val"))
-  return L("arr");
-if (!L("arr"))
-  return L("val");
+if (!L.val)
+  return L.arr;
+if (!L.arr)
+  return L.val;
 
-L("ii") = 0;
-while (L("v") = L("arr")[L("ii")] )
+L.ii = 0;
+while (L.v = L.arr[L.ii] )
   {
-  if (L("v") == L("val"))
-    return L("arr");	# Value aleady there.
-  ++L("ii");
+  if (L.v == L.val)
+    return L.arr;	# Value aleady there.
+  ++L.ii;
   }
 # Didn't find text, so add to end.
-L("arr")[L("ii")] = L("val");
-return L("arr");
+L.arr[L.ii] = L.val;
+return L.arr;
 }
 
 
@@ -591,18 +591,18 @@ return L("arr");
 ## NOTE:	Assume array of non-empty values.
 ##############
 
-addvalue(L("val"),L("arr"))
+addvalue(L.val,L.arr)
 {
-if (!L("val"))
-  return L("arr");
-if (!L("arr"))
-  return L("val");
+if (!L.val)
+  return L.arr;
+if (!L.arr)
+  return L.val;
 
-L("len") = arraylength(L("arr"));
+L.len = arraylength(L.arr);
 
 # Didn't find text, so add to end.
-L("arr")[L("len")] = L("val");
-return L("arr");
+L.arr[L.len] = L.val;
+return L.arr;
 }
 
 
@@ -614,32 +614,32 @@ return L("arr");
 ##############
 
 qaddconval(
-	L("con"),	# Concept holding list of cons.
-	L("key"),	# Field name holding list.
-	L("conval")	# Value to add to list.
+	L.con,	# Concept holding list of cons.
+	L.key,	# Field name holding list.
+	L.conval	# Value to add to list.
 	)
 {
-if (!L("con") || !L("key") || !L("conval"))
+if (!L.con || !L.key || !L.conval)
   return 0;
 
-if (!(L("val") = findvals(L("con"),L("key")) ))
+if (!(L.val = findvals(L.con,L.key) ))
   {
   # No values, so add new concept to list.
-  addconval(L("con"),L("key"),L("conval"));
+  addconval(L.con,L.key,L.conval);
   return 1;
   }
 
-while (L("val"))
+while (L.val)
   {
-  L("c") = getconval(L("val"));
+  L.c = getconval(L.val);
   # If redundant, done.
-  if (L("c") == L("conval")) return 0;
-  L("val") = nextval(L("val"));
+  if (L.c == L.conval) return 0;
+  L.val = nextval(L.val);
   }
 
 # Did not find concept in list, so add it.
 # NLP++: A way to add concept at end of list.
-addconval(L("con"),L("key"),L("conval"));
+addconval(L.con,L.key,L.conval);
 return 1;
 }
 
@@ -652,32 +652,32 @@ return 1;
 ##############
 
 qaddstrval(
-	L("con"),	# Concept holding list of cons.
-	L("key"),	# Field name holding list.
-	L("strval")	# Value to add to list.
+	L.con,	# Concept holding list of cons.
+	L.key,	# Field name holding list.
+	L.strval	# Value to add to list.
 	)
 {
-if (!L("con") || !L("key") || !L("strval"))
+if (!L.con || !L.key || !L.strval)
   return 0;
 
-if (!(L("val") = findvals(L("con"),L("key")) ))
+if (!(L.val = findvals(L.con,L.key) ))
   {
   # No values, so add new concept to list.
-  addstrval(L("con"),L("key"),L("strval"));
+  addstrval(L.con,L.key,L.strval);
   return 1;
   }
 
-while (L("val"))
+while (L.val)
   {
-  L("c") = getstrval(L("val"));
+  L.c = getstrval(L.val);
   # If redundant, done.
-  if (L("c") == L("strval")) return 0;
-  L("val") = nextval(L("val"));
+  if (L.c == L.strval) return 0;
+  L.val = nextval(L.val);
   }
 
 # Did not find concept in list, so add it.
 # NLP++: A way to add concept at end of list.
-addstrval(L("con"),L("key"),L("strval"));
+addstrval(L.con,L.key,L.strval);
 return 1;
 }
 
@@ -689,21 +689,21 @@ return 1;
 ##		[1] Position in list, if present.
 ##############
 
-nameinlist(L("txt"),L("arr"),L("count"))
+nameinlist(L.txt,L.arr,L.count)
 {
-if (!L("txt") || !L("count"))
+if (!L.txt || !L.count)
   return 0;
-L("ii") = 0;
-while (L("ii") < L("count"))
+L.ii = 0;
+while (L.ii < L.count)
   {
-  L("t") = L("arr")[L("ii")];
-  if (strequalnocase(L("txt"),L("t")))
+  L.t = L.arr[L.ii];
+  if (strequalnocase(L.txt,L.t))
     {
-	L("res")[0] = 1;
-	L("res")[1] = L("ii");
-    return L("res");
+	L.res[0] = 1;
+	L.res[1] = L.ii;
+    return L.res;
 	}
-  ++L("ii");
+  ++L.ii;
   }
 return 0;
 }
@@ -715,42 +715,42 @@ return 0;
 ##		[1] Position in list, if present.
 ##############
 
-subnameinlist(L("txt"),L("arr"),L("count"))
+subnameinlist(L.txt,L.arr,L.count)
 {
-if (!L("txt") || !L("count"))
+if (!L.txt || !L.count)
   return 0;
-L("utxt") = strtoupper(L("txt"));
-L("ii") = 0;
-while (L("ii") < L("count"))
+L.utxt = strtoupper(L.txt);
+L.ii = 0;
+while (L.ii < L.count)
   {
-  L("t") = L("arr")[L("ii")];
-  if (strequalnocase(L("txt"),L("t")))
+  L.t = L.arr[L.ii];
+  if (strequalnocase(L.txt,L.t))
     {
-	L("res")[0] = 1;
-	L("res")[1] = L("ii");
-    return L("res");
+	L.res[0] = 1;
+	L.res[1] = L.ii;
+    return L.res;
 	}
   else
     {
-	L("ut") = strtoupper(L("t"));
-	if (G("dev")) "subname.txt" << L("ut") << " vs " << L("utxt") << "\n";
-	if (strstartswith(L("ut"),L("utxt")))
+	L.ut = strtoupper(L.t);
+	if (G.dev) "subname.txt" << L.ut << " vs " << L.utxt << "\n";
+	if (strstartswith(L.ut,L.utxt))
 	  {
-	  L("res")[0] = 1;
-	  L("res")[1] = L("ii");
-      return L("res");
+	  L.res[0] = 1;
+	  L.res[1] = L.ii;
+      return L.res;
 	  }
-	else if (strstartswith(L("utxt"),L("ut")))
+	else if (strstartswith(L.utxt,L.ut))
 	  {
 	  # Todo: May want to update organization name...
 	  # Todo: Need a function for looking up org vs indiv.
-	  L("res")[0] = 1;
-	  L("res")[1] = L("ii");
-      return L("res");
+	  L.res[0] = 1;
+	  L.res[1] = L.ii;
+      return L.res;
 	  }
 	
 	}
-  ++L("ii");
+  ++L.ii;
   }
 return 0;
 }
@@ -762,11 +762,11 @@ return 0;
 ## WARN:	"min" is a C++ function name, and so won't compile.
 ##############
 
-minimum(L("a"),L("b"))
+minimum(L.a,L.b)
 {
-if (L("a") < L("b"))
-  return L("a");
-return L("b");
+if (L.a < L.b)
+  return L.a;
+return L.b;
 }
 
 ##############
@@ -776,11 +776,11 @@ return L("b");
 ## WARN:	"max" is a C++ function name, and so won't compile.
 ##############
 
-maximum(L("a"),L("b"))
+maximum(L.a,L.b)
 {
-if (L("a") > L("b"))
-  return L("a");
-return L("b");
+if (L.a > L.b)
+  return L.a;
+return L.b;
 }
 
 ##############
@@ -788,13 +788,13 @@ return L("b");
 ## SUBJ: Get absolute value.
 ##############
 
-absolute(L("num"))
+absolute(L.num)
 {
-if (L("num") >= 0)
-  return L("num");
-L("x") = -L("num");
+if (L.num >= 0)
+  return L.num;
+L.x = -L.num;
 #return -L("num");	# NLP++ error.
-return L("x");
+return L.x;
 }
 
 ########
@@ -806,33 +806,33 @@ return L("x");
 ########
 
 monthtonum(
-	L("text")	# Lowercased text for word.
+	L.text	# Lowercased text for word.
 	)
 {
-if (L("text") == "january" || L("text") == "jan")
+if (L.text == "january" || L.text == "jan")
   return 1;
-else if (L("text") == "february" || L("text") == "feb")
+else if (L.text == "february" || L.text == "feb")
   return 2;
-else if (L("text") == "march" || L("text") == "mar")
+else if (L.text == "march" || L.text == "mar")
   return 3;
-else if (L("text") == "april" || L("text") == "apr")
+else if (L.text == "april" || L.text == "apr")
   return 4;
-else if (L("text") == "may")
+else if (L.text == "may")
   return 5;
-else if (L("text") == "june" || L("text") == "jun")
+else if (L.text == "june" || L.text == "jun")
   return 6;
-else if (L("text") == "july" || L("text") == "jul")
+else if (L.text == "july" || L.text == "jul")
   return 7;
-else if (L("text") == "august" || L("text") == "aug")
+else if (L.text == "august" || L.text == "aug")
   return 8;
-else if (L("text") == "september" || L("text") == "sep"
-	|| L("text") == "sept")
+else if (L.text == "september" || L.text == "sep"
+	|| L.text == "sept")
   return 9;
-else if (L("text") == "october" || L("text") == "oct")
+else if (L.text == "october" || L.text == "oct")
   return 10;
-else if (L("text") == "november" || L("text") == "nov")
+else if (L.text == "november" || L.text == "nov")
   return 11;
-else if (L("text") == "december" || L("text") == "dec")
+else if (L.text == "december" || L.text == "dec")
   return 12;
 else
   return 0;
@@ -844,35 +844,35 @@ else
 ## RET:	mm = month number as two digit string.
 ##############
 
-monthtonumstr(L("str"))
+monthtonumstr(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return "00";
-L("str") = str(L("str"));	# Make sure it's a string.
-L("str") = strtolower(L("str"));
-if (L("str") == "january" || L("str") == "jan")
+L.str = str(L.str);	# Make sure it's a string.
+L.str = strtolower(L.str);
+if (L.str == "january" || L.str == "jan")
   return "01";
-if (L("str") == "february" || L("str") == "feb")
+if (L.str == "february" || L.str == "feb")
   return "02";
-if (L("str") == "march" || L("str") == "mar")
+if (L.str == "march" || L.str == "mar")
   return "03";
-if (L("str") == "april" || L("str") == "apr")
+if (L.str == "april" || L.str == "apr")
   return "04";
-if (L("str") == "may")
+if (L.str == "may")
   return "05";
-if (L("str") == "june" || L("str") == "jun")
+if (L.str == "june" || L.str == "jun")
   return "06";
-if (L("str") == "july" || L("str") == "jul")
+if (L.str == "july" || L.str == "jul")
   return "07";
-if (L("str") == "august" || L("str") == "aug")
+if (L.str == "august" || L.str == "aug")
   return "08";
-if (L("str") == "september" || L("str") == "sept" || L("str") == "sep")
+if (L.str == "september" || L.str == "sept" || L.str == "sep")
   return "09";
-if (L("str") == "october" || L("str") == "oct")
+if (L.str == "october" || L.str == "oct")
   return "10";
-if (L("str") == "november" || L("str") == "nov")
+if (L.str == "november" || L.str == "nov")
   return "11";
-if (L("str") == "december" || L("str") == "dec")
+if (L.str == "december" || L.str == "dec")
   return "12";
 
 return "00";
@@ -891,336 +891,336 @@ return "00";
 ## NLP++: NLP++ should provide this information.
 ##############
 
-getrange(L("len"))	# Length of rule. (Or MAXIMUM LENGTH OF BATCH)
+getrange(L.len)	# Length of rule. (Or MAXIMUM LENGTH OF BATCH)
 {
-if (!L("len")) return 0;
+if (!L.len) return 0;
 
-if (N(1))
+if (N1)
   {
-  L("f") = eltnode(1);
-  L("l") = lasteltnode(1);
-  L("of") = 1;
-  L("ol") = 1;
-  }
-
-if (L("len") == 1)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.f = eltnode(1);
+  L.l = lasteltnode(1);
+  L.of = 1;
+  L.ol = 1;
   }
 
-if (N(2))
+if (L.len == 1)
   {
-  if (!L("f")) L("f") = eltnode(2);
-  L("l") = lasteltnode(2);
-  if (!L("of")) L("of") = 2;
-  L("ol") = 2;
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (L("len") == 2)
+if (N2)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  if (!L.f) L.f = eltnode(2);
+  L.l = lasteltnode(2);
+  if (!L.of) L.of = 2;
+  L.ol = 2;
   }
 
-if (N(3))
+if (L.len == 2)
   {
-  if (!L("f")) L("f") = eltnode(3);
-  L("l") = lasteltnode(3);
-  if (!L("of")) L("of") = 3;
-  L("ol") = 3;
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (L("len") == 3)
+if (N3)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  if (!L.f) L.f = eltnode(3);
+  L.l = lasteltnode(3);
+  if (!L.of) L.of = 3;
+  L.ol = 3;
   }
 
-if (N(4))
+if (L.len == 3)
   {
-  if (!L("f")) L("f") = eltnode(4);
-  L("l") = lasteltnode(4);
-  if (!L("of")) L("of") = 4;
-  L("ol") = 4;
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (L("len") == 4)
+if (N4)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  if (!L.f) L.f = eltnode(4);
+  L.l = lasteltnode(4);
+  if (!L.of) L.of = 4;
+  L.ol = 4;
   }
 
-if (N(5))
+if (L.len == 4)
   {
-  if (!L("f")) L("f") = eltnode(5);
-  L("l") = lasteltnode(5);
-  if (!L("of")) L("of") = 5;
-  L("ol") = 5;
-  }
-if (L("len") == 5)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(6))
+if (N5)
   {
-  if (!L("f")) L("f") = eltnode(6);
-  L("l") = lasteltnode(6);
-  if (!L("of")) L("of") = 6;
-  L("ol") = 6;
+  if (!L.f) L.f = eltnode(5);
+  L.l = lasteltnode(5);
+  if (!L.of) L.of = 5;
+  L.ol = 5;
   }
-if (L("len") == 6)
+if (L.len == 5)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
-  }
-
-if (N(7))
-  {
-  if (!L("f")) L("f") = eltnode(7);
-  L("l") = lasteltnode(7);
-  if (!L("of")) L("of") = 7;
-  L("ol") = 7;
-  }
-if (L("len") == 7)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(8))
+if (N6)
   {
-  if (!L("f")) L("f") = eltnode(8);
-  L("l") = lasteltnode(8);
-  if (!L("of")) L("of") = 8;
-  L("ol") = 8;
+  if (!L.f) L.f = eltnode(6);
+  L.l = lasteltnode(6);
+  if (!L.of) L.of = 6;
+  L.ol = 6;
   }
-if (L("len") == 8)
+if (L.len == 6)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
-  }
-
-if (N(9))
-  {
-  if (!L("f")) L("f") = eltnode(9);
-  L("l") = lasteltnode(9);
-  if (!L("of")) L("of") = 9;
-  L("ol") = 9;
-  }
-if (L("len") == 9)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(10))
+if (N7)
   {
-  if (!L("f")) L("f") = eltnode(10);
-  L("l") = lasteltnode(10);
-  if (!L("of")) L("of") = 10;
-  L("ol") = 10;
+  if (!L.f) L.f = eltnode(7);
+  L.l = lasteltnode(7);
+  if (!L.of) L.of = 7;
+  L.ol = 7;
   }
-if (L("len") == 10)
+if (L.len == 7)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
-  }
-
-if (N(11))
-  {
-  if (!L("f")) L("f") = eltnode(11);
-  L("l") = lasteltnode(11);
-  if (!L("of")) L("of") = 11;
-  L("ol") = 11;
-  }
-if (L("len") == 11)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(12))
+if (N8)
   {
-  if (!L("f")) L("f") = eltnode(12);
-  L("l") = lasteltnode(12);
-  if (!L("of")) L("of") = 12;
-  L("ol") = 12;
+  if (!L.f) L.f = eltnode(8);
+  L.l = lasteltnode(8);
+  if (!L.of) L.of = 8;
+  L.ol = 8;
   }
-if (L("len") == 12)
+if (L.len == 8)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
-  }
-
-if (N(13))
-  {
-  if (!L("f")) L("f") = eltnode(13);
-  L("l") = lasteltnode(13);
-  if (!L("of")) L("of") = 13;
-  L("ol") = 13;
-  }
-if (L("len") == 13)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(14))
+if (N9)
   {
-  if (!L("f")) L("f") = eltnode(14);
-  L("l") = lasteltnode(14);
-  if (!L("of")) L("of") = 14;
-  L("ol") = 14;
+  if (!L.f) L.f = eltnode(9);
+  L.l = lasteltnode(9);
+  if (!L.of) L.of = 9;
+  L.ol = 9;
   }
-if (L("len") == 14)
+if (L.len == 9)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
-  }
-
-if (N(15))
-  {
-  if (!L("f")) L("f") = eltnode(15);
-  L("l") = lasteltnode(15);
-  if (!L("of")) L("of") = 15;
-  L("ol") = 15;
-  }
-if (L("len") == 15)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(16))
+if (N10)
   {
-  if (!L("f")) L("f") = eltnode(16);
-  L("l") = lasteltnode(16);
-  if (!L("of")) L("of") = 16;
-  L("ol") = 16;
+  if (!L.f) L.f = eltnode(10);
+  L.l = lasteltnode(10);
+  if (!L.of) L.of = 10;
+  L.ol = 10;
   }
-if (L("len") == 16)
+if (L.len == 10)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
-  }
-
-if (N(17))
-  {
-  if (!L("f")) L("f") = eltnode(17);
-  L("l") = lasteltnode(17);
-  if (!L("of")) L("of") = 17;
-  L("ol") = 17;
-  }
-if (L("len") == 17)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(18))
+if (N11)
   {
-  if (!L("f")) L("f") = eltnode(18);
-  L("l") = lasteltnode(18);
-  if (!L("of")) L("of") = 18;
-  L("ol") = 18;
+  if (!L.f) L.f = eltnode(11);
+  L.l = lasteltnode(11);
+  if (!L.of) L.of = 11;
+  L.ol = 11;
   }
-if (L("len") == 18)
+if (L.len == 11)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
-  }
-
-if (N(19))
-  {
-  if (!L("f")) L("f") = eltnode(19);
-  L("l") = lasteltnode(19);
-  if (!L("of")) L("of") = 19;
-  L("ol") = 19;
-  }
-if (L("len") == 19)
-  {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (N(20))
+if (N12)
   {
-  if (!L("f")) L("f") = eltnode(20);
-  L("l") = lasteltnode(20);
-  if (!L("of")) L("of") = 20;
-  L("ol") = 20;
+  if (!L.f) L.f = eltnode(12);
+  L.l = lasteltnode(12);
+  if (!L.of) L.of = 12;
+  L.ol = 12;
   }
-if (L("len") == 20)
+if (L.len == 12)
   {
-  L("res")[0] = L("f");
-  L("res")[1] = L("l");
-  L("res")[2] = L("of");
-  L("res")[3] = L("ol");
-  return L("res");
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
   }
 
-if (G("dev")) "error.txt" << "Rule length not handled="
-	<< L("len")
+if (N13)
+  {
+  if (!L.f) L.f = eltnode(13);
+  L.l = lasteltnode(13);
+  if (!L.of) L.of = 13;
+  L.ol = 13;
+  }
+if (L.len == 13)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (N14)
+  {
+  if (!L.f) L.f = eltnode(14);
+  L.l = lasteltnode(14);
+  if (!L.of) L.of = 14;
+  L.ol = 14;
+  }
+if (L.len == 14)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (N15)
+  {
+  if (!L.f) L.f = eltnode(15);
+  L.l = lasteltnode(15);
+  if (!L.of) L.of = 15;
+  L.ol = 15;
+  }
+if (L.len == 15)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (N16)
+  {
+  if (!L.f) L.f = eltnode(16);
+  L.l = lasteltnode(16);
+  if (!L.of) L.of = 16;
+  L.ol = 16;
+  }
+if (L.len == 16)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (N17)
+  {
+  if (!L.f) L.f = eltnode(17);
+  L.l = lasteltnode(17);
+  if (!L.of) L.of = 17;
+  L.ol = 17;
+  }
+if (L.len == 17)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (N18)
+  {
+  if (!L.f) L.f = eltnode(18);
+  L.l = lasteltnode(18);
+  if (!L.of) L.of = 18;
+  L.ol = 18;
+  }
+if (L.len == 18)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (N19)
+  {
+  if (!L.f) L.f = eltnode(19);
+  L.l = lasteltnode(19);
+  if (!L.of) L.of = 19;
+  L.ol = 19;
+  }
+if (L.len == 19)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (N20)
+  {
+  if (!L.f) L.f = eltnode(20);
+  L.l = lasteltnode(20);
+  if (!L.of) L.of = 20;
+  L.ol = 20;
+  }
+if (L.len == 20)
+  {
+  L.res[0] = L.f;
+  L.res[1] = L.l;
+  L.res[2] = L.of;
+  L.res[3] = L.ol;
+  return L.res;
+  }
+
+if (G.dev) "error.txt" << "Rule length not handled="
+	<< L.len
 	<< "\n";
 return 0;
 }
@@ -1236,59 +1236,59 @@ return 0;
 ## KEY:	real range, real first, real last.
 ##############
 
-getrangenodes(L("ofirst"),L("olast"))
+getrangenodes(L.ofirst,L.olast)
 {
-if (!L("ofirst") || !L("olast"))
+if (!L.ofirst || !L.olast)
   return 0;
-if (L("ofirst") > L("olast"))
+if (L.ofirst > L.olast)
   return 0;	# Todo: Flag error.
 
 # Fetch the nodes.  Can assume optional ends, then look
 # toward the middle for a real node!  Would simplify
 # code that accounts for optionals.  Try it now....
 # Account for multi-element nodes also.
-L("first") = eltnode(L("ofirst"));
-L("last")  = lasteltnode(L("olast"));
+L.first = eltnode(L.ofirst);
+L.last  = lasteltnode(L.olast);
 
-if (!L("first"))
+if (!L.first)
   {
-  L("ii") = 1 + L("ofirst");
-  while (L("ii") <= L("olast"))
+  L.ii = 1 + L.ofirst;
+  while (L.ii <= L.olast)
     {
-	L("first") = eltnode(L("ii"));
-	if (L("first"))
+	L.first = eltnode(L.ii);
+	if (L.first)
 	  {
-	  L("ofirst") = L("ii"); # New start ord.
-	  L("ii") = L("olast") + 1; # Terminate loop.
+	  L.ofirst = L.ii; # New start ord.
+	  L.ii = L.olast + 1; # Terminate loop.
 	  }
 	else
-	  ++L("ii");
+	  ++L.ii;
     }
   }
-if (!L("first"))
+if (!L.first)
   return 0;
 
-if (!L("last"))
+if (!L.last)
   {
-  L("ii") = L("olast") - 1;
-  while (L("ii") >= L("ofirst"))
+  L.ii = L.olast - 1;
+  while (L.ii >= L.ofirst)
     {
-	L("last") = lasteltnode(L("ii"));
-	if (L("last"))
+	L.last = lasteltnode(L.ii);
+	if (L.last)
 	  {
-	  L("olast") = L("ii"); # New end ord.
-	  L("ii") = L("ofirst") - 1; # Terminate loop.
+	  L.olast = L.ii; # New end ord.
+	  L.ii = L.ofirst - 1; # Terminate loop.
 	  }
 	else
-	  --L("ii");
+	  --L.ii;
 	}
   }
 
-L("res")[0] = L("first");
-L("res")[1] = L("last");
-L("res")[2] = L("ofirst");
-L("res")[3] = L("olast");
-return L("res");	# Return array.
+L.res[0] = L.first;
+L.res[1] = L.last;
+L.res[2] = L.ofirst;
+L.res[3] = L.olast;
+return L.res;	# Return array.
 }
 
 ########
@@ -1300,7 +1300,7 @@ return L("res");	# Return array.
 # WARN:	GETTING LOWERCASED TEXT.
 ########
 
-nodetext(L("n"))
+nodetext(L.n)
 {
 #if (!L("n"))
 #  return 0;
@@ -1308,7 +1308,7 @@ nodetext(L("n"))
 #if (!L("text"))
 #  return strtolower(pnvar(L("n"),"$text")); # Get from tokens.
 #return L("text");
-return nodetreetext(L("n"));	# 10/25/10 AM.
+return nodetreetext(L.n);	# 10/25/10 AM.
 }
 
 ##############
@@ -1340,22 +1340,22 @@ return nodetreetext(L("n"));	# 10/25/10 AM.
 ## OPT:	RETURNS AS-IS ORIGINAL TEXT SNIPPET FROM INPUT BUFFER.	# 07/20/12 AM.
 ##############
 
-noderawtext(L("n"))
+noderawtext(L.n)
 {
-if (!L("n")) return 0;
+if (!L.n) return 0;
 
 # LIMIT SIZE OF TEXT FETCHED FROM A NODE.	# FIX.	# 08/08/12 AM.
-L("max") = 255;	# *DELIVER*.				# FIX.	# 08/08/12 AM.
-L("start") = pnvar(L("n"),"$ostart");				# 08/08/12 AM.
-L("end") = pnvar(L("n"),"$oend");					# 08/08/12 AM.
-if ((L("end") - L("start")) > L("max"))				# 08/08/12 AM.
-  L("end") = L("start") + L("max");					# 08/08/12 AM.
+L.max = 255;	# *DELIVER*.				# FIX.	# 08/08/12 AM.
+L.start = pnvar(L.n,"$ostart");				# 08/08/12 AM.
+L.end = pnvar(L.n,"$oend");					# 08/08/12 AM.
+if ((L.end - L.start) > L.max)				# 08/08/12 AM.
+  L.end = L.start + L.max;					# 08/08/12 AM.
 
-if (L("end") < 0 || L("start") < 0)	# CHECKING	# 11/15/12 AM.
+if (L.end < 0 || L.start < 0)	# CHECKING	# 11/15/12 AM.
   return 0;										# 11/15/12 AM.
-if (L("end") < L("start")) return 0;	# CHECKING	# 11/15/12 AM.
+if (L.end < L.start) return 0;	# CHECKING	# 11/15/12 AM.
 
-return inputrange(L("start"),L("end"));				# 08/08/12 AM.
+return inputrange(L.start,L.end);				# 08/08/12 AM.
 }
 
 
@@ -1363,25 +1363,25 @@ return inputrange(L("start"),L("end"));				# 08/08/12 AM.
 ## NODETREETEXT(NEWERFORREFERENCE)
 ##############
 
-nodetreetextNEWERFORREFERENCE(L("n"))
+nodetreetextNEWERFORREFERENCE(L.n)
 {
-if (!L("n")) return 0;
+if (!L.n) return 0;
 
 # Some nodes get a text built for them.				# 02/27/13 AM.
-if (L("tt") = pnvar(L("n"),"text")) return L("tt");	# 02/27/13 AM.
+if (L.tt = pnvar(L.n,"text")) return L.tt;	# 02/27/13 AM.
 
 # LIMIT SIZE OF TEXT FETCHED FROM A NODE.	# FIX.	# 08/08/12 AM.
-L("max") = 255;	# *DELIVER*.				# FIX.	# 08/08/12 AM.
-L("start") = pnvar(L("n"),"$ostart");				# 08/08/12 AM.
-L("end") = pnvar(L("n"),"$oend");					# 08/08/12 AM.
-if ((L("end") - L("start")) > L("max"))				# 08/08/12 AM.
-  L("end") = L("start") + L("max");					# 08/08/12 AM.
+L.max = 255;	# *DELIVER*.				# FIX.	# 08/08/12 AM.
+L.start = pnvar(L.n,"$ostart");				# 08/08/12 AM.
+L.end = pnvar(L.n,"$oend");					# 08/08/12 AM.
+if ((L.end - L.start) > L.max)				# 08/08/12 AM.
+  L.end = L.start + L.max;					# 08/08/12 AM.
 
-if (L("end") < 0 || L("start") < 0)	# CHECKING	# 11/15/12 AM.
+if (L.end < 0 || L.start < 0)	# CHECKING	# 11/15/12 AM.
   return 0;										# 11/15/12 AM.
-if (L("end") < L("start")) return 0;	# CHECKING	# 11/15/12 AM.
+if (L.end < L.start) return 0;	# CHECKING	# 11/15/12 AM.
 
-return inputrange(L("start"),L("end"));				# 08/08/12 AM.
+return inputrange(L.start,L.end);				# 08/08/12 AM.
 }
 
 ##############
@@ -1392,17 +1392,17 @@ return inputrange(L("start"),L("end"));				# 08/08/12 AM.
 ##	Confidence may be associated with these.
 ##############
 
-nodetreetext(L("n"))
+nodetreetext(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-L("txt") = pnvar(L("n"),"text");	# Cleaned/corrected text.
+L.txt = pnvar(L.n,"text");	# Cleaned/corrected text.
 
-if (L("txt"))
-  return L("txt");
+if (L.txt)
+  return L.txt;
 
 #return pnvar(L("n"),"$treetext");	# As-is from parse tree.
-return prosify(L("n"),"text");	# 09/07/08 AM.
+return prosify(L.n,"text");	# 09/07/08 AM.
 }
 
 
@@ -1418,30 +1418,30 @@ return prosify(L("n"),"text");	# 09/07/08 AM.
 ##############
 
 nodestreetext(
-	L("s"),	# Start of range.
-	L("e")	# End of range
+	L.s,	# Start of range.
+	L.e	# End of range
 	)
 {
-if (!L("s"))
+if (!L.s)
   return 0;
-if (L("e"))
-  L("z") = pnnext(L("e"));
-L("n") = L("s");
-L("str") = 0;
-G("LEN") = 0;	# TRACK AND LIMIT COLLECTED LENGTH TO G("MAX").
-while (L("n") && L("n") != L("z"))
+if (L.e)
+  L.z = pnnext(L.e);
+L.n = L.s;
+L.str = 0;
+G.LEN = 0;	# TRACK AND LIMIT COLLECTED LENGTH TO G("MAX").
+while (L.n && L.n != L.z)
   {
-  L("str") = prosifyrec(
-	L("n"),		# Root node of subtree.
+  L.str = prosifyrec(
+	L.n,		# Root node of subtree.
 	"text",		# Name of user-supplied text field.
-	L("str"),	# The glommed string so far.
+	L.str,	# The glommed string so far.
 	1			# Flag if root or not.
 	);
 
-  if (G("LEN") >= G("MAX")) {G("LEN") = 0; return L("str"); }	# TRACK AND LIMIT.
-  L("n") = pnnext(L("n"));
+  if (G.LEN >= G.MAX) {G.LEN = 0; return L.str; }	# TRACK AND LIMIT.
+  L.n = pnnext(L.n);
   }
-return L("str");
+return L.str;
 }
 
 # The old nodestreetext.
@@ -1467,9 +1467,9 @@ return L("str");
 ##	traverse at that branched level.
 ##############
 
-phrasetreetext(L("root"))
+phrasetreetext(L.root)
 {
-return prosify(L("root"),"text");
+return prosify(L.root,"text");
 
 #if (!L("root"))
 #  return 0;
@@ -1500,37 +1500,37 @@ return prosify(L("root"),"text");
 ## NOTE:	Assuming no lone < and > signs.
 ##############
 
-strdetag(L("str"))
+strdetag(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
 
 # Build a new string.
-L("new") = 0;
+L.new = 0;
 
 # Traverse string one char at a time. OPT=inefficient in
 # NLP++ currently.
-L("len") = strlength(L("str"));
-L("ii") = 0;	# Current position in string.
-L("ch") = strpiece(L("str"),0,0);	# Lookahead char.
-L("outside") = 1;	# If outside of a tag.
-while (L("ch"))
+L.len = strlength(L.str);
+L.ii = 0;	# Current position in string.
+L.ch = strpiece(L.str,0,0);	# Lookahead char.
+L.outside = 1;	# If outside of a tag.
+while (L.ch)
   {
-  if (L("ch") == ">")
-    L("outside") = 1;
-  else if (L("ch") == "<")
-    L("outside") = 0;
- else if (!L("outside"))	# Inside a tag.
+  if (L.ch == ">")
+    L.outside = 1;
+  else if (L.ch == "<")
+    L.outside = 0;
+ else if (!L.outside)	# Inside a tag.
    ;	# Ignore chars inside tag.
  else # Outside a tag.
-    L("new") = L("new") + L("ch");
+    L.new = L.new + L.ch;
 
-  ++L("ii");	# Next char position.
-  if (L("ii") >= L("len"))
-    return L("new");
-  L("ch") = strpiece(L("str"),L("ii"),L("ii"));
+  ++L.ii;	# Next char position.
+  if (L.ii >= L.len)
+    return L.new;
+  L.ch = strpiece(L.str,L.ii,L.ii);
   }
-return L("new");
+return L.new;
 }
 
 ##############
@@ -1538,17 +1538,17 @@ return L("new");
 ## SUBJ: Fetch parse tree node's parent.
 ##############
 
-pnparent(L("n"))
+pnparent(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
 
 # Get first node in list.
-while (L("x") = pnprev(L("n")))
+while (L.x = pnprev(L.n))
   {
-  L("n") = L("x");
+  L.n = L.x;
   }
-return pnup(L("n"));
+return pnup(L.n);
 }
 
 ########
@@ -1560,29 +1560,29 @@ return pnup(L("n"));
 # TODO:	Irregular plurals.  radii, cherubim, etc.
 ########
 
-number(L("n"))
+number(L.n)
 {
-if (!L("n"))
+if (!L.n)
   {
   return 0;
   }
-if (pnvar(L("n"),"-s"))
+if (pnvar(L.n,"-s"))
   return "plural";
-L("num") = pnvar(L("n"),"number");
-if (L("num"))
-  return L("num");
+L.num = pnvar(L.n,"number");
+if (L.num)
+  return L.num;
 
-L("ntext") = nodetext(L("n"));
-if (!L("ntext"))
+L.ntext = nodetext(L.n);
+if (!L.ntext)
   {
   return 0;
   }
-L("stem") = pnvar(L("n"),"stem");
-if (!L("stem"))
-  L("stem") = nvstem(L("ntext"));
+L.stem = pnvar(L.n,"stem");
+if (!L.stem)
+  L.stem = nvstem(L.ntext);
 #"stem.txt" << "stem,text=" << L("stem") << "," << L("ntext") <<"\n";
-if (strendswith(L("ntext"),"s")
- && L("stem") != L("ntext") )
+if (strendswith(L.ntext,"s")
+ && L.stem != L.ntext )
   return "plural";
 return "singular";
 }
@@ -1596,28 +1596,28 @@ return "singular";
 # TODO:	Irregular plurals.  radii, cherubim, etc.
 ########
 
-singular(L("n"))
+singular(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-if (pnvar(L("n"),"-s"))
+if (pnvar(L.n,"-s"))
   return 0;
-L("pl") = pnvar(L("n"),"number");
-if (L("pl") == "singular")
+L.pl = pnvar(L.n,"number");
+if (L.pl == "singular")
   return 1;
-else if (L("pl") == "plural")
+else if (L.pl == "plural")
   return 0;
-if (pnvar(L("n"),"number") == "singular")
+if (pnvar(L.n,"number") == "singular")
   return 1;
 
-L("ntext") = nodetext(L("n"));
-if (!L("ntext"))
+L.ntext = nodetext(L.n);
+if (!L.ntext)
   return 0;
-L("stem") = pnvar(L("n"),"stem");
-if (!L("stem"))
-  L("stem") = nvstem(L("ntext"));
-if (strendswith(L("ntext"),"s")
- && L("stem") != L("ntext") )
+L.stem = pnvar(L.n,"stem");
+if (!L.stem)
+  L.stem = nvstem(L.ntext);
+if (strendswith(L.ntext,"s")
+ && L.stem != L.ntext )
   return 0;
 return 1;
 }
@@ -1632,23 +1632,23 @@ return 1;
 # TODO:	Irregular plurals.  radii, cherubim, etc.
 ########
 
-plural(L("n"))
+plural(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-if (pnvar(L("n"),"-s"))
+if (pnvar(L.n,"-s"))
   return 1;
-if (pnvar(L("n"),"number") == "plural")
+if (pnvar(L.n,"number") == "plural")
   return 1;
 
-L("ntext") = nodetext(L("n"));
-if (!L("ntext"))
+L.ntext = nodetext(L.n);
+if (!L.ntext)
   return 0;
-L("stem") = pnvar(L("n"),"stem");
-if (!L("stem"))
-  L("stem") = nvstem(L("ntext"));
-if (strendswith(L("ntext"),"s")
- && L("stem") != L("ntext") )
+L.stem = pnvar(L.n,"stem");
+if (!L.stem)
+  L.stem = nvstem(L.ntext);
+if (strendswith(L.ntext,"s")
+ && L.stem != L.ntext )
   return 1;
 return 0;
 }
@@ -1657,69 +1657,69 @@ return 0;
 # FUNC:	NUMBERV
 # SUBJ:	See if verb needs singular/plural noun.
 ########
-numberv(L("n"))
+numberv(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
 
-if (pnname(L("n")) == "_vg")
+if (pnname(L.n) == "_vg")
 	{
-	L("d") = down(L("n"));
-	if (pnname(L("d")) == "_modal")
+	L.d = down(L.n);
+	if (pnname(L.d) == "_modal")
 	  return "any";
-	L("t") = nodetext(L("d"));
-	if (pnname(L("d")) == "_have")
+	L.t = nodetext(L.d);
+	if (pnname(L.d) == "_have")
 		{
-		if (L("t") == "have")
+		if (L.t == "have")
 			return "plural";
-		else if (L("t") == "has")
+		else if (L.t == "has")
 			return "singular";
 		else
 			return "any";
  		}
-	if (pnname(L("d")) == "_be")
+	if (pnname(L.d) == "_be")
 		{
-		if (L("t") == "am")
+		if (L.t == "am")
 			return "singular";
-		if (L("t") == "are")
+		if (L.t == "are")
 			return "plural";
-		if (L("t") == "is")
+		if (L.t == "is")
 			return "singular";
-		if (L("t") == "was")
+		if (L.t == "was")
 			return "singular";
-		if (L("t") == "were")
+		if (L.t == "were")
 			return "plural";
 		}
-	if (pnname(L("d")) == "_being")
+	if (pnname(L.d) == "_being")
 		return "any";
 
-	L("n") = pnvar(L("n"),"verb node");
-	if (!L("n"))
+	L.n = pnvar(L.n,"verb node");
+	if (!L.n)
 	  return 0;
 	}
 
-if (vconjq(L("n"),"-s"))
+if (vconjq(L.n,"-s"))
 	return "singular";
-if (vconjq(L("n"),"inf"))
+if (vconjq(L.n,"inf"))
 	return "plural";
 
 		# Assume 3rd person noun previous.
-L("t") = nodetext(L("n"));
-"numv.txt" << L("t") << "\n";
-		if (L("t") == "am")
+L.t = nodetext(L.n);
+"numv.txt" << L.t << "\n";
+		if (L.t == "am")
 			return "singular";
-		if (L("t") == "are")
+		if (L.t == "are")
 			return "plural";
-		if (L("t") == "is")
+		if (L.t == "is")
 			return "singular";
-		if (L("t") == "was")
+		if (L.t == "was")
 			return "singular";
-		if (L("t") == "were")
+		if (L.t == "were")
 			return "plural";
 
-		if (L("t") == "have")
+		if (L.t == "have")
 			return "plural";
-		else if (L("t") == "has")
+		else if (L.t == "has")
 			return "singular";
 		else
 			return "any";
@@ -1735,78 +1735,78 @@ return "any";
 #	If no singular indicators, then end of noun phrase must be plural.
 ########
 
-numbersagree(L("start"),L("end"))
+numbersagree(L.start,L.end)
 {
-if (!L("start") || !L("end"))
+if (!L.start || !L.end)
   {
   "err.txt" << "numbersagree: " << phrasetext() << "\n";
-  "err.txt" << "   " << G("$passnum") << "," << G("$rulenum") << "\n";
+  "err.txt" << "   " << G.$passnum << "," << G.$rulenum << "\n";
   return 0;
   }
-if (L("start") == L("end"))
+if (L.start == L.end)
   {
-  L("need") = number(L("start"));
-  if (L("need"))
-    return L("need");
+  L.need = number(L.start);
+  if (L.need)
+    return L.need;
   return "any";	# Node agrees with itself.
   }
-L("last") = L("end");
-L("end") = pnnext(L("end"));
-L("n") = L("start");
-L("agree") = 1; # Agreement so far.
-L("need") = "any"; # Constraint to be satisfied.
-while (L("n") != L("end"))
+L.last = L.end;
+L.end = pnnext(L.end);
+L.n = L.start;
+L.agree = 1; # Agreement so far.
+L.need = "any"; # Constraint to be satisfied.
+while (L.n != L.end)
   {
-  L("nm") = pnname(L("n"));
-  L("number") = 0; # Reset.
-  if (L("nm") == "_noun" && L("n") != L("last"))
+  L.nm = pnname(L.n);
+  L.number = 0; # Reset.
+  if (L.nm == "_noun" && L.n != L.last)
     ; # IGNORE nonhead nouns.
-  else if (pnvar(L("n"),"number"))
+  else if (pnvar(L.n,"number"))
     {
-    L("number") = pnvar(L("n"),"number");
-    if (pnvar(L("n"),"mass-ok"))
-      L("mass-ok") = 1;
+    L.number = pnvar(L.n,"number");
+    if (pnvar(L.n,"mass-ok"))
+      L."mass-ok" = 1;
 	}
-  else if (pnvar(L("n"),"num"))
+  else if (pnvar(L.n,"num"))
     {
-	L("num") = pnvar(L("n"),"num");
-	if (L("num") == 1)
-	  L("number") = "singular";
+	L.num = pnvar(L.n,"num");
+	if (L.num == 1)
+	  L.number = "singular";
 	else
-	  L("number") = "plural";
-	L("mass-ok") = 0;
+	  L.number = "plural";
+	L."mass-ok" = 0;
 	}
 #  else if (pnvar(L("n"),"noun"))
 #    L("number") = number(L("n"));
-  else if (strisdigit(pnvar(L("n"),"$text"))) # 10/19/04 AM.
+  else if (strisdigit(pnvar(L.n,"$text"))) # 10/19/04 AM.
     {
-	L("nm") = num(pnvar(L("n"),"$text"));
-	if (L("nm") == 1)
-	  L("number") = "singular";
+	L.nm = num(pnvar(L.n,"$text"));
+	if (L.nm == 1)
+	  L.number = "singular";
 	else
-	  L("number") = "plural";
-	L("mass-ok") = 0;
+	  L.number = "plural";
+	L."mass-ok" = 0;
 	}
   # Should also check final alpha (ie as noun...) # 10/19/04 AM.
-  else if (L("n") == L("last"))
+  else if (L.n == L.last)
     {
-	L("number") = number(L("n"));
+	L.number = number(L.n);
 	}
 
-  if (L("number"))
+  if (L.number)
     {
-	if (L("need") == "any")
-	  L("need") = L("number");
-	else if (L("need") != L("number"))
+	if (L.need == "any")
+	  L.need = L.number;
+	else if (L.need != L.number)
 	  {
-	  if (!L("mass-ok") || !massnoun(L("n")))
+	  if (!L."mass-ok" || !massnoun(L.n))
 	    return 0;	# Disagreement.
 	  }
 	}
-  L("n") = pnnext(L("n"));
+  L.n = pnnext(L.n);
   }
-if (L("need"))
-  return L("need");
+if (L.need)
+  return L.need;
 return "any";	# Agreement.
 }
 
@@ -1815,18 +1815,18 @@ return "any";	# Agreement.
 # SUBJ:	True if node can be a mass noun.
 # RET:########
 
-massnoun(L("n"))
+massnoun(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-if (pnvar(L("n"),"mass"))
+if (pnvar(L.n,"mass"))
   return 1;
-L("t") = nodetext(L("n"));
-if (!L("t"))
+L.t = nodetext(L.n);
+if (!L.t)
   return 0;
-if (pnvar(L("n"),"noun") || pnvar(L("n"),"unknown"))
+if (pnvar(L.n,"noun") || pnvar(L.n,"unknown"))
   {
-  if (strendswith(L("t"),"ing"))
+  if (strendswith(L.t,"ing"))
     return 1;
   }
 return 0;
@@ -1837,12 +1837,12 @@ return 0;
 # SUBJ:	Check if node is nonliteral (should be NLP++ fn...).
 ########
 
-nonliteral(L("n"))
+nonliteral(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-L("nm") = pnname(L("n"));
-if (strpiece(L("nm"),0,0) == "_")
+L.nm = pnname(L.n);
+if (strpiece(L.nm,0,0) == "_")
   return 1;
 return 0;
 }
@@ -1853,14 +1853,14 @@ return 0;
 # NOTE:	Check if node is literal (should be NLP++ fn...).
 ########
 
-literal(L("n"))
+literal(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-L("name") = pnname(L("n"));
-if (strpiece(L("name"),0,0) != "_")
+L.name = pnname(L.n);
+if (strpiece(L.name,0,0) != "_")
   return 1;
-if (strlength(L("name")) == 1) # Name is the underscore char.
+if (strlength(L.name) == 1) # Name is the underscore char.
   return 1;
 return 0;
 }
@@ -1873,36 +1873,36 @@ return 0;
 #	Simple one-level traverse of children.
 #####
 
-prosifysimple(L("root"))
+prosifysimple(L.root)
 {
-if (!L("root"))
+if (!L.root)
   return 0;
-L("node") = pndown(L("root"));
-if (!L("node"))
-  return pnvar(L("root"),"$text");
+L.node = pndown(L.root);
+if (!L.node)
+  return pnvar(L.root,"$text");
 
 # Traverse nodes, sticking in spaces.
-L("noafter") = 0;
-L("str") = pnvar(L("node"),"$text");
-while (L("node") = pnnext(L("node")) )
+L.noafter = 0;
+L.str = pnvar(L.node,"$text");
+while (L.node = pnnext(L.node) )
   {
   # Need ispunct.
-  L("txt") = pnvar(L("node"),"$text");
-  if (L("txt") != "."
-   && L("txt") != ","
-   && L("txt") != "-"
-   && L("txt") != "'"
-   && !L("noafter")
+  L.txt = pnvar(L.node,"$text");
+  if (L.txt != "."
+   && L.txt != ","
+   && L.txt != "-"
+   && L.txt != "'"
+   && !L.noafter
    )
-    L("str") = L("str") + " ";  # Add space BEFORE current word.
-  if (L("txt") == "-"
-   || L("txt") == "'")
-    L("noafter") = 1;	# No space after, also.
+    L.str = L.str + " ";  # Add space BEFORE current word.
+  if (L.txt == "-"
+   || L.txt == "'")
+    L.noafter = 1;	# No space after, also.
   else
-    L("noafter") = 0;
-  L("str") = L("str") + pnvar(L("node"),"$text");
+    L.noafter = 0;
+  L.str = L.str + pnvar(L.node,"$text");
   }
-return L("str");
+return L.str;
 }
 
 ######
@@ -1919,15 +1919,15 @@ return L("str");
 #####
 
 prosify(
-	L("root"),	# Node whose text we're fetching.
-	L("field")	# Name of user-supplied text field on nodes.
+	L.root,	# Node whose text we're fetching.
+	L.field	# Name of user-supplied text field on nodes.
 	)
 {
-if (!L("root"))
+if (!L.root)
   return 0;
 
-G("LEN") = 0;	# TRACK AND LIMIT COLLECTED LENGTH TO G("MAX").
-return prosifyrec(L("root"),L("field"),0,1);
+G.LEN = 0;	# TRACK AND LIMIT COLLECTED LENGTH TO G("MAX").
+return prosifyrec(L.root,L.field,0,1);
 }
 
 ######
@@ -2000,138 +2000,138 @@ return prosifyrec(L("root"),L("field"),0,1);
 #}
 
 prosifyrec(
-	L("root"),
-	L("field"),	# Name of user-supplied text field.
-	L("str"),	# The glommed string so far.
-	L("flag")	# Flag if root or not.
+	L.root,
+	L.field,	# Name of user-supplied text field.
+	L.str,	# The glommed string so far.
+	L.flag	# Flag if root or not.
 	)
 {
-if (!L("root"))
-  return L("str");
+if (!L.root)
+  return L.str;
 
-if (L("field"))
+if (L.field)
   {
-  L("txt") = pnvar(L("root"),L("field"));
+  L.txt = pnvar(L.root,L.field);
   
-  if (L("str") && L("txt"))
+  if (L.str && L.txt)
     {
-	if (!pnvar(L("root"),"NOSP"))
+	if (!pnvar(L.root,"NOSP"))
 	  {
-	  ++G("LEN");
-	  L("str") = L("str") + " ";
-	  if (G("LEN") >= G("MAX")) return L("str");	# TRACK AND LIMIT.
+	  ++G.LEN;
+	  L.str = L.str + " ";
+	  if (G.LEN >= G.MAX) return L.str;	# TRACK AND LIMIT.
 	  }
 	# NOSP is true or we've already added its space char.
 
-	L("len") = strlength(L("txt"));	# TRACK AND LIMIT.
-	L("tot") = G("LEN") + L("len");	# TRACK AND LIMIT.
+	L.len = strlength(L.txt);	# TRACK AND LIMIT.
+	L.tot = G.LEN + L.len;	# TRACK AND LIMIT.
 
 #	if (pnvar(L("root"),"NOSP"))
 #	  {
 #      L("str") = L("str") + L("txt");	# When life was a little simpler.
-	  if (L("tot") < G("MAX"))	# TRACK AND LIMIT.
+	  if (L.tot < G.MAX)	# TRACK AND LIMIT.
 	    {
-        L("str") = L("str") + L("txt");
-		G("LEN") = L("tot");	# TRACK AND LIMIT.
+        L.str = L.str + L.txt;
+		G.LEN = L.tot;	# TRACK AND LIMIT.
 		}
-	  else if (L("tot") > G("MAX"))	# TRACK AND LIMIT.
+	  else if (L.tot > G.MAX)	# TRACK AND LIMIT.
 	    {
-		L("del") = G("MAX") - G("LEN");
-		if (L("del") > 0)	# A 0 end of -1 would take the whole text.
+		L.del = G.MAX - G.LEN;
+		if (L.del > 0)	# A 0 end of -1 would take the whole text.
 		  {
-		  L("xx") = strpiece(L("txt"),0,L("del")-1);
-		  L("str") = L("str") + L("xx");
+		  L.xx = strpiece(L.txt,0,L.del-1);
+		  L.str = L.str + L.xx;
 		  }
-		G("LEN") = G("MAX");	# TRACK AND LIMIT.
-		return L("str");
+		G.LEN = G.MAX;	# TRACK AND LIMIT.
+		return L.str;
 		}
 	  else	# Exactly equal max length.
 	    {
-        L("str") = L("str") + L("txt");
-		G("LEN") = G("MAX");	# TRACK AND LIMIT.
-		return L("str");
+        L.str = L.str + L.txt;
+		G.LEN = G.MAX;	# TRACK AND LIMIT.
+		return L.str;
 		}
 #	  }
 
 	} # END   if (L("str") && L("txt"))
-  else if (L("txt"))
-    L("str") = L("txt");
+  else if (L.txt)
+    L.str = L.txt;
 
-  if (L("txt") && L("flag"))
-    return L("str");	# Done!
+  if (L.txt && L.flag)
+    return L.str;	# Done!
   } # END if L("field")
 
 # TRACK AND LIMIT. Presumably there are limits on node name length & token length.
-L("nm") = pnname(L("root"));
+L.nm = pnname(L.root);
 # NLP++: Need strispunct.
 # If literal vs nonliteral.
-L("ch") = strpiece(L("nm"),0,0);
-if (L("txt"))	# Done with current node.
+L.ch = strpiece(L.nm,0,0);
+if (L.txt)	# Done with current node.
   ;
-else if (L("ch") != "_" || L("nm") == "_")  # Literal. Alpha, num, punct, etc.
+else if (L.ch != "_" || L.nm == "_")  # Literal. Alpha, num, punct, etc.
   {
   # Above, lone underscore is a punctuation, not a nonliteral.
 
-  if (L("str") && !pnvar(L("root"),"NOSP"))
+  if (L.str && !pnvar(L.root,"NOSP"))
 	  {
-	  ++G("LEN");
-	  L("str") = L("str") + " ";
-	  if (G("LEN") >= G("MAX")) return L("str");	# TRACK AND LIMIT.
+	  ++G.LEN;
+	  L.str = L.str + " ";
+	  if (G.LEN >= G.MAX) return L.str;	# TRACK AND LIMIT.
 	  }
   # NOSP is true or we've already added its space char. Or we had no str.
 
-  L("len") = strlength(L("nm"));	# TRACK AND LIMIT.
-  L("tot") = G("LEN") + L("len");	# TRACK AND LIMIT.
+  L.len = strlength(L.nm);	# TRACK AND LIMIT.
+  L.tot = G.LEN + L.len;	# TRACK AND LIMIT.
 
   # Flag if whitespace literal.
-  if (L("ch") == " " || L("ch") == "\t" || L("ch") == "\n") ++L("WHITE");
+  if (L.ch == " " || L.ch == "\t" || L.ch == "\n") ++L.WHITE;
 
-  if (!L("str"))
+  if (!L.str)
     {
-	if (L("tot") < G("MAX"))
+	if (L.tot < G.MAX)
 	  {
-      L("str") = L("nm");
-	  G("LEN") = L("tot");
+      L.str = L.nm;
+	  G.LEN = L.tot;
 	  }
-	else if (L("tot") > G("MAX"))	# HUGE TOKEN!
+	else if (L.tot > G.MAX)	# HUGE TOKEN!
 	  {
-		L("del") = G("MAX") - G("LEN");
-		if (L("del") > 0)	# A 0 end of -1 would take the whole token.
-		  L("str") = strpiece(L("nm"),0,L("del")-1);
-		G("LEN") = G("MAX");	# TRACK AND LIMIT.
-		return L("str");
+		L.del = G.MAX - G.LEN;
+		if (L.del > 0)	# A 0 end of -1 would take the whole token.
+		  L.str = strpiece(L.nm,0,L.del-1);
+		G.LEN = G.MAX;	# TRACK AND LIMIT.
+		return L.str;
 	  }
 	else # Exactly equal G("MAX").
 	  {
-        L("str") = L("nm");
-		G("LEN") = G("MAX");	# TRACK AND LIMIT.
-		return L("str");
+        L.str = L.nm;
+		G.LEN = G.MAX;	# TRACK AND LIMIT.
+		return L.str;
 	  }
 	}
-  else if (pnvar(L("root"),"NOSP") || !L("WHITE"))
+  else if (pnvar(L.root,"NOSP") || !L.WHITE)
     {
 #    L("str") = L("str") + L("nm");
-	  if (L("tot") < G("MAX"))	# TRACK AND LIMIT.
+	  if (L.tot < G.MAX)	# TRACK AND LIMIT.
 	    {
-        L("str") = L("str") + L("nm");
-		G("LEN") = L("tot");	# TRACK AND LIMIT.
+        L.str = L.str + L.nm;
+		G.LEN = L.tot;	# TRACK AND LIMIT.
 		}
-	  else if (L("tot") > G("MAX"))	# TRACK AND LIMIT.
+	  else if (L.tot > G.MAX)	# TRACK AND LIMIT.
 	    {
-		L("del") = G("MAX") - G("LEN");
-		if (L("del") > 0)	# FIX.	# 10/12/11 AM.
+		L.del = G.MAX - G.LEN;
+		if (L.del > 0)	# FIX.	# 10/12/11 AM.
 		  {
-		  L("xx") = strpiece(L("nm"),0,L("del")-1);
-		  L("str") = L("str") + L("xx");
+		  L.xx = strpiece(L.nm,0,L.del-1);
+		  L.str = L.str + L.xx;
 		  }
-		G("LEN") = G("MAX");	# TRACK AND LIMIT.
-		return L("str");
+		G.LEN = G.MAX;	# TRACK AND LIMIT.
+		return L.str;
 		}
 	  else	# Exactly equal max length.
 	    {
-        L("str") = L("str") + L("nm");
-		G("LEN") = G("MAX");	# TRACK AND LIMIT.
-		return L("str");
+        L.str = L.str + L.nm;
+		G.LEN = G.MAX;	# TRACK AND LIMIT.
+		return L.str;
 		}
 	} # END of NOSP or !WHITE
 
@@ -2147,17 +2147,17 @@ else if (L("ch") != "_" || L("nm") == "_")  # Literal. Alpha, num, punct, etc.
 
 else	# Nonliteral.
   # Handle my subtree.
-  L("str") = prosifyrec(pndown(L("root")),L("field"),L("str"),0);
+  L.str = prosifyrec(pndown(L.root),L.field,L.str,0);
 
-if (pnprev(L("root")))
-  return L("str");
+if (pnprev(L.root))
+  return L.str;
 
 # First in a list, handle the list.
-if (L("flag"))
-  return L("str");
-while (L("root") = pnnext(L("root")))
-  L("str") = prosifyrec(L("root"),L("field"),L("str"),1);
-return L("str");
+if (L.flag)
+  return L.str;
+while (L.root = pnnext(L.root))
+  L.str = prosifyrec(L.root,L.field,L.str,1);
+return L.str;
 }
 
 ######
@@ -2168,31 +2168,31 @@ return L("str");
 # TODO: Handle ambiguous verb conjugations.
 #####
 
-samevconj(L("v1"),L("v2"))
+samevconj(L.v1,L.v2)
 {
-if (!L("v1") || !L("v2"))
+if (!L.v1 || !L.v2)
   return 0;
 #"samevc.txt" << pnvar(L("v1"),"$text")
 #	<< "," << pnvar(L("v2"),"$text") << "\n";
-L("vc1") = vconj(L("v1"));
-L("vc2") = vconj(L("v2"));
+L.vc1 = vconj(L.v1);
+L.vc2 = vconj(L.v2);
 #"samevc.txt" << L("vc1") << L("vc2") << "\n";
-if (L("vc1") == L("vc2"))
-  return L("vc1");
+if (L.vc1 == L.vc2)
+  return L.vc1;
 
 # For ambiguous cases...
 # Todo: Doesn't necessarily work if BOTH are ambig.
-if (vconjq(L("v1"),L("vc2")))
-  return L("vc2");
-if (vconjq(L("v2"),L("vc1")))
-  return L("vc1");
+if (vconjq(L.v1,L.vc2))
+  return L.vc2;
+if (vconjq(L.v2,L.vc1))
+  return L.vc1;
 
 # Now check out -edn -ed -en.
-if (L("vc1") != "-edn" && L("vc2") != "-edn")
+if (L.vc1 != "-edn" && L.vc2 != "-edn")
   return 0;
-if (L("vc1") == "-en" || L("vc2") == "-en")
+if (L.vc1 == "-en" || L.vc2 == "-en")
   return "-en";
-if (L("vc1") == "-ed" || L("vc2") == "-ed")
+if (L.vc1 == "-ed" || L.vc2 == "-ed")
   return "-ed";
 return 0;	# Error.
 }
@@ -2204,17 +2204,17 @@ return 0;	# Error.
 # RET:	1 if true, else 0.
 #####
 
-isnewsentence(L("node"))
+isnewsentence(L.node)
 {
-if (!L("node"))
+if (!L.node)
   return 0;
-L("prev") = pnprev(L("node"));
-if (!L("prev"))
+L.prev = pnprev(L.node);
+if (!L.prev)
   return 1;
-L("name") = pnname(L("prev"));
-if (L("name") == "_qEOS"
- || L("name") == "_dbldash"
- || L("name") == "\"")
+L.name = pnname(L.prev);
+if (L.name == "_qEOS"
+ || L.name == "_dbldash"
+ || L.name == "\"")
   return 1;  # Tentatively...
 return 0;
 }
@@ -2227,19 +2227,19 @@ return 0;
 # EG:	John, bitten by lice, is mad...
 ######
 
-elliptedpassive(L("clause"))
+elliptedpassive(L.clause)
 {
-if (!L("clause"))
+if (!L.clause)
   return 0;
-L("vg") = pnvar(L("clause"),"vg node");
-if (!L("vg"))
+L.vg = pnvar(L.clause,"vg node");
+if (!L.vg)
   return 0;
-if (pnvar(L("clause"),"voice") != "passive")
+if (pnvar(L.clause,"voice") != "passive")
   return 0;
-L("v") = pnvar(L("vg"),"first verb");
-if (!L("v"))
+L.v = pnvar(L.vg,"first verb");
+if (!L.v)
   return 0;
-if (pnvar(L("v"),"mypos") != "VBN")
+if (pnvar(L.v,"mypos") != "VBN")
   return 0;
 return 1;
 }
@@ -2251,21 +2251,21 @@ return 1;
 # RET:	1 if true, else 0.
 # EG:	John, biting nails, is mad...
 ######
-elliptedactive(L("clause"))
+elliptedactive(L.clause)
 {
-if (!L("clause"))
+if (!L.clause)
   return 0;
-L("vg") = pnvar(L("clause"),"vg node");
-if (!L("vg"))
+L.vg = pnvar(L.clause,"vg node");
+if (!L.vg)
   return 0;
-if (pnvar(L("clause"),"voice") != "active")
+if (pnvar(L.clause,"voice") != "active")
   return 0;
-L("v") = pnvar(L("vg"),"first verb");
-if (!L("v"))
+L.v = pnvar(L.vg,"first verb");
+if (!L.v)
   return 0;
-if (pnvar(L("v"),"mypos") == "VBG")
+if (pnvar(L.v,"mypos") == "VBG")
   return 1;
-if (vconjq(L("v"),"-ing"))
+if (vconjq(L.v,"-ing"))
   return 1;
 return 0;
 }
@@ -2277,20 +2277,20 @@ return 0;
 # RET:	first node found.
 ######
 
-pnnameinrange(L("name"),L("start"),L("end"))
+pnnameinrange(L.name,L.start,L.end)
 {
-if (!L("name") || !L("start"))
+if (!L.name || !L.start)
   return 0;
-if (L("end"))
-  L("end") = pnnext(L("end"));
-L("node") = L("start");
-while (L("node"))
+if (L.end)
+  L.end = pnnext(L.end);
+L.node = L.start;
+while (L.node)
   {
-  if (pnname(L("node")) == "_advl")
-    return L("node");
-  if (L("node") == L("end"))
+  if (pnname(L.node) == "_advl")
+    return L.node;
+  if (L.node == L.end)
     return 0;
-  L("node") = pnnext(L("node"));
+  L.node = pnnext(L.node);
   }
 }
 
@@ -2300,21 +2300,21 @@ while (L("node"))
 # RET:	First value found.
 ######
 
-attrinrange(L("name"),L("start"),L("end"))
+attrinrange(L.name,L.start,L.end)
 {
-if (!L("name") || !L("start"))
+if (!L.name || !L.start)
   return 0;
-if (L("end"))
-  L("end") = pnnext(L("end"));
-L("node") = L("start");
-while (L("node"))
+if (L.end)
+  L.end = pnnext(L.end);
+L.node = L.start;
+while (L.node)
   {
-  L("val") = pnvar(L("node"),L("name"));
-  if (L("val"))
-    return L("val");
-  if (L("node") == L("end"))
+  L.val = pnvar(L.node,L.name);
+  if (L.val)
+    return L.val;
+  if (L.node == L.end)
     return 0;
-  L("node") = pnnext(L("node"));
+  L.node = pnnext(L.node);
   }
 }
 
@@ -2323,19 +2323,19 @@ while (L("node"))
 # SUBJ: Replace value in range of nodes.
 # CR:	02/18/05 AM.
 ######
-pnreplacevalrange(L("var"),L("val"),L("start"),L("end"))
+pnreplacevalrange(L.var,L.val,L.start,L.end)
 {
-if (!L("var") || !L("start"))
+if (!L.var || !L.start)
   return;
-if (L("end"))
-  L("end") = pnnext(L("end"));
-L("node") = L("start");
-while (L("node"))
+if (L.end)
+  L.end = pnnext(L.end);
+L.node = L.start;
+while (L.node)
   {
-  if (L("node") == L("end"))
+  if (L.node == L.end)
     return;
-  pnreplaceval(L("node"),L("var"),L("val"));
-  L("node") = pnnext(L("node"));
+  pnreplaceval(L.node,L.var,L.val);
+  L.node = pnnext(L.node);
   }
 }
 
@@ -2344,27 +2344,27 @@ while (L("node"))
 # SUBJ: See if tenses of 2 verbs agree.
 # NOTE:
 ######
-vvagree(L("n1"),L("n2"))
+vvagree(L.n1,L.n2)
 {
-if (!L("n1") || !L("n2"))
+if (!L.n1 || !L.n2)
   fail();
 
-L("nm1") = pnname(L("n1"));
-L("nm2") = pnname(L("n2"));
-if (L("nm1") == "_vg" && L("nm2") == "_vg")
-  return vgvgagree(L("vg1"),L("vg2"));
+L.nm1 = pnname(L.n1);
+L.nm2 = pnname(L.n2);
+if (L.nm1 == "_vg" && L.nm2 == "_vg")
+  return vgvgagree(L.vg1,L.vg2);
 
-if (L("nm1") == "_vg")
-  L("v1") = pnvar(L("n1"),"first verb");
+if (L.nm1 == "_vg")
+  L.v1 = pnvar(L.n1,"first verb");
 else
-  L("v1") = L("n1");
+  L.v1 = L.n1;
 
-if (L("nm2") == "_vg")
-  L("v2") = pnvar(L("n2"),"first verb");
+if (L.nm2 == "_vg")
+  L.v2 = pnvar(L.n2,"first verb");
 else
-  L("v2") = L("n2");
+  L.v2 = L.n2;
 
-return verbverbagree(L("v1"),L("v2"));
+return verbverbagree(L.v1,L.v2);
 }
 
 
@@ -2373,58 +2373,58 @@ return verbverbagree(L("v1"),L("v2"));
 # SUBJ: See if tenses of 2 vgs agree.
 # CR:	04/15/05 AM.
 ######
-vgvgagree(L("vg1"),L("vg2"))
+vgvgagree(L.vg1,L.vg2)
 {
-if (!L("vg1") || !L("vg2"))
+if (!L.vg1 || !L.vg2)
   return 0;
-L("first1") = pnvar(L("vg1"),"first verb");
-L("first2") = pnvar(L("vg2"),"first verb");
+L.first1 = pnvar(L.vg1,"first verb");
+L.first2 = pnvar(L.vg2,"first verb");
 
-return verbverbagree(L("first1"),L("first2"));
+return verbverbagree(L.first1,L.first2);
 }
 
 ######
 # FN:  VERBVERBAGREE
 # SUBJ: See if tenses of 2 verbs agree.
 ######
-verbverbagree(L("first1"),L("first2"))
+verbverbagree(L.first1,L.first2)
 {
-if (!L("first1") || !L("first2"))
+if (!L.first1 || !L.first2)
   return 0;
-L("vc1") = vconj(L("first1"));
-L("vc2") = vconj(L("first2"));
+L.vc1 = vconj(L.first1);
+L.vc2 = vconj(L.first2);
 #"vgvg.txt" << pnvar(L("first1"),"$text") << "," << pnvar(L("first2"),"$text") << "\n";
 #"vgvg.txt" << L("vc1") << "," << L("vc2") << "\n";
-if (L("vc1") == L("vc2"))
+if (L.vc1 == L.vc2)
   return 1;
-if (pnvar(L("first1"),"inf")
- && pnvar(L("first2"),"inf"))
+if (pnvar(L.first1,"inf")
+ && pnvar(L.first2,"inf"))
   return 1;
-if (pnvar(L("first1"),"-s")
- && pnvar(L("first2"),"-s"))
+if (pnvar(L.first1,"-s")
+ && pnvar(L.first2,"-s"))
   return 1;
-if (pnvar(L("first1"),"-ing")
- && pnvar(L("first2"),"-ing"))
+if (pnvar(L.first1,"-ing")
+ && pnvar(L.first2,"-ing"))
   return 1;
-if (pnvar(L("first1"),"-ed")
- && pnvar(L("first2"),"-ed"))
+if (pnvar(L.first1,"-ed")
+ && pnvar(L.first2,"-ed"))
   return 1;
-if (pnvar(L("first1"),"-en")
- && pnvar(L("first2"),"-en"))
+if (pnvar(L.first1,"-en")
+ && pnvar(L.first2,"-en"))
   return 1;
 # Check compatibles.
 # Check ambiguous.
-if (pnvar(L("first1"),"-edn"))
+if (pnvar(L.first1,"-edn"))
   {
-  if (pnvar(L("first2"),"-edn")
-   || pnvar(L("first2"),"-en")
-   || pnvar(L("first2"),"-ed") )
+  if (pnvar(L.first2,"-edn")
+   || pnvar(L.first2,"-en")
+   || pnvar(L.first2,"-ed") )
    return 1;
   }
-if (pnvar(L("first2"),"-edn"))
+if (pnvar(L.first2,"-edn"))
   {
-  if (pnvar(L("first1"),"-en")
-   || pnvar(L("first1"),"-ed") )
+  if (pnvar(L.first1,"-en")
+   || pnvar(L.first1,"-ed") )
    return 1;
   }
 
@@ -2438,23 +2438,23 @@ return 0;
 # NOTE:	For adding multiple values to a variable.
 ########
 pnaddstr(
-	L("node"),	# Node we are adding info to.
-	L("field"),
-	L("str")
+	L.node,	# Node we are adding info to.
+	L.field,
+	L.str
 	)
 {
-if (!L("node") || !L("field") || !L("str"))
+if (!L.node || !L.field || !L.str)
   return;
-L("vals") = pnvar(L("node"),L("field"));
-if (!L("vals"))
-  L("len") = 0;
+L.vals = pnvar(L.node,L.field);
+if (!L.vals)
+  L.len = 0;
 else
-  L("len") = arraylength(L("vals"));
+  L.len = arraylength(L.vals);
 
 # Can't directly append a new value onto node.
 # Need something like pnaddval(L("node"),L("field"),L("str")).
-L("vals")[L("len")] = L("str");
-pnreplaceval(L("node"),L("field"),L("vals"));
+L.vals[L.len] = L.str;
+pnreplaceval(L.node,L.field,L.vals);
 }
 
 
@@ -2463,35 +2463,35 @@ pnreplaceval(L("node"),L("field"),L("vals"));
 # SUBJ:   Compute a date string.
 ########
 
-getdate(L("n"))
+getdate(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-L("yr") = pnvar(L("n"),"yr");
-L("dy") = pnvar(L("n"),"dy");
-L("mo") = pnvar(L("n"),"mo");
-if (!L("yr") && !L("mo"))
+L.yr = pnvar(L.n,"yr");
+L.dy = pnvar(L.n,"dy");
+L.mo = pnvar(L.n,"mo");
+if (!L.yr && !L.mo)
   return 0;
 
-if (!L("yr"))
+if (!L.yr)
   {
-  if (L("mo") == 11 || L("mo") == 12)
-    L("yr") = 2004;
+  if (L.mo == 11 || L.mo == 12)
+    L.yr = 2004;
   else
-    L("yr") = 2005;
+    L.yr = 2005;
   }
 
-if (!L("mo"))
-  return str(L("yr")) + "-00-00";
+if (!L.mo)
+  return str(L.yr) + "-00-00";
 
-if (L("mo") < 10)
-  L("mo") = "0" + str(L("mo"));
-if (L("dy") < 10)
-  L("dy") = "0" + str(L("dy"));
+if (L.mo < 10)
+  L.mo = "0" + str(L.mo);
+if (L.dy < 10)
+  L.dy = "0" + str(L.dy);
 
-return str(L("yr")) + "-"
-  	+ str(L("mo")) + "-"
-	+ str(L("dy"));
+return str(L.yr) + "-"
+  	+ str(L.mo) + "-"
+	+ str(L.dy);
 }
 
 ########
@@ -2500,16 +2500,16 @@ return str(L("yr")) + "-"
 # NOTE:	  NLP++ stem() sucks, should do more of the below.
 ########
 
-nvstem(L("txt"))
+nvstem(L.txt)
 {
-if (!L("txt"))
+if (!L.txt)
   return 0;
-L("lc") = strtolower(L("txt"));
+L.lc = strtolower(L.txt);
 # Can do more accurate if it's a known word.
-if (spellword(L("lc")))
-  return nvstemknown(L("lc"));
+if (spellword(L.lc))
+  return nvstemknown(L.lc);
 else
-  return nvstemunk(L("lc"));
+  return nvstemunk(L.lc);
 }
 
 ########
@@ -2518,22 +2518,22 @@ else
 # NOTE:	  NLP++ stem() sucks, should do more of the below.
 ########
 
-nvsuff(L("txt"))
+nvsuff(L.txt)
 {
-if (!L("txt"))
-  return L("txt");
-L("lc") = strtolower(L("txt"));
-L("stem") = nvstem(L("txt"));
-if (L("stem") == L("lc"))
+if (!L.txt)
+  return L.txt;
+L.lc = strtolower(L.txt);
+L.stem = nvstem(L.txt);
+if (L.stem == L.lc)
   return "inf";
 # Got some kind of stemming.
-if (strendswith(L("lc"),"s"))
+if (strendswith(L.lc,"s"))
   return "-s";
-if (strendswith(L("lc"),"d"))
+if (strendswith(L.lc,"d"))
   return "-edn";
-if (strendswith(L("lc"),"g"))
+if (strendswith(L.lc,"g"))
   return "-ing";
-if (strendswith(L("lc"),"n"))
+if (strendswith(L.lc,"n"))
   return "-en";
 }
 
@@ -2543,15 +2543,15 @@ if (strendswith(L("lc"),"n"))
 # NOTE:	NOT HANDLING IRREGULAR VERBS.
 ########
 
-nvstemknown(L("lc"))
+nvstemknown(L.lc)
 {
-if (!L("lc"))
+if (!L.lc)
   return 0;
 
 # EXCEPTIONS HERE.
 # (They should be in the kb, etc.)
-if (L("lc") == "ironed"
- || L("lc") == "ironing")
+if (L.lc == "ironed"
+ || L.lc == "ironing")
   return "iron";
 
 # Look for EXTENSIONS in dictionary.
@@ -2569,130 +2569,130 @@ if (L("lc") == "ironed"
 # Check doubled letters...
 
 # -ss
-if (strendswith(L("lc"),"ss"))
-  return L("lc");
+if (strendswith(L.lc,"ss"))
+  return L.lc;
 
 
-L("len") = strlength(L("lc"));
-if (L("len") <= 3)
-  return L("lc");	# As is.
+L.len = strlength(L.lc);
+if (L.len <= 3)
+  return L.lc;	# As is.
 
-if (L("len") > 4)
+if (L.len > 4)
   {
   # -ies => -y
   # -ied => -y
-  if (strendswith(L("lc"),"ies")
-   || strendswith(L("lc"),"ied"))
+  if (strendswith(L.lc,"ies")
+   || strendswith(L.lc,"ied"))
     {
 	# Try lopping off the s.
-	L("x") = strpiece(L("lc"),0,L("len")-2);
-	if (spellword(L("x")))
-	  return L("x");
+	L.x = strpiece(L.lc,0,L.len-2);
+	if (spellword(L.x))
+	  return L.x;
 
 	# Lop off ies, add y.
-	L("x") = strpiece(L("lc"),0,L("len")-4) + "y";
-	if (spellword(L("x")))
-	  return L("x");
+	L.x = strpiece(L.lc,0,L.len-4) + "y";
+	if (spellword(L.x))
+	  return L.x;
 
 	# Lop off es. (-ies => -i)
-	L("x") = strpiece(L("lc"),0,L("len")-3);
-	if (spellword(L("x")))
-	  return L("x");
+	L.x = strpiece(L.lc,0,L.len-3);
+	if (spellword(L.x))
+	  return L.x;
 
 	# Nothing worked. Return as is.
-	return L("lc");
+	return L.lc;
 	}
 
   # -ing =>
   # -ing => -e
   # doubled
-  if (strendswith(L("lc"),"ing"))
+  if (strendswith(L.lc,"ing"))
     {
-	L("x") = strpiece(L("lc"),0,L("len")-4);
+	L.x = strpiece(L.lc,0,L.len-4);
 
 	# Check doubling.
-	if (strpiece(L("lc"),L("len")-4,L("len")-4)  ==
-	    strpiece(L("lc"),L("len")-5,L("len")-5) )
+	if (strpiece(L.lc,L.len-4,L.len-4)  ==
+	    strpiece(L.lc,L.len-5,L.len-5) )
 	  {
 	  # Check as is.
-	  if (spellword(L("x")))
-	    return L("x");
+	  if (spellword(L.x))
+	    return L.x;
 
 	  # Remove doubling.
-	  L("y") = strpiece(L("x"),0,L("len")-5);
-	  if (spellword(L("y")))
-	    return L("y");
+	  L.y = strpiece(L.x,0,L.len-5);
+	  if (spellword(L.y))
+	    return L.y;
 
-	  return L("lc");
+	  return L.lc;
 	  }
 
 	# Check -ing => -e
-	L("y") = L("x") + "e";
-	if (spellword(L("y")))
-	  return L("y");
+	L.y = L.x + "e";
+	if (spellword(L.y))
+	  return L.y;
 
 	# -ing => 0
-	if (spellword(L("x")))
-	  return L("x");
+	if (spellword(L.x))
+	  return L.x;
 
 	# Nothing worked, return as is.
-	return L("lc");
+	return L.lc;
 	}
 
   # -es  => -e
   # -es  => 0
-  if (strendswith(L("lc"),"es"))
+  if (strendswith(L.lc,"es"))
     {
-	L("x") = strpiece(L("lc"),0,L("len")-3);
+	L.x = strpiece(L.lc,0,L.len-3);
 	
-	L("y") = L("x") + "e";
-	if (spellword(L("y")))
-	  return L("y");
+	L.y = L.x + "e";
+	if (spellword(L.y))
+	  return L.y;
 
-	if (spellword(L("x")))
-	  return L("x");
+	if (spellword(L.x))
+	  return L.x;
 
-	return L("lc");
+	return L.lc;
 	}
 
   # -ed => -e
   # doubled
   # -ed =>
-  if (strendswith(L("lc"),"ed"))
+  if (strendswith(L.lc,"ed"))
     {
-	L("x") = strpiece(L("lc"),0,L("len")-3);
+	L.x = strpiece(L.lc,0,L.len-3);
 
 	# Check doubling.
-	if (strpiece(L("x"),L("len")-3,L("len")-3) ==
-	    strpiece(L("x"),L("len")-4,L("len")-4))
+	if (strpiece(L.x,L.len-3,L.len-3) ==
+	    strpiece(L.x,L.len-4,L.len-4))
 	  {
-	  L("y") = strpiece(L("x"),0,L("len")-4);
-	  if (spellword(L("y")))
-	    return L("y");
+	  L.y = strpiece(L.x,0,L.len-4);
+	  if (spellword(L.y))
+	    return L.y;
 	  }
 
 	# Add an e.
-	L("y") = L("x") + "e";
-	if (spellword(L("y")))
-	  return L("y");
+	L.y = L.x + "e";
+	if (spellword(L.y))
+	  return L.y;
 
-	if (spellword(L("x")))
-	  return L("x");
+	if (spellword(L.x))
+	  return L.x;
 
-	return L("lc");
+	return L.lc;
 	}
 
   }
 
 # -s   =>
-if (strendswith(L("lc"),"s"))
+if (strendswith(L.lc,"s"))
   {
-  L("x") = strpiece(L("lc"),0,L("len")-2);
-  if (spellword(L("x")))
-    return L("x");
+  L.x = strpiece(L.lc,0,L.len-2);
+  if (spellword(L.x))
+    return L.x;
   }
 
-return L("lc");
+return L.lc;
 }
 
 ########
@@ -2700,37 +2700,37 @@ return L("lc");
 # SUBJ:   Compute possible stem for unknown word.
 ########
 
-nvstemunk(L("lc"))
+nvstemunk(L.lc)
 {
-if (!L("lc"))
+if (!L.lc)
   return 0;
 
 # The spelling list lacks newer words that the dictionary has, so
 # look for the root of a regular form there (websites, emailed).
-L("len") = strlength(L("lc"));
-if (L("len") > 3 && strendswith(L("lc"),"s") && !strendswith(L("lc"),"ss"))
+L.len = strlength(L.lc);
+if (L.len > 3 && strendswith(L.lc,"s") && !strendswith(L.lc,"ss"))
   {
-  L("x") = strpiece(L("lc"),0,L("len")-2);	# websites
-  if (dictfindword(L("x")))
-    return L("x");
-  L("x") = strpiece(L("lc"),0,L("len")-3);	# smartwatches
-  if (strendswith(L("lc"),"es") && dictfindword(L("x")))
-    return L("x");
+  L.x = strpiece(L.lc,0,L.len-2);	# websites
+  if (dictfindword(L.x))
+    return L.x;
+  L.x = strpiece(L.lc,0,L.len-3);	# smartwatches
+  if (strendswith(L.lc,"es") && dictfindword(L.x))
+    return L.x;
   }
-L("n") = 0;
-if (L("len") > 5 && strendswith(L("lc"),"ed"))
-  L("n") = 2;
-else if (L("len") > 6 && strendswith(L("lc"),"ing"))
-  L("n") = 3;
-if (L("n"))
+L.n = 0;
+if (L.len > 5 && strendswith(L.lc,"ed"))
+  L.n = 2;
+else if (L.len > 6 && strendswith(L.lc,"ing"))
+  L.n = 3;
+if (L.n)
   {
-  L("x") = strpiece(L("lc"),0,L("len")-L("n")-1);	# emailed
-  if (dictfindword(L("x")))
-    return L("x");
-  L("y") = strpiece(L("x"),0,strlength(L("x"))-2);	# blogged
-  if (strendswith(L("x"),strpiece(L("y"),strlength(L("y"))-1,strlength(L("y"))-1))
-   && dictfindword(L("y")))
-    return L("y");
+  L.x = strpiece(L.lc,0,L.len-L.n-1);	# emailed
+  if (dictfindword(L.x))
+    return L.x;
+  L.y = strpiece(L.x,0,strlength(L.x)-2);	# blogged
+  if (strendswith(L.x,strpiece(L.y,strlength(L.y)-1,strlength(L.y)-1))
+   && dictfindword(L.y))
+    return L.y;
   }
 
 # Look for suffixes.
@@ -2754,19 +2754,19 @@ if (L("n"))
 # SUBJ:   If node's stem has feature.
 ########
 
-nodefeat(L("n"),L("feat"))
+nodefeat(L.n,L.feat)
 {
-if (!L("n") || !L("feat"))
+if (!L.n || !L.feat)
   return 0;
 
-L("lctxt") = nodestem(L("n"));
-if (!L("lctxt"))
+L.lctxt = nodestem(L.n);
+if (!L.lctxt)
   {
-  "blupp.txt" << pnvar(L("n"),"$text") << "\n";
+  "blupp.txt" << pnvar(L.n,"$text") << "\n";
   return 0;
   }
-L("lctxt") = strtolower(L("lctxt"));
-return finddictattr(L("lctxt"),L("feat"));
+L.lctxt = strtolower(L.lctxt);
+return finddictattr(L.lctxt,L.feat);
 }
 
 ########
@@ -2774,36 +2774,36 @@ return finddictattr(L("lctxt"),L("feat"));
 # SUBJ:   If verb's stem has feature.
 ########
 
-verbfeat(L("n"),L("feat"))
+verbfeat(L.n,L.feat)
 {
-if (!L("n") || !L("feat"))
+if (!L.n || !L.feat)
   return 0;
 
-if (pnvar(L("n"),"compound-vg"))
-  L("n") = pnvar(L("n"),"last vg");
+if (pnvar(L.n,"compound-vg"))
+  L.n = pnvar(L.n,"last vg");
 
-if (!L("n"))
+if (!L.n)
   {
   "err.txt" << "verbfeat: " << phrasetext() << "\n";
-  "err.txt" << "  " << G("$passnum") << "," << G("$rulenum") << "\n";
+  "err.txt" << "  " << G.$passnum << "," << G.$rulenum << "\n";
   }
-L("nm") = pnname(L("n"));
-if (L("nm") == "_vg")
-  L("v") = pnvar(L("n"),"verb node");
+L.nm = pnname(L.n);
+if (L.nm == "_vg")
+  L.v = pnvar(L.n,"verb node");
 else
-  L("v") = L("n");
+  L.v = L.n;
 
-if (!L("v"))
+if (!L.v)
   return 0;
 
-L("lctxt") = nodestem(L("v"));
-if (!L("lctxt"))
+L.lctxt = nodestem(L.v);
+if (!L.lctxt)
   {
-  "blup.txt" << pnvar(L("n"),"$text") << "\n";
+  "blup.txt" << pnvar(L.n,"$text") << "\n";
   return 0;
   }
-L("lctxt") = strtolower(L("lctxt"));
-return finddictattr(L("lctxt"),L("feat"));
+L.lctxt = strtolower(L.lctxt);
+return finddictattr(L.lctxt,L.feat);
 }
 
 
@@ -2812,13 +2812,13 @@ return finddictattr(L("lctxt"),L("feat"));
 # SUBJ:   If possible phrasal/prepositional verb + particle.
 ########
 
-phrprepverbq(L("nverb"),L("nprep"))
+phrprepverbq(L.nverb,L.nprep)
 {
-if (!L("nverb") || !L("nprep"))
+if (!L.nverb || !L.nprep)
   return 0;
-L("tverb") = nodestem(L("nverb"));
-L("tprep") = nodestem(L("nprep"));
-return finddictattr(L("tverb"),L("tprep"));
+L.tverb = nodestem(L.nverb);
+L.tprep = nodestem(L.nprep);
+return finddictattr(L.tverb,L.tprep);
 }
 
 
@@ -2827,15 +2827,15 @@ return finddictattr(L("tverb"),L("tprep"));
 # SUBJ:   If possible phrasal verb + particle.
 ########
 
-phrasalverbq(L("nverb"),L("nprep"))
+phrasalverbq(L.nverb,L.nprep)
 {
-if (!L("nverb") || !L("nprep"))
+if (!L.nverb || !L.nprep)
   return 0;
-L("tverb") = nodestem(L("nverb"));
-L("tprep") = nodestem(L("nprep"));
-L("num") = finddictattr(L("tverb"),L("tprep"));
-if (L("num") == 1	# Phrasal
- || L("num") == 3)	# Both phrasal and prepositional.
+L.tverb = nodestem(L.nverb);
+L.tprep = nodestem(L.nprep);
+L.num = finddictattr(L.tverb,L.tprep);
+if (L.num == 1	# Phrasal
+ || L.num == 3)	# Both phrasal and prepositional.
  return 1;
 return 0;
 }
@@ -2845,15 +2845,15 @@ return 0;
 # SUBJ:   If possible prepositional verb + prep.
 ########
 
-prepositionalverbq(L("nverb"),L("nprep"))
+prepositionalverbq(L.nverb,L.nprep)
 {
-if (!L("nverb") || !L("nprep"))
+if (!L.nverb || !L.nprep)
   return 0;
-L("tverb") = nodestem(L("nverb"));
-L("tprep") = nodestem(L("nprep"));
-L("num") = finddictattr(L("tverb"),L("tprep"));
-if (L("num") == 2	# Prepositional.
- || L("num") == 3)	# Both phrasal and prepositional.
+L.tverb = nodestem(L.nverb);
+L.tprep = nodestem(L.nprep);
+L.num = finddictattr(L.tverb,L.tprep);
+if (L.num == 2	# Prepositional.
+ || L.num == 3)	# Both phrasal and prepositional.
  return 1;
 return 0;
 }
@@ -2862,19 +2862,19 @@ return 0;
 # FUNC:   LJUST
 # SUBJ:   Left-justify string in field.
 ########
-ljust(L("str"),L("num"),L("out"))
+ljust(L.str,L.num,L.out)
 {
-if (!L("out"))
+if (!L.out)
   return;
-if (!L("str"))
+if (!L.str)
   {
-  indent(L("num"),L("out"));
+  indent(L.num,L.out);
   return;
   }
-L("len") = strlength(L("str"));
-L("out") << L("str");
-L("diff") = L("num") - L("len");
-indent(L("diff"),L("out"));
+L.len = strlength(L.str);
+L.out << L.str;
+L.diff = L.num - L.len;
+indent(L.diff,L.out);
 }
 
 ##############
@@ -2882,47 +2882,47 @@ indent(L("diff"),L("out"));
 ## SUBJ: Right justify a string etc.
 ##############
 
-RJ(L("item"),L("field"))
+RJ(L.item,L.field)
 {
-if (!L("field"))
+if (!L.field)
   return 0;
 
-if (!L("item"))
-  L("num") = L("field");
+if (!L.item)
+  L.num = L.field;
 else
   {
-  L("str") = str(L("item"));
-  L("len") = strlength(L("str"));
-  if (L("len") >= L("field"))
-    return L("str");
-  L("num") = L("field") - L("len");
+  L.str = str(L.item);
+  L.len = strlength(L.str);
+  if (L.len >= L.field)
+    return L.str;
+  L.num = L.field - L.len;
   }
 
-L("head") = " ";
---L("num");
-while (L("num") > 0)
+L.head = " ";
+--L.num;
+while (L.num > 0)
   {
-  L("head") = L("head") + " ";
-  --L("num");
+  L.head = L.head + " ";
+  --L.num;
   }
-if (L("str"))
-  return L("head") + L("str");
+if (L.str)
+  return L.head + L.str;
 else
-  return L("head");
+  return L.head;
 }
 
 ########
 # FUNC:   INDENT
 # SUBJ:   Print padding.
 ########
-indent(L("num"),L("out"))
+indent(L.num,L.out)
 {
-if (!L("num") || !L("out"))
+if (!L.num || !L.out)
   return;
-while (L("num") > 0)
+while (L.num > 0)
   {
-  L("out") << " ";
-  --L("num");
+  L.out << " ";
+  --L.num;
   }
 }
 
@@ -2932,20 +2932,20 @@ while (L("num") > 0)
 # NOTE:	  NLP++ todo: could be an internal like N("$count",1)
 ########
 
-nodecount(L("start"),L("end"))
+nodecount(L.start,L.end)
 {
-if (!L("start"))
+if (!L.start)
   return 0;
 
-L("ii") = 0;
-if (L("end"))
-  L("end") = pnnext(L("end"));
-while (L("start") && L("start") != L("end"))
+L.ii = 0;
+if (L.end)
+  L.end = pnnext(L.end);
+while (L.start && L.start != L.end)
   {
-  ++L("ii");
-  L("start") = pnnext(L("start"));
+  ++L.ii;
+  L.start = pnnext(L.start);
   }
-return L("ii");
+return L.ii;
 }
 
 ########
@@ -2954,19 +2954,19 @@ return L("ii");
 ########
 
 nodestextout(
-	L("start"),
-	L("end"),
-	L("out")
+	L.start,
+	L.end,
+	L.out
 	)
 {
-if (!L("start") || !L("out"))
+if (!L.start || !L.out)
   return;
-if (L("end"))
-  L("end") = pnnext(L("end"));
-while (L("start") && L("start") != L("end"))
+if (L.end)
+  L.end = pnnext(L.end);
+while (L.start && L.start != L.end)
   {
-  L("out") << " " << nodetext(L("start"));
-  L("start") = pnnext(L("start"));
+  L.out << " " << nodetext(L.start);
+  L.start = pnnext(L.start);
   }
 }
 
@@ -2974,34 +2974,34 @@ while (L("start") && L("start") != L("end"))
 # FUNC:   CLAUSELASTNP
 # SUBJ:   See if clause ends in np.
 ########
-clauselastnp(L("n"))
+clauselastnp(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-L("nm") = pnname(L("n"));
-if (L("nm") == "_np")
+L.nm = pnname(L.n);
+if (L.nm == "_np")
   return 1;
-if (L("nm") == "_advl")
+if (L.nm == "_advl")
   {
-  if (pnvar(L("n"),"pp")) # Prepositional phrase, np at end.
+  if (pnvar(L.n,"pp")) # Prepositional phrase, np at end.
     return 1;
   return 0;
   }
 
-L("last") = pnvar(L("n"),"last");
-if (L("last"))
-  return clauselastnp(L("last")); # Recursive call on component.
+L.last = pnvar(L.n,"last");
+if (L.last)
+  return clauselastnp(L.last); # Recursive call on component.
 
-if (L("nm") != "_clause")
+if (L.nm != "_clause")
   return 0;
 
-L("p") = pnvar(L("n"),"pattern");
-if (!L("p"))
+L.p = pnvar(L.n,"pattern");
+if (!L.p)
   return 0;
 
-if (L("p") == "nvn"
- || L("p") == "vn"
- || L("p") == "n"
+if (L.p == "nvn"
+ || L.p == "vn"
+ || L.p == "n"
  )
   return 1;
 return 0;
@@ -3013,20 +3013,20 @@ return 0;
 # NOTE:	Eg, "John threw" which doesn't occur by itself, but
 #	can follow in something like "There's the ball that John threw."
 ########
-clauseincomplete(L("n"))
+clauseincomplete(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
 
 # Todo: Need knowledge of transitive and intransitive verbs.
 # Todo: Issues with prep/phrasal verb patterns also.
-L("p") = pnvar(L("n"),"pattern");
-if (!L("p"))
+L.p = pnvar(L.n,"pattern");
+if (!L.p)
   return 0;
 
-if (L("p") == "nv"
- || L("p") == "v"
- || L("p") == "vn"	# 05/22/07 AM.
+if (L.p == "nv"
+ || L.p == "v"
+ || L.p == "vn"	# 05/22/07 AM.
  )
   return 1;
 return 0;
@@ -3038,48 +3038,48 @@ return 0;
 # NOTE:	Eg, (incomplete) "John threw" which doesn't occur by itself, but
 #	can follow in something like "There's the ball that John threw."
 ########
-clausecomplete(L("n"))
+clausecomplete(L.n)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
 
 # Todo: Need knowledge of transitive and intransitive verbs.
 # Todo: Issues with prep/phrasal verb patterns also.
-L("p") = pnvar(L("n"),"pattern");
-if (!L("p"))
+L.p = pnvar(L.n,"pattern");
+if (!L.p)
   return 0;
 
-if (L("p") == "nvn"
+if (L.p == "nvn"
 # || L("p") == "vn"
- || L("p") == "nvnn"
+ || L.p == "nvnn"
 # || L("p") == "vnn"
- || L("p") == "nvj"
+ || L.p == "nvj"
 # || L("p") == "vj"
  )
   return 1;
 
-if (L("p") != "nv"
- && L("p") != "v"
+if (L.p != "nv"
+ && L.p != "v"
  )
   return 0;
 
 # See if can be intransitive.
-L("vg") = pnvar(L("n"),"vg node");
-if (!L("vg"))
+L.vg = pnvar(L.n,"vg node");
+if (!L.vg)
   return 0;
-L("v") = pnvar(L("vg"),"verb node");
-if (!L("v"))
+L.v = pnvar(L.vg,"verb node");
+if (!L.v)
   return 0;
-L("stem") = nodestem(L("v"));
-"cl.txt" << "clcomplete=" << L("stem") << "\n";
-if (!L("stem"))
+L.stem = nodestem(L.v);
+"cl.txt" << "clcomplete=" << L.stem << "\n";
+if (!L.stem)
   return 0;
 
-if (finddictattr(L("stem"),"intr"))
+if (finddictattr(L.stem,"intr"))
   return 1;
 
 # Todo: should be copula + necessary adverbial etc.
-if (copulaq(L("v")))
+if (copulaq(L.v))
   return 1;
 
 return 0;
@@ -3091,42 +3091,42 @@ return 0;
 ########
 
 mhbvadv(
-	L("n x1"),
-	L("n x2"),
-	L("n x3"),
-	L("n x4")
+	L."n x1",
+	L."n x2",
+	L."n x3",
+	L."n x4"
 	)
 {
-if (L("n x1"))
+if (L."n x1")
   {
-  L("a") = eltnode(L("n x1"));
-  L("b") = lasteltnode(L("n x1"));
-  L("neg") = attrinrange("neg",L("a"),L("b"));
-  if (L("neg"))
+  L.a = eltnode(L."n x1");
+  L.b = lasteltnode(L."n x1");
+  L.neg = attrinrange("neg",L.a,L.b);
+  if (L.neg)
     return 1;
   }
-if (L("n x2"))
+if (L."n x2")
   {
-  L("a") = eltnode(L("n x2"));
-  L("b") = lasteltnode(L("n x2"));
-  L("neg") = attrinrange("neg",L("a"),L("b"));
-  if (L("neg"))
+  L.a = eltnode(L."n x2");
+  L.b = lasteltnode(L."n x2");
+  L.neg = attrinrange("neg",L.a,L.b);
+  if (L.neg)
     return 1;
   }
-if (L("n x3"))
+if (L."n x3")
   {
-  L("a") = eltnode(L("n x3"));
-  L("b") = lasteltnode(L("n x3"));
-  L("neg") = attrinrange("neg",L("a"),L("b"));
-  if (L("neg"))
+  L.a = eltnode(L."n x3");
+  L.b = lasteltnode(L."n x3");
+  L.neg = attrinrange("neg",L.a,L.b);
+  if (L.neg)
     return 1;
   }
-if (L("n x4"))
+if (L."n x4")
   {
-  L("a") = eltnode(L("n x4"));
-  L("b") = lasteltnode(L("n x4"));
-  L("neg") = attrinrange("neg",L("a"),L("b"));
-  if (L("neg"))
+  L.a = eltnode(L."n x4");
+  L.b = lasteltnode(L."n x4");
+  L.neg = attrinrange("neg",L.a,L.b);
+  if (L.neg)
     return 1;
   }
 return 0;
@@ -3136,20 +3136,20 @@ return 0;
 # FUNC:   QCLAUSEVG
 # SUBJ:   A look at a clause's verb.
 ########
-qclausevg(L("vg"),L("clause"))
+qclausevg(L.vg,L.clause)
 {
-if (!L("vg") || !L("clause"))
+if (!L.vg || !L.clause)
   return;
-if (pnname(L("vg")) != "_vg")
+if (pnname(L.vg) != "_vg")
   return;
-L("v") = pnvar(L("vg"),"verb node");
-L("dn") = pndown(L("vg"));
-if (L("dn") != L("v"))
+L.v = pnvar(L.vg,"verb node");
+L.dn = pndown(L.vg);
+if (L.dn != L.v)
   return;
 
 # Lone verb inside its vg.
-if (vconjq(L("v"),"-ing"))
-  pnreplaceval(L("clause"),"ellipted-that-is",1);
+if (vconjq(L.v,"-ing"))
+  pnreplaceval(L.clause,"ellipted-that-is",1);
 }
 
 ##############
@@ -3157,21 +3157,21 @@ if (vconjq(L("v"),"-ing"))
 ## SUBJ: Get a desired ancestor node.
 ##############
 
-getancestor(L("n"),L("name"))
+getancestor(L.n,L.name)
 {
 # Traverse up till you find it.
-while (L("n"))
+while (L.n)
   {
-  L("nm") = pnname(L("n"));
-  if (L("nm") == L("name"))	# Found ancestor with desired name.
-    return L("n");
-  if (pnup(L("n")))
-    L("n") = pnup(L("n"));
+  L.nm = pnname(L.n);
+  if (L.nm == L.name)	# Found ancestor with desired name.
+    return L.n;
+  if (pnup(L.n))
+    L.n = pnup(L.n);
   else
     {
-	while (L("n") && pnprev(L("n"))) # To first node in list.
-	  L("n") = pnprev(L("n"));
-	L("n") = pnup(L("n"));	# Up the tree.
+	while (L.n && pnprev(L.n)) # To first node in list.
+	  L.n = pnprev(L.n);
+	L.n = pnup(L.n);	# Up the tree.
 	}
   }
 return 0;
@@ -3183,13 +3183,13 @@ return 0;
 ## RET:	1 if aligned with high confidence.
 ##############
 
-alignNS(L("node"),L("str"))
+alignNS(L.node,L.str)
 {
-if (!L("node") || !L("str"))
+if (!L.node || !L.str)
   return 0;
 
-L("ntext") = nodetreetext(L("node"));
-return align(L("ntext"),L("str"));
+L.ntext = nodetreetext(L.node);
+return align(L.ntext,L.str);
 }
 
 ##############
@@ -3200,217 +3200,217 @@ return align(L("ntext"),L("str"));
 ##	represent the same thing.)
 ##############
 
-align(L("str1"),
-	L("str")	# The "good" string being aligned to.
+align(L.str1,
+	L.str	# The "good" string being aligned to.
 	)
 {
-if (!L("str1") || !L("str"))
+if (!L.str1 || !L.str)
   return 0;
-if (G("dev")) "align.txt" << L("str1") << " <=> " << L("str") << "\n";
+if (G.dev) "align.txt" << L.str1 << " <=> " << L.str << "\n";
 
-L("cnf") = 0;
-L("thresh") = 65;	# Minimum confidence for aligned match.
-L("str1") = strtolower(L("str1"));
-L("str") = strtolower(L("str"));
+L.cnf = 0;
+L.thresh = 65;	# Minimum confidence for aligned match.
+L.str1 = strtolower(L.str1);
+L.str = strtolower(L.str);
 
-if (L("str1") == L("str"))
+if (L.str1 == L.str)
   {
-  if (G("dev")) "align.txt" << "  (same) MATCH" << "\n";
+  if (G.dev) "align.txt" << "  (same) MATCH" << "\n";
   return 1;
   }
 
 # REMOVE SPACE TO "NORMALIZE".	# 09/04/09 AM.
-L("str1") = strsubst(L("str1")," ",0);
-L("str") = strsubst(L("str")," ",0);
-if (L("str") == L("str1"))	# Equal except for spaces.
+L.str1 = strsubst(L.str1," ",0);
+L.str = strsubst(L.str," ",0);
+if (L.str == L.str1)	# Equal except for spaces.
   {
-  if (G("dev")) "align.txt" << "  (spacing difference) MATCH" << "\n";
+  if (G.dev) "align.txt" << "  (spacing difference) MATCH" << "\n";
   return 1;
   }
 
-L("len1") = strlength(L("str1"));
-L("len") = strlength(L("str"));
-L("del") = absolute(L("len1") - L("len2"));
-if (L("len1") <= 2 || L("len") <= 2)
+L.len1 = strlength(L.str1);
+L.len = strlength(L.str);
+L.del = absolute(L.len1 - L.len2);
+if (L.len1 <= 2 || L.len <= 2)
   {
-  if (G("dev")) "align.txt" << "  Too short to tell." << "\n";
+  if (G.dev) "align.txt" << "  Too short to tell." << "\n";
   return 0;	# Can't really tell anything.
   }
 
 # Containment.
-if (L("del") <= 3 && L("len1") >= 4)
+if (L.del <= 3 && L.len1 >= 4)
  {
- if (strcontains(L("str1"),L("str")))
+ if (strcontains(L.str1,L.str))
   {
-  if (G("dev")) "align.txt" << "  1 contained in 2. MATCH" << "\n";
+  if (G.dev) "align.txt" << "  1 contained in 2. MATCH" << "\n";
   return 1;
   }
  }
 
 # USING LEVENSHTEIN.
-L("minlen") = minimum(L("len1"),L("len"));
-L("lev") = levenshtein(L("str1"),L("str"));
-if (!L("minlen") || L("lev") > L("minlen"))
+L.minlen = minimum(L.len1,L.len);
+L.lev = levenshtein(L.str1,L.str);
+if (!L.minlen || L.lev > L.minlen)
   {
-  if (G("dev")) "align.txt" << "  0%" << "\n";
+  if (G.dev) "align.txt" << "  0%" << "\n";
   return 0;
   }
-L("x") = 100.0*flt(L("minlen") - L("lev"))/flt(L("minlen"));
-if (G("dev")) "align.txt" << "  lev,min,%=" << L("lev") << "," << L("minlen")
-	<< "," << L("x");
-if (L("x") >= L("thresh"))
+L.x = 100.0*flt(L.minlen - L.lev)/flt(L.minlen);
+if (G.dev) "align.txt" << "  lev,min,%=" << L.lev << "," << L.minlen
+	<< "," << L.x;
+if (L.x >= L.thresh)
   {
-  if (G("dev")) "align.txt" << " MATCH" << "\n";
+  if (G.dev) "align.txt" << " MATCH" << "\n";
   return 1;
   }
-if (G("dev")) "align.txt" << " NO" << "\n";
+if (G.dev) "align.txt" << " NO" << "\n";
 return 0;
 
 #### IGNORING THE REST FOR NOW.....
 
-if (L("len1") > L("len"))
-  L("f") = flt(L("len1")) / flt(L("len"));
+if (L.len1 > L.len)
+  L.f = flt(L.len1) / flt(L.len);
 else
-  L("f") = flt(L("len")) / flt(L("len1"));
-if (L("f") > 1.6)
+  L.f = flt(L.len) / flt(L.len1);
+if (L.f > 1.6)
   return 0;
 
 
 # Look at start and end match.
 # Even if redundant letters, the order match is important.
 # Todo: Longer prefix/suffix/infix for longer words.
-L("pre2") = strpiece(L("str"),0,1);
-L("pre1") = strpiece(L("str"),0,0);
-if (strstartswith(L("str1"),L("pre2")))
+L.pre2 = strpiece(L.str,0,1);
+L.pre1 = strpiece(L.str,0,0);
+if (strstartswith(L.str1,L.pre2))
   {
-  if (L("len") >= 10)
-    L("cnf") = L("cnf") %% 60;
-  else if (L("len") >= 8)
-    L("cnf") = L("cnf") %% 65;
-  else if (L("len") >= 6)
-    L("cnf") = L("cnf") %% 70;
-  else if (L("len") == 5)
-    L("cnf") = L("cnf") %% 75;
+  if (L.len >= 10)
+    L.cnf = L.cnf %% 60;
+  else if (L.len >= 8)
+    L.cnf = L.cnf %% 65;
+  else if (L.len >= 6)
+    L.cnf = L.cnf %% 70;
+  else if (L.len == 5)
+    L.cnf = L.cnf %% 75;
   else
   	{
-    if (G("dev"))
-      "align.txt" << L("str1") << ", " << L("str") << "(same start) " << L("cnf") << "\n";
+    if (G.dev)
+      "align.txt" << L.str1 << ", " << L.str << "(same start) " << L.cnf << "\n";
     return 1;	# Good enough.
 	}
   }
-else if (strstartswith(L("str1"),L("pre1")))
+else if (strstartswith(L.str1,L.pre1))
   {
-  if (L("len") >= 10)
-    L("cnf") = L("cnf") %% 50;
-  else if (L("len") >= 8)
-    L("cnf") = L("cnf") %% 55;
-  else if (L("len") >= 6)
-    L("cnf") = L("cnf") %% 60;
-  else if (L("len") == 5)
-    L("cnf") = L("cnf") %% 65;
-  else if (L("len") == 4)
-    L("cnf") = L("cnf") %% 68;
-  else if (L("len") == 3)
-    L("cnf") = L("cnf") %% 70;
+  if (L.len >= 10)
+    L.cnf = L.cnf %% 50;
+  else if (L.len >= 8)
+    L.cnf = L.cnf %% 55;
+  else if (L.len >= 6)
+    L.cnf = L.cnf %% 60;
+  else if (L.len == 5)
+    L.cnf = L.cnf %% 65;
+  else if (L.len == 4)
+    L.cnf = L.cnf %% 68;
+  else if (L.len == 3)
+    L.cnf = L.cnf %% 70;
   }
 
-L("suf3") = strpiece(L("str"),L("len")-3,L("len")-1);
-L("suf2") = strpiece(L("str"),L("len")-2,L("len")-1);
-L("suf1") = strpiece(L("str"),L("len")-1,L("len")-1);
-if (strendswith(L("str1"),L("suf3")))
+L.suf3 = strpiece(L.str,L.len-3,L.len-1);
+L.suf2 = strpiece(L.str,L.len-2,L.len-1);
+L.suf1 = strpiece(L.str,L.len-1,L.len-1);
+if (strendswith(L.str1,L.suf3))
   {
-  if (L("len") >= 10)
-    L("cnf") = L("cnf") %% 65;
-  else if (L("len") >= 8)
-    L("cnf") = L("cnf") %% 70;
-  else if (L("len") >= 6)
-    L("cnf") = L("cnf") %% 75;
+  if (L.len >= 10)
+    L.cnf = L.cnf %% 65;
+  else if (L.len >= 8)
+    L.cnf = L.cnf %% 70;
+  else if (L.len >= 6)
+    L.cnf = L.cnf %% 75;
   else
     {
-    if (G("dev"))
-      "align.txt" << L("str1") << ", " << L("str") << "(same end) " << L("cnf") << "\n";
+    if (G.dev)
+      "align.txt" << L.str1 << ", " << L.str << "(same end) " << L.cnf << "\n";
     return 1;	# Good enough.
 	}
   }
-else if (strendswith(L("str1"),L("suf2")))
+else if (strendswith(L.str1,L.suf2))
   {
-  if (L("len") >= 10)
-    L("cnf") = L("cnf") %% 60;
-  else if (L("len") >= 8)
-    L("cnf") = L("cnf") %% 65;
-  else if (L("len") >= 6)
-    L("cnf") = L("cnf") %% 70;
-  else if (L("len") == 5)
-    L("cnf") = L("cnf") %% 75;
+  if (L.len >= 10)
+    L.cnf = L.cnf %% 60;
+  else if (L.len >= 8)
+    L.cnf = L.cnf %% 65;
+  else if (L.len >= 6)
+    L.cnf = L.cnf %% 70;
+  else if (L.len == 5)
+    L.cnf = L.cnf %% 75;
   else
     {
-    if (G("dev"))
-      "align.txt" << L("str1") << ", " << L("str") << "(same suff) " << L("cnf") << "\n";
+    if (G.dev)
+      "align.txt" << L.str1 << ", " << L.str << "(same suff) " << L.cnf << "\n";
     return 1;	# Good enough.
 	}
   }
-else if (strendswith(L("str1"),L("suf1")))
+else if (strendswith(L.str1,L.suf1))
   {
-  if (L("len") >= 10)
-    L("cnf") = L("cnf") %% 50;
-  else if (L("len") >= 8)
-    L("cnf") = L("cnf") %% 55;
-  else if (L("len") >= 6)
-    L("cnf") = L("cnf") %% 60;
-  else if (L("len") == 5)
-    L("cnf") = L("cnf") %% 65;
-  else if (L("len") == 4)
-    L("cnf") = L("cnf") %% 68;
-  else if (L("len") == 3)
-    L("cnf") = L("cnf") %% 70;
+  if (L.len >= 10)
+    L.cnf = L.cnf %% 50;
+  else if (L.len >= 8)
+    L.cnf = L.cnf %% 55;
+  else if (L.len >= 6)
+    L.cnf = L.cnf %% 60;
+  else if (L.len == 5)
+    L.cnf = L.cnf %% 65;
+  else if (L.len == 4)
+    L.cnf = L.cnf %% 68;
+  else if (L.len == 3)
+    L.cnf = L.cnf %% 70;
   }
 
 
-if (L("cnf") >= L("thresh"))
+if (L.cnf >= L.thresh)
   {
-  if (G("dev"))
-    "align.txt" << L("str1") << ", " << L("str") << "(quick) " << L("cnf") << "\n";
+  if (G.dev)
+    "align.txt" << L.str1 << ", " << L.str << "(quick) " << L.cnf << "\n";
   return 1;
   }
 
 # Try a simple compositional approach.
 # Assume that anagram matches are nonexistent.
-L("ii") = 0;
-while (L("ii") < L("len1"))
+L.ii = 0;
+while (L.ii < L.len1)
   {
-  L("c") = strpiece(L("str1"),L("ii"),L("ii"));
-  L("o") = letord(L("c"));
-  ++L("arr1")[L("o")];
-  ++L("ii");
+  L.c = strpiece(L.str1,L.ii,L.ii);
+  L.o = letord(L.c);
+  ++L.arr1[L.o];
+  ++L.ii;
   }
 
-L("ii") = 0;
-while (L("ii") < L("len"))
+L.ii = 0;
+while (L.ii < L.len)
   {
-  L("c") = strpiece(L("str"),L("ii"),L("ii"));
-  L("o") = letord(L("c"));
-  ++L("arr")[L("o")];
-  ++L("ii");
+  L.c = strpiece(L.str,L.ii,L.ii);
+  L.o = letord(L.c);
+  ++L.arr[L.o];
+  ++L.ii;
   }
 
 # Now traverse and compare.
-L("ii") = 1;
-L("matches") = 0;
-while (L("ii") <= 26)
+L.ii = 1;
+L.matches = 0;
+while (L.ii <= 26)
   {
-  L("matches") = L("matches") +
-    minimum(L("arr1")[L("ii")], L("arr")[L("ii")]);
-  ++L("ii");
+  L.matches = L.matches +
+    minimum(L.arr1[L.ii], L.arr[L.ii]);
+  ++L.ii;
   }
 
-L("min") = L("len");	# The one we're aligning to.
-L("percent") = 100 * L("matches") / L("min");
+L.min = L.len;	# The one we're aligning to.
+L.percent = 100 * L.matches / L.min;
 #"align.txt" << L("str1") << " | " << L("str")
 #	<< "\t" << L("matches")  << "/" << L("min") << "\n";
-L("cnf") = L("cnf") %% L("percent");
-if (G("dev"))
-    "align.txt" << L("str1") << ", " << L("str") << " " << L("cnf") << "\n";
-if (L("cnf") >= L("thresh"))
+L.cnf = L.cnf %% L.percent;
+if (G.dev)
+    "align.txt" << L.str1 << ", " << L.str << " " << L.cnf << "\n";
+if (L.cnf >= L.thresh)
   return 1;
 return 0;
 }
@@ -3424,23 +3424,23 @@ return 0;
 #		AND ACT ACCORDINGLY.
 ########
 
-arraymerge(L("arr1"),L("arr2"))
+arraymerge(L.arr1,L.arr2)
 {
 #if (!L("arr1"))
 #  return L("arr2");
 #if (!L("arr2"))
 #  return L("arr1");
 
-L("len1") = arraylength(L("arr1"));
-L("len2") = arraylength(L("arr2"));
-L("merge") = L("arr1");	# COPY IT.
-L("ii") = 0;
-while (L("ii") < L("len2"))
+L.len1 = arraylength(L.arr1);
+L.len2 = arraylength(L.arr2);
+L.merge = L.arr1;	# COPY IT.
+L.ii = 0;
+while (L.ii < L.len2)
   {
-  L("merge")[L("len1") + L("ii")] = L("arr2")[L("ii")];
-  ++L("ii");
+  L.merge[L.len1 + L.ii] = L.arr2[L.ii];
+  ++L.ii;
   }
-return L("merge");
+return L.merge;
 }
 
 ########
@@ -3449,42 +3449,42 @@ return L("merge");
 # NOTE:	  Only copying stuff if needed.
 ########
 
-arrayreverse(L("arr"))
+arrayreverse(L.arr)
 {
-if (!L("arr"))
+if (!L.arr)
   return 0;
-L("len") = arraylength(L("arr"));
-if (L("len") == 1)
-  return L("arr");
-L("ii") = 0;
-L("jj") = L("len") - 1;
-L("rev") = 0;
-while (L("ii") < L("len"))
+L.len = arraylength(L.arr);
+if (L.len == 1)
+  return L.arr;
+L.ii = 0;
+L.jj = L.len - 1;
+L.rev = 0;
+while (L.ii < L.len)
   {
-  L("rev")[L("ii")] = L("arr")[L("jj")];
-  ++L("ii");
-  --L("jj");
+  L.rev[L.ii] = L.arr[L.jj];
+  ++L.ii;
+  --L.jj;
   }
-return L("rev");
+return L.rev;
 }
 
 ########
 # FUNC:   PUSH
 # SUBJ:   Push value onto array.
 ########
-push(L("val"),L("arr"))
+push(L.val,L.arr)
 {
-if (!L("arr"))
-  return L("val");
-L("len") = arraylength(L("arr"));
-L("newarr")[0] = L("val");
-L("ii") = 0;
-while (L("ii") < L("len"))
+if (!L.arr)
+  return L.val;
+L.len = arraylength(L.arr);
+L.newarr[0] = L.val;
+L.ii = 0;
+while (L.ii < L.len)
   {
-  L("newarr")[L("ii")+1] = L("arr")[L("ii")];
-  ++L("ii");
+  L.newarr[L.ii+1] = L.arr[L.ii];
+  ++L.ii;
   }
-return L("newarr");
+return L.newarr;
 }
 
 ########
@@ -3492,32 +3492,32 @@ return L("newarr");
 # SUBJ:   Push value onto array end of array.
 ########
 
-rpush(L("arr"),L("val"))
+rpush(L.arr,L.val)
 {
-if (!L("arr"))
-  return L("val");
-L("len") = arraylength(L("arr"));
-L("arr")[L("len")] = L("val");
-return L("arr");
+if (!L.arr)
+  return L.val;
+L.len = arraylength(L.arr);
+L.arr[L.len] = L.val;
+return L.arr;
 }
 ########
 # FUNC:   PUSHZ
 # SUBJ:   Push value onto array.
 # NOTE:	 Treats zero as an array with one value.
 ########
-pushz(L("val"),L("arr"))
+pushz(L.val,L.arr)
 {
 #if (!L("arr"))
 #  return L("val");
-L("len") = arraylength(L("arr"));
-L("newarr")[0] = L("val");
-L("ii") = 0;
-while (L("ii") < L("len"))
+L.len = arraylength(L.arr);
+L.newarr[0] = L.val;
+L.ii = 0;
+while (L.ii < L.len)
   {
-  L("newarr")[L("ii")+1] = L("arr")[L("ii")];
-  ++L("ii");
+  L.newarr[L.ii+1] = L.arr[L.ii];
+  ++L.ii;
   }
-return L("newarr");
+return L.newarr;
 }
 
 ########
@@ -3526,26 +3526,26 @@ return L("newarr");
 # NOTE:	 Treats zero as an array with one value.
 ########
 
-rpushz(L("arr"),L("val"))
+rpushz(L.arr,L.val)
 {
 #if (!L("arr"))
 #  return L("val");
-L("len") = arraylength(L("arr"));
-L("arr")[L("len")] = L("val");
-return L("arr");
+L.len = arraylength(L.arr);
+L.arr[L.len] = L.val;
+return L.arr;
 }
 
 ######## PRINTCH
 # SUBJ: Print given number of chars.
 ###################
-printch(L("ch"),L("num"),L("out"))
+printch(L.ch,L.num,L.out)
 {
-if (!L("ch") || !L("num") || !L("out"))
+if (!L.ch || !L.num || !L.out)
   return;
-while (L("num") > 0)
+while (L.num > 0)
   {
-  L("out") << L("ch");
-  --L("num");
+  L.out << L.ch;
+  --L.num;
   }
 }
 
@@ -3553,69 +3553,69 @@ while (L("num") > 0)
 # SUBJ: Right-justify something to print.
 ###################
 rjx(
-	L("item"),	# Item to print.
-	L("field"),	# Length of field to print in.
-	L("ch"),	# Leading char.
-	L("out")
+	L.item,	# Item to print.
+	L.field,	# Length of field to print in.
+	L.ch,	# Leading char.
+	L.out
 	)
 {
-if (!L("field") || !L("out"))
+if (!L.field || !L.out)
   return;
-if (!L("ch"))
-  L("ch") = " "; # Default is space.
+if (!L.ch)
+  L.ch = " "; # Default is space.
 
-L("str") = str(L("item"));  # Must be forced to string.
-L("len") = strlength(L("str"));
-L("ii") = L("field") - L("len");
-while (L("ii") > 0)
+L.str = str(L.item);  # Must be forced to string.
+L.len = strlength(L.str);
+L.ii = L.field - L.len;
+while (L.ii > 0)
   {
-  L("out") << L("ch");
-  --L("ii");
+  L.out << L.ch;
+  --L.ii;
   }
-L("out") << L("str");
+L.out << L.str;
 }
 
 ######## CTR
 # SUBJ: Pretty-print centered in a field.
 ###################
 ctr(
-	L("item"),	# Item to print.
-	L("field"),	# Length of field to print in.
-	L("ch"),	# Surrounding chars.
-	L("out")
+	L.item,	# Item to print.
+	L.field,	# Length of field to print in.
+	L.ch,	# Surrounding chars.
+	L.out
 	)
 {
-if (!L("field") || !L("out"))
+if (!L.field || !L.out)
   return;
-if (!L("ch"))
-  L("ch") = " "; # Default is space.
+if (!L.ch)
+  L.ch = " "; # Default is space.
 
-L("str") = str(L("item"));  # Must be forced to string.
-L("len") = strlength(L("str"));
+L.str = str(L.item);  # Must be forced to string.
+L.len = strlength(L.str);
 
 # Figure out preceding chars.
-L("pad") = L("field") - L("len");
-L("pre") = L("pad")/2;
-L("post") = L("pad") - L("pre");
+L.pad = L.field - L.len;
+L.pre = L.pad/2;
+L.post = L.pad - L.pre;
 
-L("ii") = L("pre");
-while (L("ii") > 0)
+L.ii = L.pre;
+while (L.ii > 0)
   {
-  L("out") << L("ch");
-  --L("ii");
+  L.out << L.ch;
+  --L.ii;
   }
-L("out") << L("str");
+L.out << L.str;
 
-if (!L("post"))
+if (!L.post)
   return;
-if (L("ch") == " ")
+if (L.ch == " ")
   return;
 
-L("ii") = L("post");
-while (L("ii") > 0)
+L.ii = L.post;
+while (L.ii > 0)
   {
-  L("out") << L("ch");
-  --L("ii");
+  L.out << L.ch;
+  --L.ii;
   }
 }
 
@@ -3624,18 +3624,18 @@ while (L("ii") > 0)
 # SUBJ:   Find child node by name.
 # NOTE:	  Fetch the first one found.
 ########
-pnfindchild(L("n"),L("name"))
+pnfindchild(L.n,L.name)
 {
-if (!L("n") || !L("name"))
+if (!L.n || !L.name)
   return 0;
-L("n") = pndown(L("n"));
-if (!L("n"))
+L.n = pndown(L.n);
+if (!L.n)
   return 0;
-while (L("n"))
+while (L.n)
   {
-  if (L("name") == pnname(L("n")))
-    return L("n");
-  L("n") = pnnext(L("n"));
+  if (L.name == pnname(L.n))
+    return L.n;
+  L.n = pnnext(L.n);
   }
 return 0;
 }
@@ -3647,21 +3647,21 @@ return 0;
 ########
 
 kbchildrentoarray(
-	L("parent")	# Parent concept.
+	L.parent	# Parent concept.
 	)
 {
-if (!L("parent"))
+if (!L.parent)
   return 0;
-L("n") = down(L("parent"));
-L("arr") = 0;
-L("ii") = 0;
-while (L("n"))
+L.n = down(L.parent);
+L.arr = 0;
+L.ii = 0;
+while (L.n)
   {
-  L("arr")[L("ii")] = L("n");
-  ++L("ii");
-  L("n") = next(L("n"));
+  L.arr[L.ii] = L.n;
+  ++L.ii;
+  L.n = next(L.n);
   }
-return L("arr");
+return L.arr;
 }
 
 
@@ -3671,59 +3671,59 @@ return L("arr");
 ## ASS:	Lowercase alphabetic letter.
 ##############
 
-letord(L("c"))
+letord(L.c)
 {
-if (L("c") == "a")
+if (L.c == "a")
 	return 1;
-if (L("c") == "b")
+if (L.c == "b")
 	return 2;
-if (L("c") == "c")
+if (L.c == "c")
 	return 3;
-if (L("c") == "d")
+if (L.c == "d")
 	return 4;
-if (L("c") == "e")
+if (L.c == "e")
 	return 5;
-if (L("c") == "f")
+if (L.c == "f")
 	return 6;
-if (L("c") == "g")
+if (L.c == "g")
 	return 7;
-if (L("c") == "h")
+if (L.c == "h")
 	return 8;
-if (L("c") == "i")
+if (L.c == "i")
 	return 9;
-if (L("c") == "j")
+if (L.c == "j")
 	return 10;
-if (L("c") == "k")
+if (L.c == "k")
 	return 11;
-if (L("c") == "l")
+if (L.c == "l")
 	return 12;
-if (L("c") == "m")
+if (L.c == "m")
 	return 13;
-if (L("c") == "n")
+if (L.c == "n")
 	return 14;
-if (L("c") == "o")
+if (L.c == "o")
 	return 15;
-if (L("c") == "p")
+if (L.c == "p")
 	return 16;
-if (L("c") == "q")
+if (L.c == "q")
 	return 17;
-if (L("c") == "r")
+if (L.c == "r")
 	return 18;
-if (L("c") == "s")
+if (L.c == "s")
 	return 19;
-if (L("c") == "t")
+if (L.c == "t")
 	return 20;
-if (L("c") == "u")
+if (L.c == "u")
 	return 21;
-if (L("c") == "v")
+if (L.c == "v")
 	return 22;
-if (L("c") == "w")
+if (L.c == "w")
 	return 23;
-if (L("c") == "x")
+if (L.c == "x")
 	return 24;
-if (L("c") == "y")
+if (L.c == "y")
 	return 25;
-if (L("c") == "z")
+if (L.c == "z")
 	return 26;
 return 0;
 }
@@ -3736,25 +3736,25 @@ return 0;
 ##############
 
 rangefeat(
-	L("start"),	# First node.
-	L("end"),	# Last node.
-	L("feat"),	# Name of feature.
-	L("min")	# Minimum required occurrences for success.
+	L.start,	# First node.
+	L.end,	# Last node.
+	L.feat,	# Name of feature.
+	L.min	# Minimum required occurrences for success.
 	)
 {
-if (!L("start") || !L("end") || !L("feat"))
+if (!L.start || !L.end || !L.feat)
   return 0;
-if (L("end"))
-  L("end") = pnnext(L("end"));	# Right bound.
-L("n") = L("start");
-L("count") = 0;
-while (L("n") && L("n") != L("end"))
+if (L.end)
+  L.end = pnnext(L.end);	# Right bound.
+L.n = L.start;
+L.count = 0;
+while (L.n && L.n != L.end)
   {
-  if (pnvar(L("n"),L("feat")))
-    ++L("count");
-  L("n") = pnnext(L("n"));
+  if (pnvar(L.n,L.feat))
+    ++L.count;
+  L.n = pnnext(L.n);
   }
-if (L("count") >= L("min"))
+if (L.count >= L.min)
   return 1;
 return 0;
 }
@@ -3769,24 +3769,24 @@ return 0;
 ##############
 
 rangefeatcount(
-	L("start"),	# First node.
-	L("end"),	# Last node.
-	L("feat")	# Name of feature.
+	L.start,	# First node.
+	L.end,	# Last node.
+	L.feat	# Name of feature.
 	)
 {
-if (!L("start") || !L("end") || !L("feat"))
+if (!L.start || !L.end || !L.feat)
   return 0;
-if (L("end"))
-  L("end") = pnnext(L("end"));	# Right bound.
-L("n") = L("start");
-L("count") = 0;
-while (L("n") && L("n") != L("end"))
+if (L.end)
+  L.end = pnnext(L.end);	# Right bound.
+L.n = L.start;
+L.count = 0;
+while (L.n && L.n != L.end)
   {
-  if (pnvar(L("n"),L("feat")))
-    ++L("count");
-  L("n") = pnnext(L("n"));
+  if (pnvar(L.n,L.feat))
+    ++L.count;
+  L.n = pnnext(L.n);
   }
-return L("count");
+return L.count;
 }
 
 
@@ -3799,21 +3799,21 @@ return L("count");
 ##############
 
 pnchildsfeatcount(
-	L("node"),	# Node whose children we traverse.
-	L("feat")	# Name of feature.
+	L.node,	# Node whose children we traverse.
+	L.feat	# Name of feature.
 	)
 {
-if (!L("node") || !L("feat"))
+if (!L.node || !L.feat)
   return 0;
-L("n") = pndown(L("node"));
-L("count") = 0;
-while (L("n"))
+L.n = pndown(L.node);
+L.count = 0;
+while (L.n)
   {
-  if (pnvar(L("n"),L("feat")))
-    ++L("count");
-  L("n") = pnnext(L("n"));
+  if (pnvar(L.n,L.feat))
+    ++L.count;
+  L.n = pnnext(L.n);
   }
-return L("count");
+return L.count;
 }
 
 
@@ -3825,31 +3825,31 @@ return L("count");
 ##############
 
 arrayout(
-	L("arr"),
-	L("out"),
-	L("sep") # Separator char.
+	L.arr,
+	L.out,
+	L.sep # Separator char.
 	)
 {
-if (!L("arr") || !L("out"))
+if (!L.arr || !L.out)
   return;
 
-if (!L("sep"))
+if (!L.sep)
   {
   # Use the default, separate by whitespace char.
-  L("out") << L("arr");
+  L.out << L.arr;
   return;
   }
 
-L("len") = arraylength(L("arr"));
-if (L("len") <= 0)
+L.len = arraylength(L.arr);
+if (L.len <= 0)
   return;
 
-L("out") << L("arr")[0];
-L("ii") = 1;
-while (L("ii") < L("len"))
+L.out << L.arr[0];
+L.ii = 1;
+while (L.ii < L.len)
   {
-  L("out") << L("sep") << L("arr")[L("ii")];
-  ++L("ii");
+  L.out << L.sep << L.arr[L.ii];
+  ++L.ii;
   }
 }
 
@@ -3861,25 +3861,25 @@ while (L("ii") < L("len"))
 ## NOTE: Should be an NLP++ function.
 ##############
 
-strdepunct(L("str"))
+strdepunct(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
 #"depx.txt" << L("str") << "   <=>   ";
-L("str") = strsubst(L("str"),"'"," ");
-L("str") = strsubst(L("str"),"�"," ");	# 03/04/13 AM.
-L("str") = strsubst(L("str"),"."," ");
-L("str") = strsubst(L("str"),"-"," ");
-L("str") = strsubst(L("str"),"_"," ");
-L("str") = strsubst(L("str"),"#"," ");
-L("str") = strsubst(L("str"),","," ");
-L("str") = strsubst(L("str"),"("," ");
-L("str") = strsubst(L("str"),")"," ");
-L("str") = strsubst(L("str"),"/"," ");
-L("str") = strsubst(L("str"),"\"",0);	# 03/04/13 AM.
-L("str") = strclean(L("str"));
+L.str = strsubst(L.str,"'"," ");
+L.str = strsubst(L.str,"�"," ");	# 03/04/13 AM.
+L.str = strsubst(L.str,"."," ");
+L.str = strsubst(L.str,"-"," ");
+L.str = strsubst(L.str,"_"," ");
+L.str = strsubst(L.str,"#"," ");
+L.str = strsubst(L.str,","," ");
+L.str = strsubst(L.str,"("," ");
+L.str = strsubst(L.str,")"," ");
+L.str = strsubst(L.str,"/"," ");
+L.str = strsubst(L.str,"\"",0);	# 03/04/13 AM.
+L.str = strclean(L.str);
 #"depx.txt" << L("str") << "\n";
-return L("str");
+return L.str;
 }
 
 ##############
@@ -3889,19 +3889,19 @@ return L("str");
 ##############
 
 leftattr(
-	L("n"),	# Root of subtree.
-	L("attr")	# Name of attribute.
+	L.n,	# Root of subtree.
+	L.attr	# Name of attribute.
 	)
 {
-if (!L("attr"))
+if (!L.attr)
   return 0;
-L("val") = 0;
-while (L("n") && !L("val"))
+L.val = 0;
+while (L.n && !L.val)
   {
-  L("val") = pnvar(L("n"),L("attr"));
-  L("n") = pndown(L("n"));
+  L.val = pnvar(L.n,L.attr);
+  L.n = pndown(L.n);
   }
-return L("val");
+return L.val;
 }
 
 ##############
@@ -3911,29 +3911,29 @@ return L("val");
 ##############
 
 rightattr(
-	L("n"),	# Root of subtree.
-	L("attr")	# Name of attribute.
+	L.n,	# Root of subtree.
+	L.attr	# Name of attribute.
 	)
 {
-if (!L("n") || !L("attr"))
+if (!L.n || !L.attr)
   return 0;
-L("val") = pnvar(L("n"),L("attr"));
-if (L("val"))
-  return L("val");
-L("n") = pndown(L("n"));
+L.val = pnvar(L.n,L.attr);
+if (L.val)
+  return L.val;
+L.n = pndown(L.n);
 
-while (L("n") && !L("val"))
+while (L.n && !L.val)
   {
   # Get rightmost node in chain.
-  while (L("n"))
+  while (L.n)
     {
-	L("last") = L("n");
-	L("n") = pnnext(L("n"));
+	L.last = L.n;
+	L.n = pnnext(L.n);
 	}
-  L("val") = pnvar(L("last"),L("attr"));
-  L("n") = pndown(L("last"));
+  L.val = pnvar(L.last,L.attr);
+  L.n = pndown(L.last);
   }
-return L("val");
+return L.val;
 }
 
 ##############
@@ -3944,22 +3944,22 @@ return L("val");
 ##############
 
 getposition(
-	L("ii"),    # Positive integer.
-	L("arr")	# Array
+	L.ii,    # Positive integer.
+	L.arr	# Array
 	)
 {
-if (!L("ii") || !L("arr"))
+if (!L.ii || !L.arr)
   return 0;
 
-L("jj") = 0;
-while (!L("done"))
+L.jj = 0;
+while (!L.done)
   {
-  L("val") = L("arr")[L("jj")];
-  if (L("val") == L("ii"))
-    return L("jj");
-  if (!L("val"))
+  L.val = L.arr[L.jj];
+  if (L.val == L.ii)
+    return L.jj;
+  if (!L.val)
     return 0;
-  ++L("jj");
+  ++L.jj;
   }
 return 0;
 }
@@ -3971,19 +3971,19 @@ return 0;
 ## OPT:	Highly inefficient.
 ##############
 
-alphachars(L("str"))
+alphachars(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
-L("len") = strlength(L("str"));
-while (L("ii") < L("len"))
+L.len = strlength(L.str);
+while (L.ii < L.len)
   {
-  L("ch") = strpiece(L("str"),L("ii"),L("ii"));
-  if (strisalpha(L("ch")))
-    ++L("chars");
-  ++L("ii");
+  L.ch = strpiece(L.str,L.ii,L.ii);
+  if (strisalpha(L.ch))
+    ++L.chars;
+  ++L.ii;
   }
-return L("chars");
+return L.chars;
 }
 
 ##############
@@ -3994,21 +3994,21 @@ return L("chars");
 ##	May want an option for no space in returned string.
 ##############
 
-initials(L("str"))
+initials(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
 
-L("x") = split(L("str")," ");
-L("len") = arraylength(L("x"));
-L("inits") = strpiece(L("x")[0],0,0);
-++L("ii");
-while (L("ii") < L("len"))
+L.x = split(L.str," ");
+L.len = arraylength(L.x);
+L.inits = strpiece(L.x[0],0,0);
+++L.ii;
+while (L.ii < L.len)
   {
-  L("inits") = L("inits") + " " + strpiece(L("x")[L("ii")],0,0);
-  ++L("ii");
+  L.inits = L.inits + " " + strpiece(L.x[L.ii],0,0);
+  ++L.ii;
   }
-return L("inits");
+return L.inits;
 }
 
 ##############
@@ -4019,77 +4019,77 @@ return L("inits");
 ##############
 
 percentrnd(
-	L("top"),	# Numerator
-	L("bot"),	# Denominator
-	L("n")		# Decimal places
+	L.top,	# Numerator
+	L.bot,	# Denominator
+	L.n		# Decimal places
 	)
 {
 # Handle one place only, for now.
-L("n") = 1;
+L.n = 1;
 
-if (!L("top") || !L("bot"))
+if (!L.top || !L.bot)
   return "   0%";
-if (L("top") >= L("bot"))
+if (L.top >= L.bot)
   return " 100% ";
 
-L("pct") = 100.0 * L("top") / L("bot");
-L("h") = num(L("pct"));
-L("d") = L("pct") - L("h");
+L.pct = 100.0 * L.top / L.bot;
+L.h = num(L.pct);
+L.d = L.pct - L.h;
 
 #if (L("h") < 10)
 #  L("hs") = " " + str(L("h"));
 #else
 #  L("hs") = str(L("h"));
 
-L("ds") = str(L("d"));
-L("len") = strlength(L("ds"));
+L.ds = str(L.d);
+L.len = strlength(L.ds);
 # Get rid of 0. part.
-L("ds") = strpiece(L("ds"),2,L("len")-1);
-L("len") = L("len") - 2;
+L.ds = strpiece(L.ds,2,L.len-1);
+L.len = L.len - 2;
 
-L("ii") = L("len") - 1;
-L("inc") = 0;	# Whether to increment current digit.
-while (L("ii") > 0)
+L.ii = L.len - 1;
+L.inc = 0;	# Whether to increment current digit.
+while (L.ii > 0)
   {
-  L("ch") = strpiece(L("ds"),L("ii"),L("ii"));
-  L("cn") = num(L("ch"));
-  if (L("inc"))
-    ++L("cn");
-  if (L("cn") >= 10)
+  L.ch = strpiece(L.ds,L.ii,L.ii);
+  L.cn = num(L.ch);
+  if (L.inc)
+    ++L.cn;
+  if (L.cn >= 10)
     {
-	L("cn") = 0;
-	L("inc") = 1;
+	L.cn = 0;
+	L.inc = 1;
 	}
-  else if (L("cn") >= 5)
-    L("inc") = 1;
+  else if (L.cn >= 5)
+    L.inc = 1;
   else
-    L("inc") = 0;
-  L("ch") = str(L("cn"));	# Convert rounded digit.
+    L.inc = 0;
+  L.ch = str(L.cn);	# Convert rounded digit.
   
-  if (L("ii") == L("n"))	# Got number of places.
+  if (L.ii == L.n)	# Got number of places.
     {
 	# Compute and return.
-	if (L("n") == 1 && L("ch") == "0" && L("inc"))
+	if (L.n == 1 && L.ch == "0" && L.inc)
 	  {
 	  # Increment the whole number.
-	  ++L("h");
-	  if (L("h") >= 100)
+	  ++L.h;
+	  if (L.h >= 100)
 	    return "100% ";
-	  if (L("h") >= 10)
-	    return " " + str(L("h")) + ".0%";
-	  return str(L("h")) + ".0%";
+	  if (L.h >= 10)
+	    return " " + str(L.h) + ".0%";
+	  return str(L.h) + ".0%";
 	  }
-	if (L("n") == 1)
+	if (L.n == 1)
 	  {
-	  if (L("h") < 10)
-	    return " " + str(L("h")) + "." + L("ch") + "%";
-	  return str(L("h")) + "." + L("ch") + "%";
+	  if (L.h < 10)
+	    return " " + str(L.h) + "." + L.ch + "%";
+	  return str(L.h) + "." + L.ch + "%";
 	  }
 	return "0";  # Not handled.
 	}
-  --L("ii");
+  --L.ii;
   }
-return str(L("pct"));
+return str(L.pct);
 }
 
 ###########################################################
@@ -4097,18 +4097,18 @@ return str(L("pct"));
 # Subj:	Normalize a numeric string to three or more places.
 #	Add leading zeros as needed.
 ###########################################################
-threenorm(L("str"))
+threenorm(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
-L("len") = strlength(L("str"));
-if (L("len") == 0)
+L.len = strlength(L.str);
+if (L.len == 0)
   return 0;
-if (L("len") == 1)
-  return "00" + L("str");
-if (L("len") == 2)
-  return "0" + L("str");
-return L("str");
+if (L.len == 1)
+  return "00" + L.str;
+if (L.len == 2)
+  return "0" + L.str;
+return L.str;
 }
 
 ###########################################################
@@ -4117,16 +4117,16 @@ return L("str");
 #	Add leading zeros as needed.
 ###########################################################
 
-twonorm(L("str"))
+twonorm(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
-L("len") = strlength(L("str"));
-if (L("len") == 0)
+L.len = strlength(L.str);
+if (L.len == 0)
   return 0;
-if (L("len") == 1)
-  return "0" + L("str");
-return L("str");
+if (L.len == 1)
+  return "0" + L.str;
+return L.str;
 }
 
 
@@ -4137,25 +4137,25 @@ return L("str");
 ###########################################################
 
 PAD(
-	L("str"),	# Given string to fill out.
-	L("places"), # Number of places to fill out to.
-	L("ch")		# Character to use in filling.
+	L.str,	# Given string to fill out.
+	L.places, # Number of places to fill out to.
+	L.ch		# Character to use in filling.
 	)
 {
-if (!L("places") || !L("ch")) return 0;
-if (L("places") > 100) return 0;	# Too much nonsense.
+if (!L.places || !L.ch) return 0;
+if (L.places > 100) return 0;	# Too much nonsense.
 
-if (!L("str"))
-  L("len") = 0;
+if (!L.str)
+  L.len = 0;
 else
-  L("len") = strlength(L("str"));
+  L.len = strlength(L.str);
 
-while (L("len") < L("places"))
+while (L.len < L.places)
   {
-  L("ss") = L("ch") + L("ss");
-  ++L("len");
+  L.ss = L.ch + L.ss;
+  ++L.len;
   }
-return L("ss");
+return L.ss;
 }
 
 ###########################################################
@@ -4166,29 +4166,29 @@ return L("ss");
 ###########################################################
 
 convals(
-	L("con"),	# Concept to look in.
-	L("key")	# Attribute key.
+	L.con,	# Concept to look in.
+	L.key	# Attribute key.
 	)
 {
-if (!L("con") || !L("key"))
+if (!L.con || !L.key)
   return 0;
-if (!(L("attr") = findattr(L("con"),L("key"))))
+if (!(L.attr = findattr(L.con,L.key)))
   return 0;
-if (!(L("val") = attrvals(L("attr"))))
+if (!(L.val = attrvals(L.attr)))
   return 0;
 
-L("cons") = 0;	# Build array of cons.
-L("ii") = 0;	# Count for array.
-while (L("val"))
+L.cons = 0;	# Build array of cons.
+L.ii = 0;	# Count for array.
+while (L.val)
   {
-  if (L("c") = getconval(L("val")))
+  if (L.c = getconval(L.val))
     {
-	L("cons")[L("ii")] = L("c");
-	++L("ii");
+	L.cons[L.ii] = L.c;
+	++L.ii;
 	}
-  L("val") = nextval(L("val"));
+  L.val = nextval(L.val);
   }
-return L("cons");
+return L.cons;
 }
 ###########################################################
 ### STRVALS
@@ -4198,29 +4198,29 @@ return L("cons");
 ###########################################################
 
 strvals(
-	L("con"),	# Concept to look in.
-	L("key")	# Attribute key.
+	L.con,	# Concept to look in.
+	L.key	# Attribute key.
 	)
 {
-if (!L("con") || !L("key"))
+if (!L.con || !L.key)
   return 0;
-if (!(L("attr") = findattr(L("con"),L("key"))))
+if (!(L.attr = findattr(L.con,L.key)))
   return 0;
-if (!(L("val") = attrvals(L("attr"))))
+if (!(L.val = attrvals(L.attr)))
   return 0;
 
-L("cons") = 0;	# Build array of cons.
-L("ii") = 0;	# Count for array.
-while (L("val"))
+L.cons = 0;	# Build array of cons.
+L.ii = 0;	# Count for array.
+while (L.val)
   {
-  if (L("c") = getstrval(L("val")))
+  if (L.c = getstrval(L.val))
     {
-	L("cons")[L("ii")] = L("c");
-	++L("ii");
+	L.cons[L.ii] = L.c;
+	++L.ii;
 	}
-  L("val") = nextval(L("val"));
+  L.val = nextval(L.val);
   }
-return L("cons");
+return L.cons;
 }
 
 
@@ -4232,33 +4232,33 @@ return L("cons");
 ###########################################################
 
 convalsmax(
-	L("con"),	# Concept to look in.
-	L("key"),	# Attribute key.
-	L("max")	# Maximum number of allowed values.
+	L.con,	# Concept to look in.
+	L.key,	# Attribute key.
+	L.max	# Maximum number of allowed values.
 	)
 {
-if (!L("con") || !L("key"))
+if (!L.con || !L.key)
   return 0;
-if (!(L("attr") = findattr(L("con"),L("key"))))
+if (!(L.attr = findattr(L.con,L.key)))
   return 0;
-if (!(L("val") = attrvals(L("attr"))))
+if (!(L.val = attrvals(L.attr)))
   return 0;
 
-L("cons") = 0;	# Build array of cons.
-L("ii") = 0;	# Count for array.
-while (L("val"))
+L.cons = 0;	# Build array of cons.
+L.ii = 0;	# Count for array.
+while (L.val)
   {
-  if (L("c") = getconval(L("val")))
+  if (L.c = getconval(L.val))
     {
-	L("cons")[L("ii")] = L("c");
-	++L("ii");
+	L.cons[L.ii] = L.c;
+	++L.ii;
 	}
-  L("val") = nextval(L("val"));
+  L.val = nextval(L.val);
   }
 
-if (L("ii") > L("max"))
-  L("cons") = 0;
-return L("cons");
+if (L.ii > L.max)
+  L.cons = 0;
+return L.cons;
 }
 
 
@@ -4270,33 +4270,33 @@ return L("cons");
 ###########################################################
 
 namestolist(
-	L("pns"),	# Array of nodes.
-	L("count")	# Array length.
+	L.pns,	# Array of nodes.
+	L.count	# Array length.
 	)
 {
-if (!L("pns") || !L("count"))
+if (!L.pns || !L.count)
   return 0;
 
-L("ii") = 0;
-L("names") = 0;
-while (L("ii") < L("count"))
+L.ii = 0;
+L.names = 0;
+while (L.ii < L.count)
   {
-  L("n") = L("pns")[L("ii")];
-  L("last") = pnvar(L("n"),"lastname text");
-  if (L("last"))
-    L("last") = strtolower(L("last"));
-  L("names") = qaddstr(L("last"),L("names"));
-  L("first") = pnvar(L("n"),"firstname text");
-  if (L("first"))
-    L("first") = strtolower(L("first"));
-  L("names") = qaddstr(L("first"),L("names"));
-  L("mid") = pnvar(L("n"),"middlename text");
-  if (L("mid"))
-    L("mid") = strtolower(L("mid"));
-  L("names") = qaddstr(L("mid"),L("names"));
-  ++L("ii");
+  L.n = L.pns[L.ii];
+  L.last = pnvar(L.n,"lastname text");
+  if (L.last)
+    L.last = strtolower(L.last);
+  L.names = qaddstr(L.last,L.names);
+  L.first = pnvar(L.n,"firstname text");
+  if (L.first)
+    L.first = strtolower(L.first);
+  L.names = qaddstr(L.first,L.names);
+  L.mid = pnvar(L.n,"middlename text");
+  if (L.mid)
+    L.mid = strtolower(L.mid);
+  L.names = qaddstr(L.mid,L.names);
+  ++L.ii;
   }
-return L("names");
+return L.names;
 }
 
 
@@ -4309,40 +4309,40 @@ return L("names");
 ###########################################################
 
 unioncons(
-	L("c1"),
-	L("c2")
+	L.c1,
+	L.c2
 	)
 {
-if (!L("c1") && !L("c2"))
+if (!L.c1 && !L.c2)
   return 0;
 
-L("arr") = 0;	# New array.
+L.arr = 0;	# New array.
 
 # Build array from first.
-L("len") = 0;
-if (L("c1"))
-  L("len") = arraylength(L("c1"));
-L("ii") = 0;
-while (L("ii") < L("len"))
+L.len = 0;
+if (L.c1)
+  L.len = arraylength(L.c1);
+L.ii = 0;
+while (L.ii < L.len)
   {
-  L("c") = L("c1")[L("ii")];
-  L("arr") = qaddvalue(L("c"),L("arr"));
-  ++L("ii");
+  L.c = L.c1[L.ii];
+  L.arr = qaddvalue(L.c,L.arr);
+  ++L.ii;
   }
 
 # Build array from second.
-L("len") = 0;
-if (L("c2"))
-  L("len") = arraylength(L("c2"));
-L("ii") = 0;
-while (L("ii") < L("len"))
+L.len = 0;
+if (L.c2)
+  L.len = arraylength(L.c2);
+L.ii = 0;
+while (L.ii < L.len)
   {
-  L("c") = L("c2")[L("ii")];
-  L("arr") = qaddvalue(L("c"),L("arr"));
-  ++L("ii");
+  L.c = L.c2[L.ii];
+  L.arr = qaddvalue(L.c,L.arr);
+  ++L.ii;
   }
 
-return L("arr");
+return L.arr;
 }
 
 ########
@@ -4351,28 +4351,28 @@ return L("arr");
 # RET:	Array representing intersection.
 # NOTE:	Caller should make sure arrays are DEDUP'ed.
 ########
-intersect(L("arr1"),L("arr2"))
+intersect(L.arr1,L.arr2)
 {
-if (!L("arr1") || !L("arr2"))
+if (!L.arr1 || !L.arr2)
   return 0;
 #L("arr1") = dedup(L("arr1"));
 #L("arr2") = dedup(L("arr2"));
-L("len1") = arraylength(L("arr1"));
+L.len1 = arraylength(L.arr1);
 #L("len2") = arraylength(L("arr2"));
-L("ii") = 0;
-L("newarr") = 0;
-L("len") = 0; # Length of new array.
-while (L("ii") < L("len1"))
+L.ii = 0;
+L.newarr = 0;
+L.len = 0; # Length of new array.
+while (L.ii < L.len1)
   {
-  L("val") = L("arr1")[L("ii")];
-  if (valinarray(L("val"),L("arr2")))
+  L.val = L.arr1[L.ii];
+  if (valinarray(L.val,L.arr2))
 	  {
-	  L("newarr")[L("len")] = L("val");	# Add new val.
-	  ++L("len");
+	  L.newarr[L.len] = L.val;	# Add new val.
+	  ++L.len;
 	  }
-  ++L("ii");
+  ++L.ii;
   }
-return L("newarr");
+return L.newarr;
 }
 
 ###########################################################
@@ -4383,23 +4383,23 @@ return L("newarr");
 ###########################################################
 
 intersectcount(
-	L("a1"),
-	L("a2")
+	L.a1,
+	L.a2
 	)
 {
-if (!L("a1") || !L("a2"))
+if (!L.a1 || !L.a2)
   return 0;
 
-L("len1") = arraylength(L("a1"));
-L("ii") = 0;
-while (L("ii") < L("len1"))
+L.len1 = arraylength(L.a1);
+L.ii = 0;
+while (L.ii < L.len1)
   {
-  L("e") = L("a1")[L("ii")];
-  if (valinarray(L("e"),L("a2")))
-    ++L("matches");
-  ++L("ii");
+  L.e = L.a1[L.ii];
+  if (valinarray(L.e,L.a2))
+    ++L.matches;
+  ++L.ii;
   }
-return L("matches");
+return L.matches;
 }
 
 ########
@@ -4410,30 +4410,30 @@ return L("matches");
 # WARN:	Compiling the word UNION conflicts with C++ type name.
 ########
 
-unionx(L("arr1"),L("arr2"))
+unionx(L.arr1,L.arr2)
 {
-if (!L("arr1"))
-  return L("arr2");
-if (!L("arr2"))
-  return L("arr1");
+if (!L.arr1)
+  return L.arr2;
+if (!L.arr2)
+  return L.arr1;
 
-L("len1") = arraylength(L("arr1"));
-L("len2") = arraylength(L("arr2"));
-L("union") = L("arr1");	# COPY one array.
+L.len1 = arraylength(L.arr1);
+L.len2 = arraylength(L.arr2);
+L.union = L.arr1;	# COPY one array.
 
-L("ii") = 0;
-while (L("ii") < L("len2"))
+L.ii = 0;
+while (L.ii < L.len2)
   {
-  L("val") = L("arr2")[L("ii")];
-  if (!valinarray(L("val"),L("union")))
+  L.val = L.arr2[L.ii];
+  if (!valinarray(L.val,L.union))
     {
 	# Add to union.
-	L("union")[L("len1")] = L("val");
-	++L("len1");
+	L.union[L.len1] = L.val;
+	++L.len1;
 	}
-  ++L("ii");
+  ++L.ii;
   }
-return L("union");
+return L.union;
 }
 
 ########
@@ -4442,28 +4442,28 @@ return L("union");
 # RET:	Uniqued array.
 ########
 
-dedup(L("arr"))
+dedup(L.arr)
 {
-if (!L("arr"))
+if (!L.arr)
   return 0;
-L("len") = arraylength(L("arr"));
-if (L("len") == 1)
-  return L("arr");
-L("dedup") = L("arr")[0];
-L("len1") = 1;
-L("ii") = 1;
-while (L("ii") < L("len"))
+L.len = arraylength(L.arr);
+if (L.len == 1)
+  return L.arr;
+L.dedup = L.arr[0];
+L.len1 = 1;
+L.ii = 1;
+while (L.ii < L.len)
   {
-  L("val") = L("arr")[L("ii")];
-  if (!valinarray(L("val"),L("dedup")))
+  L.val = L.arr[L.ii];
+  if (!valinarray(L.val,L.dedup))
     {
 	# Add to array.
-	L("dedup")[L("len1")] = L("val");
-	++L("len1");
+	L.dedup[L.len1] = L.val;
+	++L.len1;
 	}
-  ++L("ii");
+  ++L.ii;
   }
-return L("dedup");
+return L.dedup;
 }
 
 ###########################################################
@@ -4473,19 +4473,19 @@ return L("dedup");
 ###########################################################
 
 valinarray(
-	L("val"),
-	L("arr")
+	L.val,
+	L.arr
 	)
 {
-if (!L("val") || !L("arr"))
+if (!L.val || !L.arr)
   return 0;
-L("len") = arraylength(L("arr"));
-while (L("ii") < L("len"))
+L.len = arraylength(L.arr);
+while (L.ii < L.len)
   {
-  L("e") = L("arr")[L("ii")];
-  if (L("e") == L("val"))
+  L.e = L.arr[L.ii];
+  if (L.e == L.val)
     return 1;
-  ++L("ii");
+  ++L.ii;
   }
 return 0;
 }
@@ -4499,31 +4499,31 @@ return 0;
 ###########################################################
 
 cwords(
-	L("con"),	# Concept
-	L("key")	# Attribute name.
+	L.con,	# Concept
+	L.key	# Attribute name.
 	)
 {
-if (!L("con") || !L("key"))
+if (!L.con || !L.key)
   return 0;
 
-L("attr") = findattr(L("con"),L("key"));
-if (!L("attr"))
+L.attr = findattr(L.con,L.key);
+if (!L.attr)
   return 0;
 
-L("val") = attrvals(L("attr"));
+L.val = attrvals(L.attr);
 
 # If there are attribute values, build string.
-L("str") = 0;
-while (L("val"))
+L.str = 0;
+while (L.val)
   {
-  L("c") = getconval(L("val"));	# Word concept.
-  if (L("str"))
-    L("str") = L("str") + " " + conceptname(L("c"));
+  L.c = getconval(L.val);	# Word concept.
+  if (L.str)
+    L.str = L.str + " " + conceptname(L.c);
   else
-    L("str") = conceptname(L("c"));
-  L("val") = nextval(L("val"));
+    L.str = conceptname(L.c);
+  L.val = nextval(L.val);
   }
-return L("str");
+return L.str;
 }
 
 ###########################################################
@@ -4532,22 +4532,22 @@ return L("str");
 # RET:	Array of dict concepts.
 ###########################################################
 
-wordstodict(L("words"))
+wordstodict(L.words)
 {
-if (!L("words"))
+if (!L.words)
   return 0;
-L("len") = arraylength(L("words"));
-while (L("ii") < L("len"))
+L.len = arraylength(L.words);
+while (L.ii < L.len)
   {
-  L("w") = L("words")[L("ii")];
-  if (L("w"))
-    L("c") = dictfindword(L("w"));
+  L.w = L.words[L.ii];
+  if (L.w)
+    L.c = dictfindword(L.w);
   else
-    L("c") = 0;
-  L("arr")[L("ii")] = L("c");
-  ++L("ii");
+    L.c = 0;
+  L.arr[L.ii] = L.c;
+  ++L.ii;
   }
-return L("arr");
+return L.arr;
 }
 
 
@@ -4557,27 +4557,27 @@ return L("arr");
 ###########################################################
 
 wordstoconvals(
-	L("words"),	# Array of words.
-	L("key")	# Attribute key to lookup.
+	L.words,	# Array of words.
+	L.key	# Attribute key to lookup.
 	)
 {
-if (!L("words") || !L("key"))
+if (!L.words || !L.key)
   return 0;
-L("len") = arraylength(L("words"));
-L("ii") = 0;
-L("cons") = 0;
+L.len = arraylength(L.words);
+L.ii = 0;
+L.cons = 0;
 #if (G("dev")) "xxx.txt" << "wordstoconvals: len=" << L("len") << "\n";
-while (L("ii") < L("len"))
+while (L.ii < L.len)
   {
-  L("w") = strtolower(L("words")[L("ii")]);
-  L("c") = dictfindword(L("w"));
+  L.w = strtolower(L.words[L.ii]);
+  L.c = dictfindword(L.w);
 #  if (L("c"))
 #    if (G("dev")) "xxx.txt" << "got word=" << L("w") << "\n";
-  L("vs") = convalsmax(L("c"),L("key"),9);
-  L("cons") = unioncons(L("cons"),L("vs"));
-  ++L("ii");
+  L.vs = convalsmax(L.c,L.key,9);
+  L.cons = unioncons(L.cons,L.vs);
+  ++L.ii;
   }
-return L("cons");
+return L.cons;
 }
 
 
@@ -4587,26 +4587,26 @@ return L("cons");
 # NOTE:	Assume nonempty values.
 ###########################################################
 
-updatearray(L("arr1"),L("arr2"))
+updatearray(L.arr1,L.arr2)
 {
-if (!L("arr2"))
-  return L("arr1");
-if (!L("arr1"))
-  return L("arr2");
+if (!L.arr2)
+  return L.arr1;
+if (!L.arr1)
+  return L.arr2;
 
-L("len1") = arraylength(L("arr1"));
-L("len2") = arraylength(L("arr2"));
-L("ii") = L("len1");
-L("jj") = 0;
-while (L("jj") < L("len2"))
+L.len1 = arraylength(L.arr1);
+L.len2 = arraylength(L.arr2);
+L.ii = L.len1;
+L.jj = 0;
+while (L.jj < L.len2)
   {
   # Add value.
   # OPT: Needs optimization.
-  L("arr1")[L("ii")] = L("arr2")[L("jj")];
-  ++L("ii");
-  ++L("jj");
+  L.arr1[L.ii] = L.arr2[L.jj];
+  ++L.ii;
+  ++L.jj;
   }
-return L("arr1");
+return L.arr1;
 }
 
 ###########################################################
@@ -4621,23 +4621,23 @@ return L("arr1");
 # NLP++:	Should be a built-in function.
 ###########################################################
 
-pnrpushuniq(L("n"),L("key"),L("arr"))
+pnrpushuniq(L.n,L.key,L.arr)
 {
-if (!L("n") || !L("key")) return 0;
-if (!L("arr")) return 1;
+if (!L.n || !L.key) return 0;
+if (!L.arr) return 1;
 
-L("len") = arraylength(L("arr"));
-L("ii") = 0;
-while (L("vv") = L("arr")[L("ii")])
+L.len = arraylength(L.arr);
+L.ii = 0;
+while (L.vv = L.arr[L.ii])
   {
 #  "xxxx.txt" << pnvar(L("n"),L("key")) << "\n";
 #  "xxxx.txt" << "val=" << L("vv") << "\n";
-  if (!valinarray(L("vv"),pnvar(L("n"),L("key")) ) ) # If not redundant.  # FIX. # 12/19/14 AM.
-    pnrpushval(L("n"),L("key"),L("vv"));
+  if (!valinarray(L.vv,pnvar(L.n,L.key) ) ) # If not redundant.  # FIX. # 12/19/14 AM.
+    pnrpushval(L.n,L.key,L.vv);
 	# FIX.	# 12/22/14 AM.
-  ++L("ii");
+  ++L.ii;
   }
-return L("arr1");
+return L.arr1;
 }
 
 ###########################################################
@@ -4650,29 +4650,29 @@ return L("arr1");
 # OPT:	See pnpushuniq	# 12/17/14 AM.
 ###########################################################
 
-updatearrayuniq(L("arr1"),L("arr2"))
+updatearrayuniq(L.arr1,L.arr2)
 {
-if (!L("arr2"))
-  return L("arr1");
-if (!L("arr1"))
-  return L("arr2");
+if (!L.arr2)
+  return L.arr1;
+if (!L.arr1)
+  return L.arr2;
 
-L("len1") = arraylength(L("arr1"));
-L("len2") = arraylength(L("arr2"));
-L("ii") = L("len1");
-L("jj") = 0;
-while (L("jj") < L("len2"))
+L.len1 = arraylength(L.arr1);
+L.len2 = arraylength(L.arr2);
+L.ii = L.len1;
+L.jj = 0;
+while (L.jj < L.len2)
   {
   # OPT: Needs optimization.
-  L("v") = L("arr2")[L("jj")];
-  if (L("v") && !valinarray(L("v"),L("arr1")) ) # If not redundant.
+  L.v = L.arr2[L.jj];
+  if (L.v && !valinarray(L.v,L.arr1) ) # If not redundant.
     {
-    L("arr1")[L("ii")] = L("arr2")[L("jj")];
-    ++L("ii");
+    L.arr1[L.ii] = L.arr2[L.jj];
+    ++L.ii;
     }
-  ++L("jj");
+  ++L.jj;
   }
-return L("arr1");
+return L.arr1;
 }
 
 ###########################################################
@@ -4683,24 +4683,24 @@ return L("arr1");
 ###########################################################
 
 xferarray(
-	L("to"),	# Node to merge to.
-	L("field"),	# Field to merge to.
-	L("arr")	# Array to add in.
+	L.to,	# Node to merge to.
+	L.field,	# Field to merge to.
+	L.arr	# Array to add in.
 	)
 {
-if (!L("to"))
+if (!L.to)
   return 0;
 
 
-L("x") = pnvar(L("to"),L("field"));
+L.x = pnvar(L.to,L.field);
 
-if (!L("field") || !L("arr"))
-  return L("x");
+if (!L.field || !L.arr)
+  return L.x;
 
-pnreplaceval(L("to"),L("field"),
-	updatearray(L("x"),L("arr")) );
-L("x") = pnvar(L("to"),L("field"));
-return L("x");
+pnreplaceval(L.to,L.field,
+	updatearray(L.x,L.arr) );
+L.x = pnvar(L.to,L.field);
+return L.x;
 }
 
 ###########################################################
@@ -4714,21 +4714,21 @@ return L("x");
 ###########################################################
 
 xferarrayuniq(
-	L("to"),	# Node to merge to.
-	L("field"),	# Field to merge to.
-	L("arr")	# Array to add in.
+	L.to,	# Node to merge to.
+	L.field,	# Field to merge to.
+	L.arr	# Array to add in.
 	)
 {
-if (!L("to"))
+if (!L.to)
   return 0;
 
 
-L("x") = pnvar(L("to"),L("field"));
+L.x = pnvar(L.to,L.field);
 
-if (!L("field") || !L("arr"))
+if (!L.field || !L.arr)
   return 1;	# Already there.	# 12/17/14 AM.
 
-pnreplaceval(L("to"),L("field"),updatearrayuniq(L("x"),L("arr")) );
+pnreplaceval(L.to,L.field,updatearrayuniq(L.x,L.arr) );
 #L("x") = pnvar(L("to"),L("field"));
 #return L("x");
 return 1;	# [OPT]	# 12/17/14 AM.
@@ -4741,72 +4741,72 @@ return 1;	# [OPT]	# 12/17/14 AM.
 ##############
 
 convertwordnum(
-	L("str")	# Single word for now.
+	L.str	# Single word for now.
 	)
 {
-if (!L("str"))
+if (!L.str)
   return 0;  # what about "ZERO".
-L("str") = str(L("str"));	# Make sure it's a string.
-L("str") = strtolower(L("str"));
-if (L("str") == "one")
+L.str = str(L.str);	# Make sure it's a string.
+L.str = strtolower(L.str);
+if (L.str == "one")
   return 1;
-if (L("str") == "two")
+if (L.str == "two")
   return 2;
-if (L("str") == "three")
+if (L.str == "three")
   return 3;
-if (L("str") == "four")
+if (L.str == "four")
   return 4;
-if (L("str") == "five")
+if (L.str == "five")
   return 5;
-if (L("str") == "six")
+if (L.str == "six")
   return 6;
-if (L("str") == "seven")
+if (L.str == "seven")
   return 7;
-if (L("str") == "eight")
+if (L.str == "eight")
   return 8;
-if (L("str") == "nine")
+if (L.str == "nine")
   return 9;
-if (L("str") == "ten")
+if (L.str == "ten")
   return 10;
-if (L("str") == "eleven")
+if (L.str == "eleven")
   return 11;
-if (L("str") == "twelve")
+if (L.str == "twelve")
   return 12;
-if (L("str") == "thirteen")
+if (L.str == "thirteen")
   return 13;
-if (L("str") == "fourteen")
+if (L.str == "fourteen")
   return 14;
-if (L("str") == "fifteen")
+if (L.str == "fifteen")
   return 15;
-if (L("str") == "sixteen")
+if (L.str == "sixteen")
   return 16;
-if (L("str") == "seventeen")
+if (L.str == "seventeen")
   return 17;
-if (L("str") == "eighteen")
+if (L.str == "eighteen")
   return 18;
-if (L("str") == "nineteen")
+if (L.str == "nineteen")
   return 19;
-if (L("str") == "twenty")
+if (L.str == "twenty")
   return 20;
-if (L("str") == "thirty")
+if (L.str == "thirty")
   return 30;
-if (L("str") == "forty")
+if (L.str == "forty")
   return 40;
-if (L("str") == "fifty")
+if (L.str == "fifty")
   return 50;
-if (L("str") == "sixty")
+if (L.str == "sixty")
   return 60;
-if (L("str") == "seventy")
+if (L.str == "seventy")
   return 70;
-if (L("str") == "eighty")
+if (L.str == "eighty")
   return 80;
-if (L("str") == "ninety")
+if (L.str == "ninety")
   return 90;
-if (L("str") == "hundred")
+if (L.str == "hundred")
   return 100;
-if (L("str") == "thousand")
+if (L.str == "thousand")
   return 1000;
-if (L("str") == "million")
+if (L.str == "million")
   return 100000;
 return 0;
 }
@@ -4818,17 +4818,17 @@ return 0;
 ###########################################################
 
 nodearrayadd(
-	L("node"),
-	L("nm"),	# Name of array variable.
-	L("len"),	# Length of array.
-	L("val")	# Value to add at end.
+	L.node,
+	L.nm,	# Name of array variable.
+	L.len,	# Length of array.
+	L.val	# Value to add at end.
 	)
 {
-if (!L("node") || !L("nm"))
+if (!L.node || !L.nm)
   return;
-L("arr") = pnvar(L("node"),L("nm"));
-L("arr")[L("len")] = L("val");
-pnreplaceval(L("node"),L("nm"),L("arr"));
+L.arr = pnvar(L.node,L.nm);
+L.arr[L.len] = L.val;
+pnreplaceval(L.node,L.nm,L.arr);
 }
 
 
@@ -4841,35 +4841,35 @@ pnreplaceval(L("node"),L("nm"),L("arr"));
 ##############
 
 nodearrayadduniq(
-	L("x"),	# Node with array.
-	L("field"),	# Name of array variable.
-	L("val")
+	L.x,	# Node with array.
+	L.field,	# Name of array variable.
+	L.val
 	)
 {
-if (!L("x") || !L("field") || !L("val"))
+if (!L.x || !L.field || !L.val)
   return;
 
-L("arr") = pnvar(L("x"),L("field"));
-if (!L("arr"))	# Var not there yet.
+L.arr = pnvar(L.x,L.field);
+if (!L.arr)	# Var not there yet.
   {
-  pnreplaceval(L("x"),L("field"),L("val"));
+  pnreplaceval(L.x,L.field,L.val);
   return;
   }
 
 # Traverse array to the end.
 # If value not already present, add it.
-L("ii") = 0;
-while (L("v") = L("arr")[L("ii")] )
+L.ii = 0;
+while (L.v = L.arr[L.ii] )
   {
-  if (L("v") == L("val"))
+  if (L.v == L.val)
     return;	# Found matching value.
-  ++L("ii");
+  ++L.ii;
   }
 # Reached end, didn't find matching value.
-L("arr")[L("ii")] = L("val");
+L.arr[L.ii] = L.val;
 
 # Place array back into node.
-pnreplaceval(L("x"),L("field"),L("arr"));
+pnreplaceval(L.x,L.field,L.arr);
 }
 
 
@@ -4878,16 +4878,16 @@ pnreplaceval(L("x"),L("field"),L("arr"));
 # Subj:	Clean extra space etc.
 ###########################################################
 
-cleantext(L("str"))
+cleantext(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
-L("str") = strsubst(L("str"),"\""," ");
-L("str") = strsubst(L("str"),","," ");
-L("str") = strsubst(L("str"),"    "," ");
-L("str") = strsubst(L("str"),"   "," ");
-L("str") = strsubst(L("str"),"  "," ");
-return L("str");
+L.str = strsubst(L.str,"\""," ");
+L.str = strsubst(L.str,","," ");
+L.str = strsubst(L.str,"    "," ");
+L.str = strsubst(L.str,"   "," ");
+L.str = strsubst(L.str,"  "," ");
+return L.str;
 }
 
 
@@ -4896,70 +4896,70 @@ return L("str");
 ## RET: Return 1 for "I", 2 for "II", etc. 0 for non-roman.
 ##############
 romantonum(
-	L("str")	# Roman numberal.
+	L.str	# Roman numberal.
 	)
 {
-if (!L("str"))
+if (!L.str)
   return 0;	#
-L("str") = str(L("str"));	# Make sure it's a string.
-L("str") = strtoupper(L("str"));
-if (L("str") == "I")
+L.str = str(L.str);	# Make sure it's a string.
+L.str = strtoupper(L.str);
+if (L.str == "I")
   return 1;
-if (L("str") == "II")
+if (L.str == "II")
   return 2;
-if (L("str") == "III")
+if (L.str == "III")
   return 3;
-if (L("str") == "IV")
+if (L.str == "IV")
   return 4;
-if (L("str") == "V")
+if (L.str == "V")
   return 5;
-if (L("str") == "VI")
+if (L.str == "VI")
   return 6;
-if (L("str") == "VII")
+if (L.str == "VII")
   return 7;
-if (L("str") == "VIII")
+if (L.str == "VIII")
   return 8;
-if (L("str") == "IX")
+if (L.str == "IX")
   return 9;
-if (L("str") == "X")
+if (L.str == "X")
   return 10;
-if (L("str") == "XI")
+if (L.str == "XI")
   return 11;
-if (L("str") == "XII")
+if (L.str == "XII")
   return 12;
-if (L("str") == "XIII")
+if (L.str == "XIII")
   return 13;
-if (L("str") == "XIV")
+if (L.str == "XIV")
   return 14;
-if (L("str") == "XV")
+if (L.str == "XV")
   return 15;
-if (L("str") == "XVI")
+if (L.str == "XVI")
   return 16;
-if (L("str") == "XVII")
+if (L.str == "XVII")
   return 17;
-if (L("str") == "XVIII")
+if (L.str == "XVIII")
   return 18;
-if (L("str") == "XIX")
+if (L.str == "XIX")
   return 19;
-if (L("str") == "XX")
+if (L.str == "XX")
   return 20;
-if (L("str") == "XXX")
+if (L.str == "XXX")
   return 30;
-if (L("str") == "XL")
+if (L.str == "XL")
   return 40;
-if (L("str") == "L")
+if (L.str == "L")
   return 50;
-if (L("str") == "LX")
+if (L.str == "LX")
   return 60;
-if (L("str") == "LXX")
+if (L.str == "LXX")
   return 70;
-if (L("str") == "LXXX")
+if (L.str == "LXXX")
   return 80;
-if (L("str") == "XC")
+if (L.str == "XC")
   return 90;
-if (L("str") == "C")
+if (L.str == "C")
   return 100;
-if (L("str") == "M")
+if (L.str == "M")
   return 1000;
 return 0;
 }
@@ -4972,16 +4972,16 @@ return 0;
 # NOTE:	  For finding meeting point of two concept paths, etc.
 ########
 
-conceptpatharray(L("cc"))
+conceptpatharray(L.cc)
 {
-if (!L("cc")) return 0;
-L("arr")[0] = L("cc");
-L("ii") = 0;	# Index.
-while (L("cc") = up(L("cc")) )
+if (!L.cc) return 0;
+L.arr[0] = L.cc;
+L.ii = 0;	# Index.
+while (L.cc = up(L.cc) )
   {
-  L("arr")[++L("ii")] = L("cc");
+  L.arr[++L.ii] = L.cc;
   }
-return L("arr");
+return L.arr;
 }
 
 
@@ -4992,25 +4992,25 @@ return L("arr");
 # NOTE:	  For finding meeting point of two concept paths, etc.
 ########
 
-matcharrays(L("aa1"),L("aa2"))
+matcharrays(L.aa1,L.aa2)
 {
-if (!L("aa1") || !L("aa2")) return 0;
+if (!L.aa1 || !L.aa2) return 0;
 # Traverse.
-while (!L("done"))
+while (!L.done)
   {
-  L("aa") = L("aa1")[L("ii")];
-  if (!L("aa")) return L("mm");	# DONE.
-  L("bb") = L("aa2")[L("ii")];
-  if (!L("bb")) return L("mm"); # DONE.
-  if (L("aa") == L("bb"))
+  L.aa = L.aa1[L.ii];
+  if (!L.aa) return L.mm;	# DONE.
+  L.bb = L.aa2[L.ii];
+  if (!L.bb) return L.mm; # DONE.
+  if (L.aa == L.bb)
     {
-	L("mm") = L("aa");	# MATCHED ELEMENT.
-	++L("ii");
+	L.mm = L.aa;	# MATCHED ELEMENT.
+	++L.ii;
 	}
   else
-    return L("mm");	# DONE.
+    return L.mm;	# DONE.
   }
-return L("mm");
+return L.mm;
 }
 
 
@@ -5020,15 +5020,15 @@ return L("mm");
 # CR:     06/26/02 AM.
 ########
 
-inhierarchy(L("con"),L("parent_str"))
+inhierarchy(L.con,L.parent_str)
 {
-if (!L("parent_str"))
+if (!L.parent_str)
   return 0; # false.
-while (L("con"))
+while (L.con)
   {
-  if (conceptname(L("con")) == L("parent_str"))
+  if (conceptname(L.con) == L.parent_str)
     return 1; # true.
-  L("con") = up(L("con"));
+  L.con = up(L.con);
   }
 return 0; # false.
 }
@@ -5039,18 +5039,18 @@ return 0; # false.
 # SUBJ:   See if given concept is under a concept.
 ########
 
-inhier(L("con"),L("parent_con"))
+inhier(L.con,L.parent_con)
 {
 #"hier.txt" << "inhier:" << "\n";
-if (!L("con") || !L("parent_con"))
+if (!L.con || !L.parent_con)
   return 0; # false.
-while (L("con"))
+while (L.con)
   {
 #  "hier.txt" << conceptname(L("con"))
 #  	<< "," << conceptname(L("parent_con")) << "\n";
-  if (L("con") == L("parent_con"))
+  if (L.con == L.parent_con)
     return 1; # true.
-  L("con") = up(L("con"));
+  L.con = up(L.con);
   }
 return 0; # false.
 }
@@ -5062,21 +5062,21 @@ return 0; # false.
 # NOTE:	For adding multiple values to a variable.
 ########
 pnaddvalorig(
-	L("node"),	# Node we are adding info to.
-	L("field"),
-	L("ord"),
-	L("val")	# Taking zero also.
+	L.node,	# Node we are adding info to.
+	L.field,
+	L.ord,
+	L.val	# Taking zero also.
 	)
 {
-if (!L("node") || !L("field"))
+if (!L.node || !L.field)
   return;
-L("vals") = pnvar(L("node"),L("field"));
+L.vals = pnvar(L.node,L.field);
 # Not checking on array length.
 
 # Can't directly append a new value onto node.
 # Need something like pnaddval(L("node"),L("field"),L("str")).
-L("vals")[L("ord")] = L("val");
-pnreplaceval(L("node"),L("field"),L("vals"));
+L.vals[L.ord] = L.val;
+pnreplaceval(L.node,L.field,L.vals);
 }
 
 ########
@@ -5088,23 +5088,23 @@ pnreplaceval(L("node"),L("field"),L("vals"));
 # NLP++:	PROPER NLP++ FUNCTION FOR THIS SORELY LACKING.
 ########
 pnaddval(
-	L("node"),	# Node we are adding info to.
-	L("field"),
-	L("val")
+	L.node,	# Node we are adding info to.
+	L.field,
+	L.val
 	)
 {
-if (!L("node") || !L("field") || !L("val"))
+if (!L.node || !L.field || !L.val)
   return;
-L("vals") = pnvar(L("node"),L("field"));
-if (!L("vals"))
-  L("len") = 0;
+L.vals = pnvar(L.node,L.field);
+if (!L.vals)
+  L.len = 0;
 else
-  L("len") = arraylength(L("vals"));
+  L.len = arraylength(L.vals);
 
 # Can't directly append a new value onto node.
 # Need something like pnaddval(L("node"),L("field"),L("str")).
-L("vals")[L("len")] = L("val");
-pnreplaceval(L("node"),L("field"),L("vals"));
+L.vals[L.len] = L.val;
+pnreplaceval(L.node,L.field,L.vals);
 }
 
 
@@ -5116,21 +5116,21 @@ pnreplaceval(L("node"),L("field"),L("vals"));
 #		RENAME from pnaddval()	# 06/14/12 AM.
 ########
 pnaddvalopt(
-	L("node"),	# Node we are adding info to.
-	L("field"),
-	L("ord"),
-	L("val")	# Taking zero also.
+	L.node,	# Node we are adding info to.
+	L.field,
+	L.ord,
+	L.val	# Taking zero also.
 	)
 {
-if (!L("node") || !L("field"))
+if (!L.node || !L.field)
   return;
-L("vals") = pnvar(L("node"),L("field"));
+L.vals = pnvar(L.node,L.field);
 # Not checking on array length.
 
 # Can't directly append a new value onto node.
 # Need something like pnaddval(L("node"),L("field"),L("str")).
-L("vals")[L("ord")] = L("val");
-pnreplaceval(L("node"),L("field"),L("vals"));
+L.vals[L.ord] = L.val;
+pnreplaceval(L.node,L.field,L.vals);
 }
 
 
@@ -5140,35 +5140,35 @@ pnreplaceval(L("node"),L("field"),L("vals"));
 # EX:	
 ########
 
-languageiso(L("str"))
+languageiso(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
-L("str") = strtoupper(L("str"));
+L.str = strtoupper(L.str);
 
-if (L("str") == "ENGLISH")
+if (L.str == "ENGLISH")
   return "EN";
-if (L("str") == "FRENCH")
+if (L.str == "FRENCH")
   return "FR";
-if (L("str") == "GERMAN")
+if (L.str == "GERMAN")
   return "DE";
-if (L("str") == "SPANISH")
+if (L.str == "SPANISH")
   return "ES";
-if (L("str") == "ITALIAN")
+if (L.str == "ITALIAN")
   return "IT";
-if (L("str") == "PORTUGUESE")
+if (L.str == "PORTUGUESE")
   return "PT";
-if (L("str") == "SWEDISH")
+if (L.str == "SWEDISH")
   return "SV";
-if (L("str") == "DANISH")
+if (L.str == "DANISH")
   return "DA";
-if (L("str") == "FINNISH")
+if (L.str == "FINNISH")
   return "FI";
-if (L("str") == "NORWEGIAN")
+if (L.str == "NORWEGIAN")
   return "NO";
-if (L("str") == "INDONESIAN")
+if (L.str == "INDONESIAN")
   return "ID";
-if (L("str") == "DUTCH")
+if (L.str == "DUTCH")
   return "NL";
 return 0;
 }
@@ -5180,35 +5180,35 @@ return 0;
 # EX:	
 ########
 
-languagefmiso(L("str"))
+languagefmiso(L.str)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
-L("str") = strtoupper(L("str"));
+L.str = strtoupper(L.str);
 
-if (L("str") == "EN")
+if (L.str == "EN")
   return "ENGLISH";
-if (L("str") == "FR")
+if (L.str == "FR")
   return "FRENCH";
-if (L("str") == "DE")
+if (L.str == "DE")
   return "GERMAN";
-if (L("str") == "ES")
+if (L.str == "ES")
   return "SPANISH";
-if (L("str") == "IT")
+if (L.str == "IT")
   return "ITALIAN";
-if (L("str") == "PT")
+if (L.str == "PT")
   return "PORTUGUESE";
-if (L("str") == "SV")
+if (L.str == "SV")
   return "SWEDISH";
-if (L("str") == "DA")
+if (L.str == "DA")
   return "DANISH";
-if (L("str") == "FI")
+if (L.str == "FI")
   return "FINNISH";
-if (L("str") == "NO")
+if (L.str == "NO")
   return "NORWEGIAN";
-if (L("str") == "ID")
+if (L.str == "ID")
   return "INDONESIAN";
-if (L("str") == "NL")
+if (L.str == "NL")
   return "DUTCH";
 return 0;
 }
@@ -5224,88 +5224,88 @@ return 0;
 ########
 
 strtokenize(
-	L("str")
+	L.str
 	)
 {
-if (!L("str"))
+if (!L.str)
   return 0;
 
-L("len") = strlength(L("str")); # Yes, length of string.
-L("arr") = 0;	# Array to build, one elt per token.
-L("ii") = 0;	# Char offset in string.
-L("jj") = 0;	# Array element being built.
-L("tok") = 0;	# String being built for current token.
-L("type") = 0;	# Token type being worked on.
+L.len = strlength(L.str); # Yes, length of string.
+L.arr = 0;	# Array to build, one elt per token.
+L.ii = 0;	# Char offset in string.
+L.jj = 0;	# Array element being built.
+L.tok = 0;	# String being built for current token.
+L.type = 0;	# Token type being worked on.
 	# a = alpha, n = num, 0 = punct, white, or none.
-while (L("ii") < L("len"))
+while (L.ii < L.len)
   {
-  L("ch") = strpiece(L("str"),L("ii"),L("ii"));
-  if (strisalpha(L("ch")) )
+  L.ch = strpiece(L.str,L.ii,L.ii);
+  if (strisalpha(L.ch) )
     {
-	if (L("type") == "a")	# Continue alpha.
-	  L("tok") = L("tok") + L("ch");
-	else if (L("type") == "n")
+	if (L.type == "a")	# Continue alpha.
+	  L.tok = L.tok + L.ch;
+	else if (L.type == "n")
 	  {
-	  L("arr")[L("jj")] = L("tok");	# Save number.
-	  ++L("jj");
-	  L("tok") = L("ch");
+	  L.arr[L.jj] = L.tok;	# Save number.
+	  ++L.jj;
+	  L.tok = L.ch;
 	  }
 	else
-	  L("tok") = L("ch");	# Start alpha.
-	L("type") = "a";	# Working on alpha.
+	  L.tok = L.ch;	# Start alpha.
+	L.type = "a";	# Working on alpha.
 	}
-  else if (strisdigit(L("ch")) )
+  else if (strisdigit(L.ch) )
     {
-	if (L("type") == "n")	# Continue num.
-	  L("tok") = L("tok") + L("ch");
-	else if (L("type") == "a")
+	if (L.type == "n")	# Continue num.
+	  L.tok = L.tok + L.ch;
+	else if (L.type == "a")
 	  {
-	  L("arr")[L("jj")] = L("tok");	# Save alpha.
-	  ++L("jj");
-	  L("tok") = L("ch");
+	  L.arr[L.jj] = L.tok;	# Save alpha.
+	  ++L.jj;
+	  L.tok = L.ch;
 	  }
 	else
-	  L("tok") = L("ch");	# Start num.
-	L("type") = "n";	# Now working on num.
+	  L.tok = L.ch;	# Start num.
+	L.type = "n";	# Now working on num.
 	}
   # NLP++: where is striswhite(), Amnon ?
-  else if (L("ch") == " " || L("ch") == "\t"
-  	|| L("ch") == "\n" || L("ch") == "\r")
+  else if (L.ch == " " || L.ch == "\t"
+  	|| L.ch == "\n" || L.ch == "\r")
 	{
-	if (L("type") == "a" || L("type") == "n")
+	if (L.type == "a" || L.type == "n")
 	  {
-	  L("arr")[L("jj")] = L("tok");	# Save token.
-	  ++L("jj");
+	  L.arr[L.jj] = L.tok;	# Save token.
+	  ++L.jj;
 	  }
 	# This function skips over whitespace.
-	L("tok") = 0;
-	L("type") = 0;
+	L.tok = 0;
+	L.type = 0;
 	}
   # NLP++: where is strispunct(), Amnon ?
   else	# Assume punct
     {
-	if (L("type") == "a" || L("type") == "n")
+	if (L.type == "a" || L.type == "n")
 	  {
-	  L("arr")[L("jj")] = L("tok");	# Save token.
-	  ++L("jj");
+	  L.arr[L.jj] = L.tok;	# Save token.
+	  ++L.jj;
 	  }
 	# Save each punct char as single token.
-	L("arr")[L("jj")] = L("ch");
-	++L("jj");
-	L("tok") = 0;
-	L("type") = 0;
+	L.arr[L.jj] = L.ch;
+	++L.jj;
+	L.tok = 0;
+	L.type = 0;
 	}
-  ++L("ii");	# Next offset in string.
+  ++L.ii;	# Next offset in string.
   }
 
 # Save the last token if need be.
-if (L("type") == "a" || L("type") == "n")
+if (L.type == "a" || L.type == "n")
   {
-  L("arr")[L("jj")] = L("tok");	# Save token.
-  ++L("jj");
+  L.arr[L.jj] = L.tok;	# Save token.
+  ++L.jj;
   }
 
-return L("arr");
+return L.arr;
 }
 
 
@@ -5320,26 +5320,26 @@ return L("arr");
 ########
 
 pnstrpretty(
-	L("n")	# Parse tree node.
+	L.n	# Parse tree node.
 	)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
 
-L("MAX") = G("MAX");	# MAX STRING LENGTH TO GRAB.
+L.MAX = G.MAX;	# MAX STRING LENGTH TO GRAB.
 
 # BOTTLENECK. CLAUSE LENGTH. May be huge.
-L("s") = pnvar(L("n"),"$ostart");	# Start offset in input buffer.
-L("e") = pnvar(L("n"),"$oend");		# End offset in input buffer.
-if (L("e") - L("s") > L("MAX"))
+L.s = pnvar(L.n,"$ostart");	# Start offset in input buffer.
+L.e = pnvar(L.n,"$oend");		# End offset in input buffer.
+if (L.e - L.s > L.MAX)
 	  {
-	  L("e") = L("s") + L("MAX");
-	  L("str") = inputrange(L("s"),L("e")) + " ...";
+	  L.e = L.s + L.MAX;
+	  L.str = inputrange(L.s,L.e) + " ...";
 	  }
 	else
-	  L("str") = inputrange(L("s"),L("e"));
-if (!L("str")) return L("str");
-return strclean(L("str"));
+	  L.str = inputrange(L.s,L.e);
+if (!L.str) return L.str;
+return strclean(L.str);
 #return L("str");
 }
 
@@ -5356,20 +5356,20 @@ return strclean(L("str"));
 ########
 
 pnstrmax(
-	L("n"),		# Parse tree node.
-	L("MAX")	# Maximum size string to fetch.
+	L.n,		# Parse tree node.
+	L.MAX	# Maximum size string to fetch.
 	)
 {
-if (!L("n") || !L("MAX"))
+if (!L.n || !L.MAX)
   return 0;
 
 # BOTTLENECK. CLAUSE LENGTH. May be huge.
-L("s") = pnvar(L("n"),"$ostart");	# Start offset in input buffer.
-L("e") = pnvar(L("n"),"$oend");		# End offset in input buffer.
-if (L("e") - L("s") > L("MAX"))
-  L("e") = L("s") + L("MAX");
-L("str") = inputrange(L("s"),L("e"));
-return L("str");
+L.s = pnvar(L.n,"$ostart");	# Start offset in input buffer.
+L.e = pnvar(L.n,"$oend");		# End offset in input buffer.
+if (L.e - L.s > L.MAX)
+  L.e = L.s + L.MAX;
+L.str = inputrange(L.s,L.e);
+return L.str;
 }
 
 
@@ -5383,17 +5383,17 @@ return L("str");
 ##############
 
 setnodevarchain(
-	L("n"),	# Node to set.
-	L("var"),	# Varname to set. can be 0.
-	L("val")	# Value to set.
+	L.n,	# Node to set.
+	L.var,	# Varname to set. can be 0.
+	L.val	# Value to set.
 	)
 {
-if (!L("n") || !L("var")) return;	# Error...
+if (!L.n || !L.var) return;	# Error...
 
-while (L("n"))
+while (L.n)
   {
-  pnreplaceval(L("n"),L("var"),L("val"));
-  L("n") = pndown(L("n"));
+  pnreplaceval(L.n,L.var,L.val);
+  L.n = pndown(L.n);
   }
 }
 
@@ -5410,11 +5410,11 @@ while (L("n"))
 
 mirror()
 {
-L("FULLDIR") = mirrordir("data",1);	# Create leaf folder.	# 03/18/12 AM.
+L.FULLDIR = mirrordir("data",1);	# Create leaf folder.	# 03/18/12 AM.
 
 # Now name and output file.
-L("id") = G("$inputhead");	# OUTPUT NAMED USING NON-TAIL PART OF INPUT FILE.
-L("fn") = L("FULLDIR") + "\\" + L("id") + ".txt";
+L.id = G.$inputhead;	# OUTPUT NAMED USING NON-TAIL PART OF INPUT FILE.
+L.fn = L.FULLDIR + "\\" + L.id + ".txt";
 #if (G("verbose")) "output.txt" << "final file=" << L("fn") << "\n";
 
 # NLP++: May mangle newlines and other chars, use system call below.
@@ -5428,7 +5428,7 @@ L("fn") = L("FULLDIR") + "\\" + L("id") + ".txt";
 
 # COPY INPUT FILE TO MIRRORED OUTPUT PATH (plus DEV### folder).
 #system("COPY /Y " + G("$input") + " " + L("fn"));
-return L("fn");	# RETURN OUTPUT FILE PATH AND NAME TO CALLER.
+return L.fn;	# RETURN OUTPUT FILE PATH AND NAME TO CALLER.
 }
 
 
@@ -5440,24 +5440,24 @@ return L("fn");	# RETURN OUTPUT FILE PATH AND NAME TO CALLER.
 ############################
 
 mirrordir(
-	L("outfolder"),		# "data" or "output"	# 02/28/14 AM.
-	L("lastdirflag")	# 1 if create the leaf folder, else 0.	# 03/18/12 AM.
+	L.outfolder,		# "data" or "output"	# 02/28/14 AM.
+	L.lastdirflag	# 1 if create the leaf folder, else 0.	# 03/18/12 AM.
 	)
 {
-if (!L("outfolder"))	# 02/28/14 AM.
-  L("outfolder") = "output";	# RECOVER.	# 02/28/14 AM.
+if (!L.outfolder)	# 02/28/14 AM.
+  L.outfolder = "output";	# RECOVER.	# 02/28/14 AM.
 
-if (G("verbose")) "mirror.txt" << "IN MIRROR:" << "\n";
+if (G.verbose) "mirror.txt" << "IN MIRROR:" << "\n";
 
 # Make a "root" output folder on disk.
-L("FULLDIR") = G("$apppath") + "\\"
-	+ L("outfolder")	# 02/28/14 AM.
+L.FULLDIR = G.$apppath + "\\"
+	+ L.outfolder	# 02/28/14 AM.
 	+ "\\FOLDERS";
-mkdir(L("FULLDIR"));
+mkdir(L.FULLDIR);
 
 # MAPPING OF INPUT FOLDERS TO OUTPUT FOLDERS.
-L("arr") = G("ARR FOLDERS");
-L("len") = G("ARR FOLDERS LEN");
+L.arr = G."ARR FOLDERS";
+L.len = G."ARR FOLDERS LEN";
 
 #if (G("MODE") != "mirror")
 #  {
@@ -5469,49 +5469,49 @@ L("len") = G("ARR FOLDERS LEN");
 
 # MIRROR INPUT FOLDERS.
 # Traverse to find folder called "input" in array.
-L("ii") = 0;
-L("ii input") = 0;
-L("done") = 0;
-while (!L("done"))
+L.ii = 0;
+L."ii input" = 0;
+L.done = 0;
+while (!L.done)
   {
-  L("dir") = L("arr")[L("ii")];
-  L("lcdir") = strtolower(L("dir"));	# Lowercase.
-  if (L("lcdir") == "input")
+  L.dir = L.arr[L.ii];
+  L.lcdir = strtolower(L.dir);	# Lowercase.
+  if (L.lcdir == "input")
     {
-	L("ii input") = L("ii");	# Found the folder called "input".
-	++L("done");
+	L."ii input" = L.ii;	# Found the folder called "input".
+	++L.done;
 	}
-  ++L("ii");
-  if (L("ii") >= L("len"))
-    ++L("done");
+  ++L.ii;
+  if (L.ii >= L.len)
+    ++L.done;
   }
 
-if (!L("ii input"))
+if (!L."ii input")
   {
   "error.txt" << "Failed to find input folder in path." << "\n";
-  G("FAIL") = "NO_INPUT_FOLDER";
+  G.FAIL = "NO_INPUT_FOLDER";
   return;
   }
 
-if (!L("ii input")+1 >= L("len"))
+if (!L."ii input"+1 >= L.len)
   {
   "error.txt" << "No folders under input folder. Unhandled" << "\n";
-  G("FAIL") = "NO_INPUT_SUBFOLDER";
+  G.FAIL = "NO_INPUT_SUBFOLDER";
   return;
   }
 
 # From below input folder to end of path, mirror the input folders.
 # G("DIR") = Global that tracks full filename path for output.
 # L("con") = Tracks the concept representing last folder in the path.
-L("ii") = L("ii input") + 1;
-while (L("ii") < L("len"))
+L.ii = L."ii input" + 1;
+while (L.ii < L.len)
   {
-  L("dir") = L("arr")[L("ii")];
-  L("FULLDIR") = L("FULLDIR") + "\\" + L("dir");
+  L.dir = L.arr[L.ii];
+  L.FULLDIR = L.FULLDIR + "\\" + L.dir;
   # If making leaf folder, or not at leaf folder yet.	# 03/18/12 AM.
-  if (L("lastdirflag") || (L("ii") < (L("len")-1) ))	# 03/18/12 AM.
-    mkdir(L("FULLDIR"));
-  ++L("ii");
+  if (L.lastdirflag || (L.ii < (L.len-1) ))	# 03/18/12 AM.
+    mkdir(L.FULLDIR);
+  ++L.ii;
   }
 
 # Ok, we should be at bottom folder of input path.
@@ -5519,7 +5519,7 @@ while (L("ii") < L("len"))
 
 ### MOVED STUFF FROM HERE TO mirror().	# 03/18/12 AM.
 
-return L("FULLDIR");	# 03/18/12 AM.
+return L.FULLDIR;	# 03/18/12 AM.
 }
 
 
@@ -5532,20 +5532,20 @@ return L("FULLDIR");	# 03/18/12 AM.
 ## EX:	setnodevarchain(N(2),"NOSP",N("NOSP",1));
 ##############
 
-prettynodes(L("arr"),L("o"))
+prettynodes(L.arr,L.o)
 {
-if (!G("dev")) return;
-if (!L("arr") || !L("o"))
+if (!G.dev) return;
+if (!L.arr || !L.o)
   return;
 
-L("o") << "\n" << "prettynodes:" << "\n";
-L("len") = arraylength(L("arr"));
-while (L("ii") < L("len"))
+L.o << "\n" << "prettynodes:" << "\n";
+L.len = arraylength(L.arr);
+while (L.ii < L.len)
   {
-  L("x") = L("arr")[L("ii")];
-  L("o") << L("ii") << ": " << pnname(L("x"))
-  	<< "\t" << nodetreetext(L("x")) << "\n";
-  ++L("ii");
+  L.x = L.arr[L.ii];
+  L.o << L.ii << ": " << pnname(L.x)
+  	<< "\t" << nodetreetext(L.x) << "\n";
+  ++L.ii;
   }
 }
 
@@ -5559,34 +5559,34 @@ while (L("ii") < L("len"))
 ########
 
 lookupinternal(
-	L("str"),
-	L("croot")	# Root of "phrase tree" in kb.
+	L.str,
+	L.croot	# Root of "phrase tree" in kb.
 	)
 {
-if (!L("str") || !L("croot"))
+if (!L.str || !L.croot)
   return 0;
 
-L("arr") = strtokenize(L("str"));
-if (!L("arr"))
+L.arr = strtokenize(L.str);
+if (!L.arr)
   return 0;
 
 # Traverse down the phrase tree.
-L("ii") = 0;
-L("done") = 0;
-L("con") = L("croot");
-while (!L("done"))
+L.ii = 0;
+L.done = 0;
+L.con = L.croot;
+while (!L.done)
   {
-  L("txt") = L("arr")[L("ii")];
-  if (L("txt"))
-    L("con") = findconcept(L("con"),L("txt"));
-  else if (L("con")
-   && L("con") != L("croot") )	# 05/05/12 AM.
-    return L("con");	# Found a concept.
+  L.txt = L.arr[L.ii];
+  if (L.txt)
+    L.con = findconcept(L.con,L.txt);
+  else if (L.con
+   && L.con != L.croot )	# 05/05/12 AM.
+    return L.con;	# Found a concept.
   else
     return 0;
 
-  if (!L("con")) return 0;
-  ++L("ii");
+  if (!L.con) return 0;
+  ++L.ii;
   }
 }
 
@@ -5602,44 +5602,44 @@ while (!L("done"))
 ########
 
 strtophrase(
-	L("str"),
-	L("croot")	# Root of "phrase tree" in kb.
+	L.str,
+	L.croot	# Root of "phrase tree" in kb.
 	)
 {
-if (!L("str") || !L("croot"))
+if (!L.str || !L.croot)
   return 0;
 
-L("arr") = strtokenize(L("str"));
-if (!L("arr"))
+L.arr = strtokenize(L.str);
+if (!L.arr)
   return 0;
 
 # Traverse down the phrase tree.
-L("ii") = 0;
-L("done") = 0;
-L("con") = L("croot");
-L("firstc") = 0;	# First concept created.	# 06/12/12 AM.
-while (!L("done"))
+L.ii = 0;
+L.done = 0;
+L.con = L.croot;
+L.firstc = 0;	# First concept created.	# 06/12/12 AM.
+while (!L.done)
   {
-  L("txt") = L("arr")[L("ii")];
-  if (L("txt"))
+  L.txt = L.arr[L.ii];
+  if (L.txt)
     {
-	L("utxt") = strtoupper(L("txt"));
-    L("con") = getconcept(L("con"),L("utxt"));
-	if (!L("firstc")) L("firstc") = L("con");	# 06/12/12 AM.
+	L.utxt = strtoupper(L.txt);
+    L.con = getconcept(L.con,L.utxt);
+	if (!L.firstc) L.firstc = L.con;	# 06/12/12 AM.
 	}
-  else if (L("firstc"))	# 06/12/12 AM.
+  else if (L.firstc)	# 06/12/12 AM.
 #  else if (L("con")
 #   && L("con") != L("croot") )
     {
-	L("a")[0] = L("con");	# leaf - last concept.	# 06/12/12 AM.
-	L("a")[1] = L("firstc");	# First concept.	# 06/12/12 AM.
-    return L("a");	# Found a concept. Return last/first.
+	L.a[0] = L.con;	# leaf - last concept.	# 06/12/12 AM.
+	L.a[1] = L.firstc;	# First concept.	# 06/12/12 AM.
+    return L.a;	# Found a concept. Return last/first.
 	}
   else
     return 0;
 
-  if (!L("con")) return 0;
-  ++L("ii");
+  if (!L.con) return 0;
+  ++L.ii;
   }
 return 0;	# 06/12/12 AM.
 }
@@ -5655,52 +5655,52 @@ return 0;	# 06/12/12 AM.
 ########
 
 strtodepunctphrase(
-	L("str"),
-	L("croot"),	# Root of "phrase tree" in kb.
-	L("min")	# Min length to accept.
+	L.str,
+	L.croot,	# Root of "phrase tree" in kb.
+	L.min	# Min length to accept.
 	)
 {
-if (!L("str") || !L("croot"))
+if (!L.str || !L.croot)
   return 0;
 
-L("x") = strdepunct(L("str"));
-if (!L("x"))
+L.x = strdepunct(L.str);
+if (!L.x)
   return 0;
 
-L("arr") = strtokenize(L("x"));
-if (!L("arr"))
+L.arr = strtokenize(L.x);
+if (!L.arr)
   return 0;
-L("len") = arraylength(L("arr"));
-if (L("len") < L("min"))
+L.len = arraylength(L.arr);
+if (L.len < L.min)
   return 0;
 
 # Traverse down the phrase tree.
-L("ii") = 0;
-L("done") = 0;
-L("con") = L("croot");
-L("firstc") = 0;	# First concept created.	# 06/12/12 AM.
-while (!L("done"))
+L.ii = 0;
+L.done = 0;
+L.con = L.croot;
+L.firstc = 0;	# First concept created.	# 06/12/12 AM.
+while (!L.done)
   {
-  L("txt") = L("arr")[L("ii")];
-  if (L("txt"))
+  L.txt = L.arr[L.ii];
+  if (L.txt)
     {
-	L("utxt") = strtoupper(L("txt"));
-    L("con") = getconcept(L("con"),L("utxt"));
-	if (!L("firstc")) L("firstc") = L("con");	# 06/12/12 AM.
+	L.utxt = strtoupper(L.txt);
+    L.con = getconcept(L.con,L.utxt);
+	if (!L.firstc) L.firstc = L.con;	# 06/12/12 AM.
 	}
-  else if (L("firstc"))	# 06/12/12 AM.
+  else if (L.firstc)	# 06/12/12 AM.
 #  else if (L("con")
 #   && L("con") != L("croot") )
     {
-	L("a")[0] = L("con");	# leaf - last concept.	# 06/12/12 AM.
-	L("a")[1] = L("firstc");	# First concept.	# 06/12/12 AM.
-    return L("a");	# Found a concept. Return last/first.
+	L.a[0] = L.con;	# leaf - last concept.	# 06/12/12 AM.
+	L.a[1] = L.firstc;	# First concept.	# 06/12/12 AM.
+    return L.a;	# Found a concept. Return last/first.
 	}
   else
     return 0;
 
-  if (!L("con")) return 0;
-  ++L("ii");
+  if (!L.con) return 0;
+  ++L.ii;
   }
 return 0;	# 06/12/12 AM.
 }
@@ -5713,21 +5713,21 @@ return 0;	# 06/12/12 AM.
 ########
 
 prettystrs(
-	L("arr"),
-	L("ind"),	# Indent string.
-	L("o")	# Output stream.
+	L.arr,
+	L.ind,	# Indent string.
+	L.o	# Output stream.
 	)
 {
-if (!L("arr") || !L("o")) return;
+if (!L.arr || !L.o) return;
 
-L("len") = arraylength(L("arr"));
-L("ii") = 0;
-while (L("ii") < L("len"))
+L.len = arraylength(L.arr);
+L.ii = 0;
+while (L.ii < L.len)
   {
-  if (L("ind")) L("o") << L("ind");
-  L("o") << "[" << L("ii") << "] ";
-  L("o") << L("arr")[L("ii")] << "\n";
-  ++L("ii");
+  if (L.ind) L.o << L.ind;
+  L.o << "[" << L.ii << "] ";
+  L.o << L.arr[L.ii] << "\n";
+  ++L.ii;
   }
 }
 
@@ -5739,24 +5739,24 @@ while (L("ii") < L("len"))
 ########
 
 prettypns(
-	L("arr"),
-	L("ind"),	# Indent string.
-	L("o")	# Output stream.
+	L.arr,
+	L.ind,	# Indent string.
+	L.o	# Output stream.
 	)
 {
-if (!L("arr") || !L("o")) return;
+if (!L.arr || !L.o) return;
 
-L("len") = arraylength(L("arr"));
-L("ii") = 0;
-while (L("ii") < L("len"))
+L.len = arraylength(L.arr);
+L.ii = 0;
+while (L.ii < L.len)
   {
-  L("n") = L("arr")[L("ii")];
-  if (L("ind")) L("o") << L("ind");
-  L("o") << "[" << L("ii") << "] ";
-  L("o") << pnname(L("n"))
-   << "\t" << nodetreetext(L("n"))
+  L.n = L.arr[L.ii];
+  if (L.ind) L.o << L.ind;
+  L.o << "[" << L.ii << "] ";
+  L.o << pnname(L.n)
+   << "\t" << nodetreetext(L.n)
    << "\n";
-  ++L("ii");
+  ++L.ii;
   }
 }
 
@@ -5768,23 +5768,23 @@ while (L("ii") < L("len"))
 ########
 
 arrtocommastr(
-	L("arr")
+	L.arr
 	)
 {
-if (!L("arr")) return;
+if (!L.arr) return;
 
-L("len") = arraylength(L("arr"));
-L("ii") = 0;
-L("str") = 0;
-while (L("ii") < L("len"))
+L.len = arraylength(L.arr);
+L.ii = 0;
+L.str = 0;
+while (L.ii < L.len)
   {
-  if (!L("str"))
-    L("str") = L("arr")[L("ii")];
+  if (!L.str)
+    L.str = L.arr[L.ii];
   else
-    L("str") = L("str") + "," + L("arr")[L("ii")];
-  ++L("ii");
+    L.str = L.str + "," + L.arr[L.ii];
+  ++L.ii;
   }
-return L("str");
+return L.str;
 }
 
 
@@ -5795,17 +5795,17 @@ return L("str");
 #	Look at first nodes down the tree.
 ########
 
-pnfindattrdown(L("n"),L("field"))
+pnfindattrdown(L.n,L.field)
 {
-if (!L("n") || !L("field"))
+if (!L.n || !L.field)
   return 0;
 
 # Look down.
-while (L("n"))
+while (L.n)
   {
-  if (L("x") = pnvar(L("n"),L("field")) )
-    return L("x");
-  L("n") = pndown(L("n"));
+  if (L.x = pnvar(L.n,L.field) )
+    return L.x;
+  L.n = pndown(L.n);
   }
 return 0;
 }
@@ -5819,35 +5819,35 @@ return 0;
 ########
 
 pnrmval(
-	L("n"),		# Node with list.
-	L("key"),	# Field or attr name.
-	L("val")	# Attr value to remove.
+	L.n,		# Node with list.
+	L.key,	# Field or attr name.
+	L.val	# Attr value to remove.
 	)
 {
-if (!L("n") || !L("key") || !L("val"))
+if (!L.n || !L.key || !L.val)
   return 0;
 
-L("list") = pnvar(L("n"),L("key"));
-if (!L("list")) return 0;
+L.list = pnvar(L.n,L.key);
+if (!L.list) return 0;
 
-L("ii") = 0;
-L("flag") = 0;	# Flag if found.
-L("lnew") = 0;	# New list.
-while (L("x") = L("list")[L("ii")] )
+L.ii = 0;
+L.flag = 0;	# Flag if found.
+L.lnew = 0;	# New list.
+while (L.x = L.list[L.ii] )
   {
-  if (L("x") != L("val"))
+  if (L.x != L.val)
     {
 	# Not the desired item. Add to new list.
 	# OPT: N-squared, oould use a pnpush() NLP++ fun (todo).
-	L("lnew") = addvalue(L("x"),L("lnew"));
+	L.lnew = addvalue(L.x,L.lnew);
 	}
-  ++L("ii");
+  ++L.ii;
   }
 
-if (!L("flag")) return 0;
+if (!L.flag) return 0;
 
 # Replace with modified list.
-pnreplaceval(L("n"),L("key"),L("lnew"));
+pnreplaceval(L.n,L.key,L.lnew);
 
 return 1;
 }
@@ -5861,28 +5861,28 @@ return 1;
 ########
 
 rmlistval(
-	L("list"),	# List.
-	L("val")	# Attr value to remove.
+	L.list,	# List.
+	L.val	# Attr value to remove.
 	)
 {
-if (!L("list") || !L("val"))
+if (!L.list || !L.val)
   return 0;
 
-L("ii") = 0;
-L("flag") = 0;	# Flag if found.
-L("lnew") = 0;	# New list.
-while (L("x") = L("list")[L("ii")] )
+L.ii = 0;
+L.flag = 0;	# Flag if found.
+L.lnew = 0;	# New list.
+while (L.x = L.list[L.ii] )
   {
-  if (L("x") != L("val"))
+  if (L.x != L.val)
     {
 	# Not the desired item. Add to new list.
 	# OPT: N-squared, oould use a pnpush() NLP++ fun (todo).
-	L("lnew") = addvalue(L("x"),L("lnew"));
+	L.lnew = addvalue(L.x,L.lnew);
 	}
-  ++L("ii");
+  ++L.ii;
   }
 
-return L("lnew");
+return L.lnew;
 }
 
 
@@ -5894,30 +5894,30 @@ return L("lnew");
 ########
 
 rmlistvalcase(
-	L("list"),	# List.
-	L("val")	# Attr value to remove.
+	L.list,	# List.
+	L.val	# Attr value to remove.
 	)
 {
-if (!L("list") || !L("val"))
+if (!L.list || !L.val)
   return 0;
 
-L("uval") = strtoupper(L("val"));
-L("ii") = 0;
-L("flag") = 0;	# Flag if found.
-L("lnew") = 0;	# New list.
-while (L("x") = L("list")[L("ii")] )
+L.uval = strtoupper(L.val);
+L.ii = 0;
+L.flag = 0;	# Flag if found.
+L.lnew = 0;	# New list.
+while (L.x = L.list[L.ii] )
   {
-  L("ux") = strtoupper(L("x"));
-  if (L("ux") != L("uval"))
+  L.ux = strtoupper(L.x);
+  if (L.ux != L.uval)
     {
 	# Not the desired item. Add to new list.
 	# OPT: N-squared, oould use a pnpush() NLP++ fun (todo).
-	L("lnew") = addvalue(L("x"),L("lnew"));
+	L.lnew = addvalue(L.x,L.lnew);
 	}
-  ++L("ii");
+  ++L.ii;
   }
 
-return L("lnew");
+return L.lnew;
 }
 
 
@@ -5931,24 +5931,24 @@ return L("lnew");
 ########
 
 findlastnode(
-	L("n")
+	L.n
 	)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
-while (L("x") = pnnext(L("n")) )
+while (L.x = pnnext(L.n) )
   {
-  L("n") = L("x");
+  L.n = L.x;
   }
-return L("n");
+return L.n;
 }
 
 ########################################################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 
-if (!G("MAX")) G("MAX") = 256;	# LIMIT NODE TEXT.
-G("LEN") = 0;	# LIMIT NODE TEXT.
+if (!G.MAX) G.MAX = 256;	# LIMIT NODE TEXT.
+G.LEN = 0;	# LIMIT NODE TEXT.
 
 @@CODE

@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _clause
@@ -16,34 +16,34 @@ L("hello") = 0;
 #### DEFAULTS
 # Some default pos tagging.
 @CHECK
-  if (N("mypos"))
+  if (N.mypos)
     fail();
-  L("nm") = pnname(N(1));
-  if (L("nm") == "_adv"
-   || L("nm") == "_prep")
+  L.nm = pnname(N1);
+  if (L.nm == "_adv"
+   || L.nm == "_prep")
     fail();
 @POST
-  chpos(N(1),"IN");	# as/IN. DEFAULT.
+  chpos(N1,"IN");	# as/IN. DEFAULT.
 @RULES
 _xNIL <-
 	as [s]
 	@@
 
 @CHECK
-  if (N("mypos"))
+  if (N.mypos)
     fail();
-  if (pnname(N(1)) != "_fnword")
+  if (pnname(N1) != "_fnword")
     fail();
 @POST
-  chpos(N(1),"IN");	# that/IN. DEFAULT.
+  chpos(N1,"IN");	# that/IN. DEFAULT.
 @RULES
 _xNIL <- that [s] @@
 
 @CHECK
-  if (N("mypos"))
+  if (N.mypos)
     fail();
 @POST
-  chpos(N(1),"JJR");	# more/JJR. DEFAULT.
+  chpos(N1,"JJR");	# more/JJR. DEFAULT.
 @RULES
 _xNIL <- more [s] @@
 
@@ -51,25 +51,25 @@ _xNIL <- more [s] @@
 @PRE
 <1,1> varz("mypos");
 @CHECK
-  if (G("threshold") > 0)
+  if (G.threshold > 0)
 	fail();	# Not guessing.	# 04/24/07 AM.
 @POST
-  if (vconjq(N(1),"-ing"))
+  if (vconjq(N1,"-ing"))
 	alphatoverb(1,"active","VBG");
-  else if (N("noun"))
+  else if (N.noun)
 	alphatonoun(1);
-  else if (N("adj"))
+  else if (N.adj)
 	alphatoadj(1);
-  else if (N("verb"))
+  else if (N.verb)
 	{
-	if (vconjq(N(1),"-en"))
+	if (vconjq(N1,"-en"))
 		alphatoverb(1,"passive","VBN");
-	else if (vconjq(N(1),"-ed"))
+	else if (vconjq(N1,"-ed"))
 		alphatoverb(1,"passive","VBD");
 	else
 		alphatoverb(1,"active","VBP");
 	}
-  else if (N("adv"))
+  else if (N.adv)
 	alphatoadv(1);
   else
     alphatonoun(1); # Wild-ass quess.
@@ -80,18 +80,18 @@ _xNIL <-
 
 # np vg
 @CHECK
-  L("x3") = pnparent(X());		# 07/13/12 AM.
- S("v") = N("verb node",3);
- if (!S("v"))
+  L.x3 = pnparent(X());		# 07/13/12 AM.
+ S.v = N3."verb node";
+ if (!S.v)
 	fail();
- if (pnvar(S("v"),"mypos"))
+ if (pnvar(S.v,"mypos"))
 	fail();
  # Looking at last clause.
- if (X("clause num") != pnvar(L("x3"),"clauses"))
+ if (X."clause num" != pnvar(L.x3,"clauses"))
 	fail();
 @POST
-  fixvg(N(3),"active","VBG");
-  X("voice") = "active";
+  fixvg(N3,"active","VBG");
+  X.voice = "active";
 @RULES
 _xNIL <-
 	_np

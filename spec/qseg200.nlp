@@ -7,33 +7,33 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _clause _seg
 @NODES _seg
 
 @CHECK
-  if (!N("noun",3) && !N("adj",3))
+  if (!N3.noun && !N3.adj)
     fail();
-  if (!N("noun",4))
+  if (!N4.noun)
     fail();
 @POST
-  L("tmp4") = N(4);
-  L("tmp3") = N(3);
-  if (N("adj",3))
+  L.tmp4 = N4;
+  L.tmp3 = N3;
+  if (N3.adj)
     {
     group(3,3,"_adj");
-    pncopyvars(L("tmp3"),N(3));
-	fixadj(N(3));
+    pncopyvars(L.tmp3,N3);
+	fixadj(N3);
 	}
   else
     {
     group(3,3,"_noun");
-    pncopyvars(L("tmp3"),N(3));
+    pncopyvars(L.tmp3,N3);
 	}
   group(4,4,"_noun");
-  pncopyvars(L("tmp4"),X());
+  pncopyvars(L.tmp4,X());
   clearpos(X(),1,1);	# Zero out token info.
   xrename("_np");
 @RULES
@@ -47,30 +47,30 @@ _xNIL <-
 
 # dqan
 @CHECK
-  L("x4") = pnparent(X());		# 07/13/12 AM.
-  if (N("verb",6)
-   && pnvar(L("x4"),"need verb")) # 02/12/05 AM.
+  L.x4 = pnparent(X());		# 07/13/12 AM.
+  if (N6.verb
+   && pnvar(L.x4,"need verb")) # 02/12/05 AM.
     fail();
 @POST
-  L("tmp6") = N(6);
-  if (N(7))
+  L.tmp6 = N6;
+  if (N7)
     {
-	if (N("adj",6) || !N("noun",6))
+	if (N6.adj || !N6.noun)
 	  {
 	  group(6,6,"_adj");
-	  pncopyvars(L("tmp6"),N(6));
-	  fixadj(N(6));
+	  pncopyvars(L.tmp6,N6);
+	  fixadj(N6);
 	  }
 	else
 	  {
 	  group(6,6,"_noun");
-	  pncopyvars(L("tmp6"),N(6));
+	  pncopyvars(L.tmp6,N6);
 	  }
 	}
   else
 	{
 	group(6,6,"_noun");
-	pncopyvars(L("tmp6"),N(6));
+	pncopyvars(L.tmp6,N6);
 	}
 
   xrename("_np");
@@ -92,8 +92,8 @@ _xNIL <-
   fixnpnonhead(4);
   fixnpnonhead(5);
   xrename("_np");
-  L("head") = lasteltnode(7);
-  pncopyvars(L("head"),X());
+  L.head = lasteltnode(7);
+  pncopyvars(L.head,X());
   clearpos(X(),1,1);
 @RULES
 _xNIL <-
@@ -111,8 +111,8 @@ _xNIL <-
 @POST
   fixnpnonhead(4);
   xrename("_np");
-  L("head") = lasteltnode(6);
-  pncopyvars(L("head"),X());
+  L.head = lasteltnode(6);
+  pncopyvars(L.head,X());
   clearpos(X(),1,1);
 @RULES
 _xNIL <-

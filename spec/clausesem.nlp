@@ -8,10 +8,10 @@
 
 
 @CODE
-if (!G("semantic processing"))
+if (!G."semantic processing")
   exitpass();
 
-if (G("verbose"))
+if (G.verbose)
   "dump.txt"
 	<< "\n"
 	<< "[PASS clausesem: Register clauses in KB.]"
@@ -21,7 +21,7 @@ if (G("verbose"))
 @NODES _sent
 
 @POST
-  clauseregister(N(1),X());
+  clauseregister(N1,X());
 @RULES
 _xNIL <-
 	_clause

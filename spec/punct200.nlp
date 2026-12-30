@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-if (!G("unhandled periods"))
+if (!G."unhandled periods")
   exitpass();
 @@CODE
 
@@ -27,25 +27,25 @@ _xNIL <-
 
 # Rearguard.
 @POST
-  ++G("unhandled periods");
-  if (G("error"))
+  ++G."unhandled periods";
+  if (G.error)
   "err.txt" << "[Unhandled period]" << "\n";
-  L("n") = N(1);
-  L("prev") = pnprev(L("n"));
-  if (L("prev")) L("prev") = pnprev(L("prev"));
-  L("next") = pnnext(L("n"));
-  if (L("next")) L("next") = pnnext(L("next"));
-  if (L("next")) L("next") = pnnext(L("next"));
-  if (L("prev"))
-    L("s") = pnvar(L("prev"),"$ostart");
+  L.n = N1;
+  L.prev = pnprev(L.n);
+  if (L.prev) L.prev = pnprev(L.prev);
+  L.next = pnnext(L.n);
+  if (L.next) L.next = pnnext(L.next);
+  if (L.next) L.next = pnnext(L.next);
+  if (L.prev)
+    L.s = pnvar(L.prev,"$ostart");
   else
-    L("s") = N("$ostart");
-  if (L("next"))
-    L("e") = pnvar(L("next"),"$oend");
+    L.s = N.$ostart;
+  if (L.next)
+    L.e = pnvar(L.next,"$oend");
   else
-    L("e") = N("$oend");
-  if (G("error"))
-  "err1.txt" << " " << inputrange(L("s"),L("e"));
+    L.e = N.$oend;
+  if (G.error)
+  "err1.txt" << " " << inputrange(L.s,L.e);
 @RULES
 _xNIL <-
 	\. [plus]

@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-G("hello") = 0;
+G.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
@@ -15,12 +15,12 @@ G("hello") = 0;
 @PRE
 <2,2> cap();
 @POST
-  L("name") = N("$text",1);
-  L("type") = N("$text",2);
+  L.name = N1.$text;
+  L.type = N2.$text;
   group(1,2,"_location");
-  N("name",1) = L("name");
-  N("type",1) = L("type");
-  N("ne",1) = 1;
+  N1.name = L.name;
+  N1.type = L.type;
+  N1.ne = 1;
 @RULES
 _xNIL <-
 	_xWILD [plus match=(_xCAP _xWHITE) gp=_name]
@@ -28,13 +28,13 @@ _xNIL <-
 	@@
 
 @POST
-  S("ne text") = phrasetext();
-  S("ne") = 1;
-  S("sem") = S("ne type") = "location";
-  S("ne type conf") = 95;
-  S("sem location") = "province";
-  S("mypos") = "NP";
-  S("stem") = phrasetext();
+  S."ne text" = phrasetext();
+  S.ne = 1;
+  S.sem = S."ne type" = "location";
+  S."ne type conf" = 95;
+  S."sem location" = "province";
+  S.mypos = "NP";
+  S.stem = phrasetext();
 #  "city.txt" << phrasetext() << "\n";
   single();
 @RULES
@@ -45,13 +45,13 @@ _loc [layer=(_noun)] <- _xWILD [one match=(
 	)] @@
 
 @POST
-  S("ne text") = phrasetext();
-  S("ne") = 1;
-  S("sem") = S("ne type") = "location";
-  S("ne type conf") = 95;
-  S("sem location") = "island";
-  S("mypos") = "NP";
-  S("stem") = phrasetext();
+  S."ne text" = phrasetext();
+  S.ne = 1;
+  S.sem = S."ne type" = "location";
+  S."ne type conf" = 95;
+  S."sem location" = "island";
+  S.mypos = "NP";
+  S.stem = phrasetext();
 #  "city.txt" << phrasetext() << "\n";
   single();
 @RULES
@@ -67,12 +67,12 @@ _loc [layer=(_noun)] <-
 	@@
 
 @POST
-  S("ne text") = S("stem") = phrasetext();
-  S("ne type") = "location";
-  S("ne type conf") = 95;
-  S("ne") = 1;
-  S("sem") = "location";
-  S("sem location") = "ocean";
+  S."ne text" = S.stem = phrasetext();
+  S."ne type" = "location";
+  S."ne type conf" = 95;
+  S.ne = 1;
+  S.sem = "location";
+  S."sem location" = "ocean";
   single();
 @RULES
 _noun <-
@@ -83,13 +83,13 @@ _noun <-
 
 @POST
   pncopyvars(5);
-  N("mypos",1) = N("mypos",5) = "NP";
-  N("mypos",3) = "IN";
-  S("ne text") = S("stem") = phrasetext();
-  S("ne type") = "person";
-  S("ne type conf") = 95;
-  S("ne") = 1;
-  S("sem") = "person title";
+  N1.mypos = N5.mypos = "NP";
+  N3.mypos = "IN";
+  S."ne text" = S.stem = phrasetext();
+  S."ne type" = "person";
+  S."ne type conf" = 95;
+  S.ne = 1;
+  S.sem = "person title";
   sclearpos(1,0);
   single();
 @RULES
@@ -105,12 +105,12 @@ _noun <-
 <3,3> cap();
 @POST
   pncopyvars(3);
-  N("mypos",1) = N("mypos",3) = "NP";
-  S("ne text") = S("stem") = phrasetext();
-  S("ne type") = "person";
-  S("ne type conf") = 95;
-  S("ne") = 1;
-  S("sem") = "person title";
+  N1.mypos = N3.mypos = "NP";
+  S."ne text" = S.stem = phrasetext();
+  S."ne type" = "person";
+  S."ne type conf" = 95;
+  S.ne = 1;
+  S.sem = "person title";
   sclearpos(1,0);
   single();
 @RULES
@@ -121,11 +121,11 @@ _noun <-
 	@@
 @POST
   pncopyvars(1);
-  S("ne text") = S("stem") = phrasetext();
-  S("ne type") = "person";
-  S("ne type conf") = 95;
-  S("ne") = 1;
-  S("sem") = "person title";
+  S."ne text" = S.stem = phrasetext();
+  S."ne type" = "person";
+  S."ne type conf" = 95;
+  S.ne = 1;
+  S.sem = "person title";
   single();
 @RULES
 _noun <-
@@ -137,11 +137,11 @@ _noun <-
 <1,1> cap();
 @POST
   pncopyvars(1);
-  S("ne text") = S("stem") = phrasetext();
-  S("ne type") = "person";
-  S("ne type conf") = 95;
-  S("ne") = 1;
-  S("sem") = "person title";
+  S."ne text" = S.stem = phrasetext();
+  S."ne type" = "person";
+  S."ne type conf" = 95;
+  S.ne = 1;
+  S.sem = "person title";
   single();
 @RULES
 _noun <-
@@ -156,15 +156,15 @@ _noun <-
 
 @POST
   group(8,8,"_qEOS");
-  L("date") = getdate(N(1));
+  L.date = getdate(N1);
   group(4,5,"_source");
-  L("source") = N("$text",4);
+  L.source = N4.$text;
   group(1,5,"_np");
-  N("ne",1) = 1;
-  N("ne type",1) = "newshead";
-  S("ne type conf") = 95;
-  N("timestamp",1) = L("date");
-  N("source",1) = L("source");
+  N1.ne = 1;
+  N1."ne type" = "newshead";
+  S."ne type conf" = 95;
+  N1.timestamp = L.date;
+  N1.source = L.source;
 @RULES
 _xNIL <-
 	_date [s]

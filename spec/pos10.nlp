@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent
@@ -16,28 +16,28 @@ L("hello") = 0;
 # det alpha
 # NIBBLE.
 @CHECK
-  if (N("unknown",3))
+  if (N3.unknown)
     succeed();
-  if (N("number",1) == "singular" && plural(N(3)))
+  if (N1.number == "singular" && plural(N3))
 	fail();
-  if (!N("verb",3))
+  if (!N3.verb)
     fail();
-  if (N("pos num",3) < 2)
+  if (N3."pos num" < 2)
     fail();
 @POST
-  N("pos25 det-a-a") = 1;
-  if (N("unknown",3))
+  N."pos25 det-a-a" = 1;
+  if (N3.unknown)
     alphatonoun(3);
   else
     {
-	if (vconjq(N(3),"-en") && !N("noun",3) && !N("adj",3))
-		L("pos") = "VBN";
-	N("verb",3) = 0;	# verb = 0
-	--N("pos num",3);
-	if (N("noun",3) && N("pos num",3) == 1)
+	if (vconjq(N3,"-en") && !N3.noun && !N3.adj)
+		L.pos = "VBN";
+	N3.verb = 0;	# verb = 0
+	--N3."pos num";
+	if (N3.noun && N3."pos num" == 1)
  		alphatonoun(3);	# 04/21/07 AM.
-	if (L("pos"))
-		N("mypos",3) = L("pos");
+	if (L.pos)
+		N3.mypos = L.pos;
 	}
 @RULES
 _xNIL <-
@@ -62,29 +62,29 @@ _xNIL <-
 
 # ^ num alpha
 @CHECK
-  if (N("noun",3))
+  if (N3.noun)
   	{
-	if (numbersagree(N(2),N(3)))
+	if (numbersagree(N2,N3))
 	  {
-	  S("pos") = "noun";
+	  S.pos = "noun";
 	  succeed();
 	  }
-	else if (N("verb",3))
+	else if (N3.verb)
 	  {
-	  S("pos") = "verb";
+	  S.pos = "verb";
 	  succeed();
 	  }
 	}
-  else if (N("verb",3))
+  else if (N3.verb)
   	{
-	S("pos") = "verb";
+	S.pos = "verb";
 	succeed();
 	}
   fail();
 @POST
-  if (S("pos") == "noun")
+  if (S.pos == "noun")
      fixnphead(3);
-  else if (S("pos") == "verb")
+  else if (S.pos == "verb")
   	alphatovg(3,0,0);
 @RULES
 _xNIL <-
@@ -101,20 +101,20 @@ _xNIL <-
 <2,2> varne("stem","to");
 @CHECK
   # Looking for non-verb agreement.
-  if (N("noun",3) && N("noun",5))
-    S("noun") = 1;
-  if (N("adj",3) && N("adj",5))
-    S("adj") = 1;
-  if (S("adj") && S("noun"))
+  if (N3.noun && N5.noun)
+    S.noun = 1;
+  if (N3.adj && N5.adj)
+    S.adj = 1;
+  if (S.adj && S.noun)
     fail();	# Ambig.
 @POST
-  N("pos10 p-a-x-a",2) = 1;
-  if (S("noun"))
+  N2."pos10 p-a-x-a" = 1;
+  if (S.noun)
   	{
 	alphatonoun(5);
 	alphatonoun(3);
 	}
-  else if (S("adj"))
+  else if (S.adj)
   	{
 	alphatoadj(5);
 	alphatoadj(3);
@@ -133,11 +133,11 @@ _xNIL <-
 @PRE
 <1,1> var("prenoun");
 @POST
-  if (literal(N(2)))
+  if (literal(N2))
     alphatonoun(2);
-  if (pnname(N(2)) != "_np")
+  if (pnname(N2) != "_np")
     group(2,2,"_np");
-  ++N("noun-list",2);
+  ++N2."noun-list";
 @RULES
 _xNIL <-
 	_prep
@@ -150,11 +150,11 @@ _xNIL <-
 <1,1> var("prenoun");
 <4,4> var("noun");
 @POST
-  if (literal(N(4)))
+  if (literal(N4))
     alphatonoun(4);
-  if (pnname(N(4)) != "_np")
+  if (pnname(N4) != "_np")
     group(4,4,"_np");
-  N("noun-list",2) = 1;
+  N2."noun-list" = 1;
   listadd(2,4,"true");
 @RULES
 _xNIL <-

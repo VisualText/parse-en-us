@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-if (!G("find html"))
+if (!G."find html")
   exitpass();
 @@CODE
 

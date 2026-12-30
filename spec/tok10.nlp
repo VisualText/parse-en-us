@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @PATH _ROOT _TEXTZONE _tok
@@ -17,12 +17,12 @@ L("hello") = 0;
 # --
 # - -
 @POST
-  pncopyvars(X(3),N(4));
-  X("dissolve") = 1;
-  clearpos(N(2),1,0);
-  clearpos(N(3),1,0);
+  pncopyvars(X3,N4);
+  X.dissolve = 1;
+  clearpos(N2,1,0);
+  clearpos(N3,1,0);
   group(2,3,"_dbldash");
-  N("nopos",2) = 1;
+  N2.nopos = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -36,12 +36,12 @@ _xNIL <-
 # --
 # - -
 @POST
-  pncopyvars(X(3),N(4));
-  X("dissolve") = 1;
-  clearpos(N(2),1,0);
-  clearpos(N(3),1,0);
+  pncopyvars(X3,N4);
+  X.dissolve = 1;
+  clearpos(N2,1,0);
+  clearpos(N3,1,0);
   group(2,3,"_dbldash");
-  N("nopos",2) = 1;
+  N2.nopos = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -52,11 +52,11 @@ _xNIL <-
 	@@
 
 @POST
-  X("dissolve") = 1;
-  clearpos(N(2),1,0);
-  clearpos(N(3),1,0);
+  X.dissolve = 1;
+  clearpos(N2,1,0);
+  clearpos(N3,1,0);
   group(2,3,"_dbldash");
-  N("nopos",2) = 1;
+  N2.nopos = 1;
 @RULES
 _xNIL <-
 	_xSTART
@@ -68,13 +68,13 @@ _xNIL <-
 # Artifact of pretagged texts.
 # ...
 @POST
-  pncopyvars(X(3),N(2));
-  X("dissolve") = 1;
-  clearpos(N(3),1,0);
-  clearpos(N(4),1,0);
-  clearpos(N(5),1,0);
+  pncopyvars(X3,N2);
+  X.dissolve = 1;
+  clearpos(N3,1,0);
+  clearpos(N4,1,0);
+  clearpos(N5,1,0);
   group(3,5,"_qEOS");
-  N("nopos",3) = 1;
+  N3.nopos = 1;
 @RULES
 _xNIL <-
 	_xSTART

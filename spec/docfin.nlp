@@ -11,14 +11,14 @@
 @CODE
 
 # The part-of-speech lists that pos_out_noscore gathered in the KB.
-if (G("verbose") && !G("pretagged"))
+if (G.verbose && !G.pretagged)
   postofile();
 
 # The embedded-tag XML that xmlrecursive opened in the first zone.
-if (G("xml recursive") && G("oxml"))
+if (G."xml recursive" && G.oxml)
   {
-  xmlend("doc",G("oxml"));
-  closefile(G("oxml"));
+  xmlend("doc",G.oxml);
+  closefile(G.oxml);
   }
 
 @@CODE

@@ -7,22 +7,22 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
 
 # vg
 @CHECK
-  if (N("voice",3))
+  if (N3.voice)
     fail();
-  S("v") = N("verb node",3);
-  S("vc") = vconj(S("v"));
-  if (S("vc") != "-edn")
+  S.v = N3."verb node";
+  S.vc = vconj(S.v);
+  if (S.vc != "-edn")
     fail();
 @POST
-  fixvg(N(3),"passive","VBN");
-  N("voice",3) = "passive";
+  fixvg(N3,"passive","VBN");
+  N3.voice = "passive";
 @RULES
 _xNIL <-
 	_xSTART
@@ -82,9 +82,9 @@ _xNIL <-
 @PRE
 <1,1> varz("qc50 nvacna");
 @POST
-  N("qc50 nvacna",1) = 1;
+  N1."qc50 nvacna" = 1;
   group(7,7,"_clausesep");
-  if (N(8))
+  if (N8)
     group(8,8,"_clausestart");
   else
     group(9,9,"_clausestart");
@@ -112,15 +112,15 @@ _xNIL <-
 @PRE
 <3,3> varz("qc50 s-nvv");
 @POST
-  N("qc50 s-nvv",3) = 1;
-  L("v5") = N("verb node",5);
-  L("vc5") = vconj(L("v5"));
-  if (L("vc5") == "-ed"
-   || L("vc5") == "-edn"
-   || L("vc5") == "-en"
+  N3."qc50 s-nvv" = 1;
+  L.v5 = N5."verb node";
+  L.vc5 = vconj(L.v5);
+  if (L.vc5 == "-ed"
+   || L.vc5 == "-edn"
+   || L.vc5 == "-en"
    )
     {
-	if (N(4))
+	if (N4)
       group(4,4,"_clausestart");
 	else
 	  group(5,5,"_clausestart");
@@ -140,18 +140,18 @@ _xNIL <-
 @PRE
 <1,1> varz("qc50 v-n-v");
 @CHECK
-  if (N("q-q remote",1) == "right"
-   || N("q-q remote",5) == "left")
+  if (N1."q-q remote" == "right"
+   || N5."q-q remote" == "left")
     fail();
 @POST
-  if (N("glom",3) == "right"
-   || N("glom",1) == "left"
-   || N("prosubj",3) )	# 01/08/05 AM.
+  if (N3.glom == "right"
+   || N1.glom == "left"
+   || N3.prosubj )	# 01/08/05 AM.
     {
 	group(3,3,"_clausestart");
 	}
-  else if (N("glom",3) == "left"
-  	|| N("proobj",3))
+  else if (N3.glom == "left"
+  	|| N3.proobj)
     {
 	# If more than one adverbial, need a _clauseend
 	# to be implemented...
@@ -162,7 +162,7 @@ _xNIL <-
 #      fixvg(N(5),"passive");
     group(5,5,"_clausestart");
 	}
-  N("qc50 v-n-v",1) = 1;
+  N1."qc50 v-n-v" = 1;
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_vg)]
@@ -176,7 +176,7 @@ _xNIL <-
 @PRE
 <1,1> varz("qclause50: vg-adv-vg");	# Loop guard.	# 04/24/10 AM.
 @CHECK
-  ++N("qclause50: vg-adv-vg",1);	# Loop guard.	# 04/24/10 AM.
+  ++N1."qclause50: vg-adv-vg";	# Loop guard.	# 04/24/10 AM.
   # Look for bound verb groups.
   # As in "is john eating".
 #  if (N("q-q remote",1) == "right"
@@ -214,7 +214,7 @@ _xNIL <-
 @POST
 #  if (N("voice",1) == "active")
 #    {
-   if (N(2))	# 04/24/10 AM.
+   if (N2)	# 04/24/10 AM.
 	group(2,2,"_clausestart");	# FIX	# 04/14/10 AM.
 #	}
 #  else
@@ -256,12 +256,12 @@ _xNIL <-
 
 # vg np conj np vg
 @POST
-  L("v1") = N("verb node",1);
-  L("v5") = N("first verb",5);
-  L("vc1") = vconj(L("v1"));
-  L("vc5") = vconj(L("v5"));
-  if (L("vc1") == "-ing"
-   && L("vc5") == "-edn")
+  L.v1 = N1."verb node";
+  L.v5 = N5."first verb";
+  L.vc1 = vconj(L.v1);
+  L.vc5 = vconj(L.v5);
+  if (L.vc1 == "-ing"
+   && L.vc5 == "-edn")
     {
     group(5,5,"_clausestart");
 	group(2,4,"_np");
@@ -317,14 +317,14 @@ _xNIL <-
 
 # Complex clausal patterns.
 @CHECK
-  if (N("voice",11) != "active")
+  if (N11.voice != "active")
     fail();
-  if (N("voice",5)
-   && N("voice",5) != "passive")
+  if (N5.voice
+   && N5.voice != "passive")
     fail();
 @POST
-  fixvg(N(5),"passive","VBN");
-  if (N(4))
+  fixvg(N5,"passive","VBN");
+  if (N4)
     group(4,4,"_clausestart");
   else
     group(5,5,"_clausestart");
@@ -348,7 +348,7 @@ _xNIL <-
 # np pro
 @POST
   group(2,2,"_clausestart");
-  N("relative-clause",2) = 1;
+  N2."relative-clause" = 1;
   # Maybe ellipted...
   # "book (that) she read..."
 @RULES
@@ -376,8 +376,8 @@ _xNIL <-
 	@@
 
 @CHECK
-  if ((N("glom",1) != "left")
-   && (N("glom",2) != "right") )
+  if ((N1.glom != "left")
+   && (N2.glom != "right") )
     fail();
 @POST
   singler(2,2);
@@ -397,9 +397,9 @@ _clausesep <-
 # ... than np np vg
 @POST
   group(3,3,"_clausestart");
-  N("glom",2) = "left";
-  N("glom",3) = "right";
-  fixvg(N(4),"active","VBP");
+  N2.glom = "left";
+  N3.glom = "right";
+  fixvg(N4,"active","VBP");
 @RULES
 _xNIL <-
 	than [s]
@@ -421,11 +421,11 @@ _xNIL <-
 # where
 # when
 @CHECK
-  if (pnname(N(3)) == "_advl")
+  if (pnname(N3) == "_advl")
     fail();
 @POST
   group(3,3,"_advl");
-  N("fnword",3) = "whword";
+  N3.fnword = "whword";
 @RULES
 _xNIL <-
 	_xSTART
@@ -436,13 +436,13 @@ _xNIL <-
 # Some kind of ellipted clause.
 # , that verb adj
 @CHECK
-  if (pnname(N(2)) == "_np")
+  if (pnname(N2) == "_np")
     fail();
 @POST
-  pnrename(N(2),"_np");
-  if (!N("mypos",2))
-    chpos(N(2),"DT");	# that/DT
-  N("bracket",2) = 1;
+  pnrename(N2,"_np");
+  if (!N2.mypos)
+    chpos(N2,"DT");	# that/DT
+  N2.bracket = 1;
 @RULES
 _xNIL <-
 	_xWILD [s one match=(_xSTART \, _dbldash)]

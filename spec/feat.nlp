@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
@@ -16,8 +16,8 @@ L("hello") = 0;
 # Some non -ed exceptions.
 # Some non -ing exceptions.
 @POST
-  N("inf") = 1;	# Not a verb+ed.
-  S("stem") = strtolower(N("$text"));
+  N.inf = 1;	# Not a verb+ed.
+  S.stem = strtolower(N.$text);
   noop();
 @RULES
 _xNIL <- _xWILD [s one match=(

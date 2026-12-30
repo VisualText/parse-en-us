@@ -7,16 +7,16 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
 
 @POST
-  S("sem") = S("ne type") = "organization";
-  S("ne type conf") = 95;
-  S("stem") = phrasetext();
-  S("ne") = 1;
+  S.sem = S."ne type" = "organization";
+  S."ne type conf" = 95;
+  S.stem = phrasetext();
+  S.ne = 1;
   single();
 @RULES
 _caps [layer=_noun] <-
@@ -35,11 +35,11 @@ _caps [layer=_noun] <-
 <1,1> cap();
 @POST
   pncopyvars();
-  S("sem") = S("ne type") = "organization";
-  S("ne type conf") = 95;
-  S("stem") = phrasetext();
-  S("ne") = 1;
-  S("number") = "singular";
+  S.sem = S."ne type" = "organization";
+  S."ne type conf" = 95;
+  S.stem = phrasetext();
+  S.ne = 1;
+  S.number = "singular";
   single();
 @RULES
 
@@ -49,10 +49,10 @@ _caps [layer=_noun] <- _xWILD [s one match=(
 	)] @@
 
 @POST
-  S("sem") = S("ne type") = "organization";
-  S("ne type conf") = 95;
-  S("stem") = "EU";
-  S("ne") = 1;
+  S.sem = S."ne type" = "organization";
+  S."ne type conf" = 95;
+  S.stem = "EU";
+  S.ne = 1;
   single();
 @RULES
 _caps [layer=_noun] <-
@@ -62,15 +62,15 @@ _caps [layer=_noun] <-
 # US States
 # n.h.
 @POST
-  S("ne") = 1;
-  S("ne type") = "location";
-  S("ne type conf") = 85;
-  S("sem") = "us_state";
-  S("stem") = phrasetext();
-  S("mypos") = "NP";
-  if (N(5))
-    S("pos eos") = 1;
-  S("cap") = 1;
+  S.ne = 1;
+  S."ne type" = "location";
+  S."ne type conf" = 85;
+  S.sem = "us_state";
+  S.stem = phrasetext();
+  S.mypos = "NP";
+  if (N5)
+    S."pos eos" = 1;
+  S.cap = 1;
   single();
 @RULES
 _usstate [layer=_noun] <-
@@ -86,15 +86,15 @@ _usstate [layer=_noun] <-
 @PRE
 <1,1> cap();
 @POST
- S("sem") = "us_state";
- S("ne type") = "location";
- S("ne type conf") = 85;
- S("ne") = 1;
+ S.sem = "us_state";
+ S."ne type" = "location";
+ S."ne type conf" = 85;
+ S.ne = 1;
  pncopyvars(1);
- S("stem") = phrasetext();
- S("mypos") = "NP";
- if (N(2))
-   S("poss eos") = 1;
+ S.stem = phrasetext();
+ S.mypos = "NP";
+ if (N2)
+   S."poss eos" = 1;
 single();
 @RULES
 _usstate [layer=_noun] <-
@@ -273,7 +273,7 @@ Wyoming
 @PRE
 <1,1> cap();
 @POST
-  N("mypos") = "NPS";	# cap/NPS
+  N.mypos = "NPS";	# cap/NPS
 @RULES
 _xNIL <-
 	_xWILD [s one match=(
@@ -294,17 +294,17 @@ virginians
 # composer name name
 # jobtype cap cap
 @POST
-  if (N("cap",1))
+  if (N1.cap)
     {
-  	N("cap",1) = 0;
+  	N1.cap = 0;
 	setbase(1,"true");	# Don't look for the capitalization here.
 	}
-  N("mypos",2) = N("mypos",3) = "NP";
+  N2.mypos = N3.mypos = "NP";
   group(2,3,"_noun");
-  N("ne type",2) = "person";
-  N("ne type conf",2) = 95;
-  N("ne",2) = 1;
-  N("sem",2) = "person";
+  N2."ne type" = "person";
+  N2."ne type conf" = 95;
+  N2.ne = 1;
+  N2.sem = "person";
 @RULES
 _xNIL <-
 	_xWILD [s one match=(composer)]

@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
@@ -15,27 +15,27 @@ L("hello") = 0;
 # leading parts that turn up...
 # that
 @CHECK
-  if (!N("verb",4))
+  if (!N4.verb)
     fail();
-  S("v") = vconj(N(4));
-  if (S("v") != "inf"
-   && S("v") != "-s")
+  S.v = vconj(N4);
+  if (S.v != "inf"
+   && S.v != "-s")
    fail();
 @POST
-  L("tmp4") = N(4);
+  L.tmp4 = N4;
   group(4,4,"_verb");
-  L("v") = N(4);
-  pncopyvars(L("tmp4"),N(4));
+  L.v = N4;
+  pncopyvars(L.tmp4,N4);
   # Set pos.
-  if (S("v") == "inf")
-    chpos(N(4),"VBP");
-  else if (S("v") == "-s")
-    chpos(N(4),"VBZ");
+  if (S.v == "inf")
+    chpos(N4,"VBP");
+  else if (S.v == "-s")
+    chpos(N4,"VBZ");
   group(4,4,"_vg");
-  mhbv(N(4),L("neg"),0,0,0,0,L("v"));
-  pncopyvars(L("tmp4"),N(4));
-  N("voice",4) = "active";
-  clearpos(N(4),1,0);
+  mhbv(N4,L.neg,0,0,0,0,L.v);
+  pncopyvars(L.tmp4,N4);
+  N4.voice = "active";
+  clearpos(N4,1,0);
   # "that" here is a wh-pronoun.  but treebank
   # tags as WDT. Questionable.
 #  chpos(N(3),"WDT");
@@ -51,20 +51,20 @@ _xNIL <-
 
 # apposition
 @CHECK
-  if (N("mypos",1) != "NP" && N("mypos",3) != "NP")
+  if (N1.mypos != "NP" && N3.mypos != "NP")
     fail();
 @POST
-  if (N("mypos",1) == "NP")
-    L("n") = N(1);
+  if (N1.mypos == "NP")
+    L.n = N1;
   else
-    L("n") = N(3);
-  if (N("$text",4) == ",")
+    L.n = N3;
+  if (N4.$text == ",")
     group(1,4,"_np");
   else
     group(1,3,"_np");
-  pncopyvars(L("n"),N(1));
-  N("apposition",1) = 1;
-  clearpos(N(1),1,0);
+  pncopyvars(L.n,N1);
+  N1.apposition = 1;
+  clearpos(N1,1,0);
 @RULES
 _xNIL <-
 	_np
@@ -76,7 +76,7 @@ _xNIL <-
 # apposition
 @POST
   group(2,5,"_np");
-  N("apposition",2) = 2;
+  N2.apposition = 2;
 @RULES
 _xNIL <-
 	_xWILD [one match=(_xSTART)]
@@ -90,14 +90,14 @@ _xNIL <-
 # Clausal pattern.
 # np vg .
 @CHECK
-  S("v") = N("verb node",3);
-  if (!S("v"))
+  S.v = N3."verb node";
+  if (!S.v)
     fail();
-  if (pnvar(S("v"),"mypos") || pnvar(S("v"),"voice"))
+  if (pnvar(S.v,"mypos") || pnvar(S.v,"voice"))
     fail();
 @POST
   # Ambiguous -edn ...
-  fixvg(N(3),"active","VBP");
+  fixvg(N3,"active","VBP");
 @RULES
 _xNIL <-
 	_xWILD [one match=( \, )]
@@ -124,11 +124,11 @@ _np <-
 
 # Look for complex appositives...
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(4,7,"_np");
   group(2,5,"_np");
-  pncopyvars(L("tmp2"),N(2));
-  N("apposition",2) = 1;
+  pncopyvars(L.tmp2,N2);
+  N2.apposition = 1;
 @RULES
 _xNIL <-
 	_xWILD [one fail=( \, )]
@@ -155,15 +155,15 @@ _xNIL <-
 
 # np , np , and np
 @CHECK
-  if (N(5))
+  if (N5)
     succeed();
-  if (N("sem",2) == "date"
-   && N("sem",4) != "date")
-    S("last-two") = 1; # Just last two in a list.
+  if (N2.sem == "date"
+   && N4.sem != "date")
+    S."last-two" = 1; # Just last two in a list.
 @POST
   pncopyvars(8);
   sclearpos(1,0);
-  if (S("last-two"))
+  if (S."last-two")
     singler(4,8);
   else
     singler(2,8);
@@ -181,10 +181,10 @@ _np <-
 
 # prep np vg by np
 @POST
-  if (N("sem",5) != "date") # Or other quan  # 01/06/05 AM.
-    fixvg(N(3),"passive","VBN");
+  if (N5.sem != "date") # Or other quan  # 01/06/05 AM.
+    fixvg(N3,"passive","VBN");
   else
-    fixvg(N(3),"active","VBP");
+    fixvg(N3,"active","VBP");
 @RULES
 _xNIL <-
 	_xWILD [one match=(_prep)]
@@ -196,7 +196,7 @@ _xNIL <-
 
 # now
 @POST
-  pnrename(N(3),"_adv");
+  pnrename(N3,"_adv");
 @RULES
 _xNIL <-
 	_np
@@ -206,7 +206,7 @@ _xNIL <-
 
 # between np
 @CHECK
-  if (!N("compound-np",2))
+  if (!N2."compound-np")
     fail();
 @POST
   listadd(2,1,"false");

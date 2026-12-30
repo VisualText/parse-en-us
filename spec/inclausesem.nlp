@@ -7,8 +7,8 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
-if (!G("semantic processing"))
+L.hello = 0;
+if (!G."semantic processing")
    exitpass();
 
 @@CODE
@@ -20,10 +20,10 @@ if (!G("semantic processing"))
 #  if (!N("ne") && !N("ne arr"))
 #    fail();
 @POST
-  if (N("sem texts"))
-	X("sem texts") = N("sem texts");
-  if (N("ne") || N("ne arr"))
-    L("obj") = domobjectregister(N(1),X());
+  if (N."sem texts")
+	X."sem texts" = N."sem texts";
+  if (N.ne || N."ne arr")
+    L.obj = domobjectregister(N1,X());
 @RULES
 _xNIL <-
 	_np
@@ -33,10 +33,10 @@ _xNIL <-
 #  if (!N("ne") && !N("ne arr"))
 #    fail();
 @POST
-  if (N("sem vals"))
-	X("sem vals") = N("sem vals");
-  if (N("ne") || N("ne arr"))
-    L("entity") = domentityregister(N(1),X());
+  if (N."sem vals")
+	X."sem vals" = N."sem vals";
+  if (N.ne || N."ne arr")
+    L.entity = domentityregister(N1,X());
 @RULES
 _xNIL <- _xWILD [one match=(
 	_advl _adv

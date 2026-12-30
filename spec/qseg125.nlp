@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 #@PATH _ROOT _TEXTZONE _sent _seg
@@ -17,7 +17,7 @@ L("hello") = 0;
 # Could still want to allow first or last to be separated as
 # a verb.
 @CHECK
-  if (X("resolve") != "np")
+  if (X.resolve != "np")
     fail();
 @POST
   fixnpnonhead(2);
@@ -25,10 +25,10 @@ L("hello") = 0;
   xrename("_np");
 
   # fixnphead
-  L("tmp4") = N(4);
+  L.tmp4 = N4;
   group(4,4,"_noun");
-  pncopyvars(L("tmp4"),N(4));
-  fixnoun(N(4));
+  pncopyvars(L.tmp4,N4);
+  fixnoun(N4);
 
 @RULES
 _xNIL <-

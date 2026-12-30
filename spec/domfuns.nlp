@@ -18,46 +18,46 @@
 #	when analyzer is compiled.
 ########
 registerx(
-	L("node"),	# Parse tree node we are adding info to.
-	L("field"),
-	L("str")
+	L.node,	# Parse tree node we are adding info to.
+	L.field,
+	L.str
 	)
 {
-if (!L("node") || !L("field") || !L("str"))
+if (!L.node || !L.field || !L.str)
   return;
-L("vals") = pnvar(L("node"),L("field"));
-if (!L("vals"))
-  L("len") = 0;
+L.vals = pnvar(L.node,L.field);
+if (!L.vals)
+  L.len = 0;
 else
-  L("len") = arraylength(L("vals"));
+  L.len = arraylength(L.vals);
 
 # Can't directly append a new value onto node.
 # Need something like pnaddval(L("node"),L("field"),L("str")).
-L("vals")[L("len")] = L("str");
-pnreplaceval(L("node"),L("field"),L("vals"));
+L.vals[L.len] = L.str;
+pnreplaceval(L.node,L.field,L.vals);
 }
 
-domadvl(L("n"),L("sent"))
+domadvl(L.n,L.sent)
 {
 }
 
-domcopyattrs(L("ref"),L("con"))
+domcopyattrs(L.ref,L.con)
 {
 }
 
-domcopynodetocon(L("n"),L("con"))
+domcopynodetocon(L.n,L.con)
 {
 }
 
-dommergeevent(L("ref"),L("cand"))
+dommergeevent(L.ref,L.cand)
 {
 }
 
-domnewevent(L("ref"),L("con"))
+domnewevent(L.ref,L.con)
 {
 }
 
-domnp(L("n"),L("sent"))
+domnp(L.n,L.sent)
 {
 }
 
@@ -66,18 +66,18 @@ domnp(L("n"),L("sent"))
 # SUBJ:	Try to categorize named entity.
 ########
 domnpofnp(
-	L("n"),	# Reduced np.
-	L("np1"),	# First np.
-	L("np2"))	# of-np.
+	L.n,	# Reduced np.
+	L.np1,	# First np.
+	L.np2)	# of-np.
 {
-if (!pnvar(L("np2"),"ne") || pnvar(L("np2"),"ne type"))
+if (!pnvar(L.np2,"ne") || pnvar(L.np2,"ne type"))
   return;
-if (pnvar(L("np1"),"ne") || !pnvar(L("np1"),"sem"))
+if (pnvar(L.np1,"ne") || !pnvar(L.np1,"sem"))
   return;
 
-L("sem1") = pnvar(L("np1"),"sem");
-if (L("sem1") == "city")
-  pnreplaceval(L("np2"),"ne type","location");
+L.sem1 = pnvar(L.np1,"sem");
+if (L.sem1 == "city")
+  pnreplaceval(L.np2,"ne type","location");
 }
 
 ########
@@ -89,43 +89,43 @@ if (L("sem1") == "city")
 #	(One could go domain-to-generic or generic-to-domain, etc.)
 ########
 domobjectregister(
-	L("n"),		# Object's pnode. eg, an _np node.
-	L("cnode")	# Object's clause pnode.
+	L.n,		# Object's pnode. eg, an _np node.
+	L.cnode	# Object's clause pnode.
 	)
 {
 
 # Generic register of object reference in kb.
-L("obj") = objectregister(L("n"),L("cnode"));
-if (!L("obj"))
+L.obj = objectregister(L.n,L.cnode);
+if (!L.obj)
   return 0;
 
 # Generic resolve of object reference against list of objects
 # in the kb.
-L("object") = resolveobject(L("obj"),G("objects"));
+L.object = resolveobject(L.obj,G.objects);
 
 # Entities.
 # If the object has an array of entities, use that.
 # nenoderange(
-L("arr") = pnvar(L("n"),"ne arr");
-if (L("arr"))
+L.arr = pnvar(L.n,"ne arr");
+if (L.arr)
   {
-  L("ii") = 0;
-  while (L("arr")[L("ii")])
+  L.ii = 0;
+  while (L.arr[L.ii])
     {
-	L("x") = L("arr")[L("ii")];
-    L("ent") = entregister(L("x"),L("n"));
-    L("entity") = resolveentity(L("ent"),G("entities"));
+	L.x = L.arr[L.ii];
+    L.ent = entregister(L.x,L.n);
+    L.entity = resolveentity(L.ent,G.entities);
 
-	++L("ii");
+	++L.ii;
 	}
-  return L("obj");
+  return L.obj;
   }
 
 # Else if the object itself is a named entity, use that.
-L("ent") = entregister(L("n"),L("n"));
-L("entity") = resolveentity(L("ent"),G("entities"));
+L.ent = entregister(L.n,L.n);
+L.entity = resolveentity(L.ent,G.entities);
 
-return L("obj");
+return L.obj;
 }
 
 ########
@@ -133,38 +133,38 @@ return L("obj");
 # SUBJ:	Domain- and task-specific register of entity.
 ########
 domentityregister(
-	L("n"),		# Object's pnode. eg, an _np node.
-	L("cnode")	# Object's clause pnode.
+	L.n,		# Object's pnode. eg, an _np node.
+	L.cnode	# Object's clause pnode.
 	)
 {
-if (!L("n"))
+if (!L.n)
   return 0;
 
 # Entities.
 # If the object has an array of entities, use that.
 # nenoderange(
-L("arr") = pnvar(L("n"),"ne arr");
-if (L("arr"))
+L.arr = pnvar(L.n,"ne arr");
+if (L.arr)
   {
-  L("ii") = 0;
-  while (L("arr")[L("ii")])
+  L.ii = 0;
+  while (L.arr[L.ii])
     {
-	L("x") = L("arr")[L("ii")];
-    L("ent") = entregister(L("x"),L("n"));
-    L("entity") = resolveentity(L("ent"),G("entities"));
+	L.x = L.arr[L.ii];
+    L.ent = entregister(L.x,L.n);
+    L.entity = resolveentity(L.ent,G.entities);
 
-	++L("ii");
+	++L.ii;
 	}
-  return L("entity");  # What if an array? ...
+  return L.entity;  # What if an array? ...
   }
 
 # Else if the object itself is a named entity, use that.
-L("ent") = entregister(L("n"),L("n"));
-L("entity") = resolveentity(L("ent"),G("entities"));
+L.ent = entregister(L.n,L.n);
+L.entity = resolveentity(L.ent,G.entities);
 
-return L("entity");
+return L.entity;
 }
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE

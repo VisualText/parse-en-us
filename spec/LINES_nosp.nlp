@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @PATH _ROOT
@@ -16,10 +16,10 @@ L("hello") = 0;
 <2,2> varz("NL");
 <3,3> var("NL");	# The newline-before-me attribute.
 @POST
-  if (N("NL",1) > 1)
+  if (N1.NL > 1)
     {
-	++X("PARS");	# Count potential paragraphs.
-	++S("PAR");
+	++X.PARS;	# Count potential paragraphs.
+	++S.PAR;
 	}
   singler(1,2);
 @RULES

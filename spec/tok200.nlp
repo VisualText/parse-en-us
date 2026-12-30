@@ -7,14 +7,14 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
 
 # New tokenization handlers.
 @CHECK
-if (!N("dissolve"))
+if (!N.dissolve)
   fail();
 @POST
   splice(1,1);
@@ -26,15 +26,15 @@ _xNIL <-
 # Looks like a lousy rule...
 # prep alpha adj
 @CHECK
-  if (!N("adj",2))
+  if (!N2.adj)
     fail();
-  if (N("verb",2))
+  if (N2.verb)
     fail();
 @POST
-  L("tmp2") = N(2);
+  L.tmp2 = N2;
   group(2,2,"_adj");
-  pncopyvars(L("tmp2"),N(2));
-  fixadj(N(2));
+  pncopyvars(L.tmp2,N2);
+  fixadj(N2);
 @RULES
 _xNIL <-
 	_xWILD [one match=(_prep _conj)]
@@ -59,9 +59,9 @@ _qEOS <-
 	@@
 
 @POST
-  S("sem") = "money";
-  S("sem val") = phrasetext();
-  S("ignorepos") = 1;	# 04/21/07 AM.
+  S.sem = "money";
+  S."sem val" = phrasetext();
+  S.ignorepos = 1;	# 04/21/07 AM.
   # Changing from _num to _noun.
   single();
 @RULES
@@ -76,7 +76,7 @@ _money [layer=_noun] <-
 @PRE
 <2,2> var("num-dash-dash");
 @POST
-  N("sem",2) = "money";
+  N2.sem = "money";
   listadd(2,1,"false");
 @RULES
 _xNIL <-
@@ -88,8 +88,8 @@ _xNIL <-
 @POST
 	group(2,4,"_caps");
 	group(2,2,"_adj");
-	N("cap",2) = 1;
-	N("glom",2) = 1;
+	N2.cap = 1;
+	N2.glom = 1;
 @RULES
 _xNIL <-
 	_xWILD [one fail=( \- )]
@@ -101,7 +101,7 @@ _xNIL <-
 
 # Flag unhandled tokens.	# 02/15/05 AM.
 @POST
-  if (G("verbose"))
+  if (G.verbose)
   "tok.txt" << phrasetext() << "\n";
 @RULES
 _xNIL <-
@@ -113,8 +113,8 @@ _xNIL <-
 <1,1> var("cap");
 @POST
   group(1,2,"_noun");
-  N("cap",1) = 1;
-  clearpos(N(1),1,0);
+  N1.cap = 1;
+  clearpos(N1,1,0);
 @RULES
 _xNIL <-
 	_noun
@@ -127,11 +127,11 @@ _xNIL <-
 # Note: Handle slangy stuff like thinkin'
 # Need to account for single quotes also.
 @CHECK
-  L("txt") = strtolower(N("$text",1));
-  if (!strendswith(L("txt"),"in"))
+  L.txt = strtolower(N1.$text);
+  if (!strendswith(L.txt,"in"))
     fail();
 @POST
-  N("apos",1) = 1;
+  N1.apos = 1;
   excise(2,2);
 @RULES
 _xNIL <-
@@ -143,8 +143,8 @@ _xNIL <-
 @PRE
 <1,1> lowercase();
 @POST
-  --N("pos num",1);
-  N("noun",1) = 0;
+  --N1."pos num";
+  N1.noun = 0;
   alphaunambigred(1);
 @RULES
 _xNIL <- _xWILD [one match=(

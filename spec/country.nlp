@@ -11,15 +11,15 @@
 # TODO: SET UP USER ACTIONS HERE.
 @POST
   pncopyvars(1);	# 06/05/06 AM.
-  S("ne text") = phrasetext();
-  S("ne type") = "location";
-  S("ne type conf") = 95;
-  S("ne") = 1;
-  S("sem") = "location";
-  S("sem location") = "country";
-  S("mypos") = "NP";
-  S("country") = S("stem") = phrasetext();
-  if (G("verbose"))
+  S."ne text" = phrasetext();
+  S."ne type" = "location";
+  S."ne type conf" = 95;
+  S.ne = 1;
+  S.sem = "location";
+  S."sem location" = "country";
+  S.mypos = "NP";
+  S.country = S.stem = phrasetext();
+  if (G.verbose)
     "country.txt" << phrasetext() << "\n";
   single();
 @RULES

@@ -7,14 +7,14 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _TEXTZONE
 
 # New tokenization handlers.
 @CHECK
-if (!N("dissolve"))
+if (!N.dissolve)
   fail();
 @POST
   splice(1,1);

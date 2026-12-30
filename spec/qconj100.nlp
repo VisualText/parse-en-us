@@ -7,7 +7,7 @@
 ###############################################
 
 @CODE
-L("hello") = 0;
+L.hello = 0;
 @@CODE
 
 @NODES _sent
@@ -25,7 +25,7 @@ _xNIL <-
 	@@
 
 @POST
-  N("conj np",2) = 1; # Could bind nps.
+  N2."conj np" = 1; # Could bind nps.
 @RULES
 _xNIL <-
 	_np
@@ -35,16 +35,16 @@ _xNIL <-
 
 @POST
   pncopyvars(1);
-  if (N("glom",1) && N("glom",3))
-    S("glom") = 0; # Can't decide.
-  else if (N("glom",1) == "right")
-    S("glom") = "right";
-  else if (N("glom",3) == "left")
-    S("glom") = "left";
-  if (N("voice",1))
-    S("voice") = N("voice",1); # Need voice agreement.
-  S("first vg") = N(1);
-  S("last vg") = N(3);
+  if (N1.glom && N3.glom)
+    S.glom = 0; # Can't decide.
+  else if (N1.glom == "right")
+    S.glom = "right";
+  else if (N3.glom == "left")
+    S.glom = "left";
+  if (N1.voice)
+    S.voice = N1.voice; # Need voice agreement.
+  S."first vg" = N1;
+  S."last vg" = N3;
   single();
 @RULES
 _vg <-
@@ -55,10 +55,10 @@ _vg <-
 
 # parallel construction to resolve segs.	# 06/14/06 AM.
 @CHECK
-  if (N("resolve",7))
+  if (N7.resolve)
     fail();
 @POST
-  N("resolve",7) = "np";
+  N7.resolve = "np";
 @RULES
 _xNIL <-
 	_vg
