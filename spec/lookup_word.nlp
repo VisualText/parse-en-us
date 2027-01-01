@@ -37,7 +37,7 @@ lookupalphadicttokz(L.lctxt,N1);	# [DICTZ_FIX]	# 12/29/20 AM.
 if (!pnvar(L.n,"pos num"))	# Not in dictionary.
   	{
     if (G.verbose)
-	"unknown.txt" << L.lctext << "\n";
+	"unknown.txt" << L.lctxt << "\n";
     if (L.txt == L.lctxt && G.verbose)
       "lcunknown.txt" << L.lctxt << "\n";
 	pnreplaceval(L.n,"unknown",1);
