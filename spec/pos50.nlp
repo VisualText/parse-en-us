@@ -2225,8 +2225,10 @@ _xNIL <-
   if (!vconjq(N2,S.nd))
     fail();
 @POST
-  if (L.nd == "inf")
+  if (S.nd == "inf")
     L.pos = "VBP";
+  else if (S.nd == "VBD")
+    L.pos = "VBD";
   else
     L.pos = "VBZ";
   alphatoverb(2,"active",L.pos);
@@ -3264,8 +3266,8 @@ _xNIL <-
   N2."compound-vg" = 1;
   N2."vg node" = L.v2;
   # todo: semantics from nonhelping verb...
-  N2.stem = nodestem(L.stem2);
-  N2.sem = nodesem(L.sem3);
+  N2.stem = S.stem2;
+  N2.sem = S.sem3;
   clearpos(N2,1,0);
   N2."pos50 vg22" = 1;
 @RULES
